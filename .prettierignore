@@ -1,0 +1,15 @@
+node_modules
+dist
+.astro
+coverage
+playwright-report
+test-results
+tests/visual/baseline
+package-lock.json
+# Design sources and exports (not part of the app)
+export
+New folder
+stitch_custom_computer_asset_modeling
+stitch_food_kiosk_branding_mockups
+*.pen
+tests/visual/report

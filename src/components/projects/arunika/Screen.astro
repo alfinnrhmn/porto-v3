@@ -1,0 +1,166 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+/**
+ * One capture of the real Arunika site inside a browser-like window, with its caption.
+ * `crop` marks the tall captures that the tablet frames cut at 760 px with a "Cropped" bar;
+ * on mobile and desktop every capture is shown whole.
+ */
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  label: string;
+  caption: string;
+  crop?: boolean;
+  sizes?: string;
+}
+const {
+  src,
+  alt,
+  label,
+  caption,
+  crop = false,
+  sizes = '(min-width: 1200px) 660px, (min-width: 768px) 704px, 100vw',
+} = Astro.props;
+---
+
+<figure class="screen">
+  <div class="win">
+    <div class="shot" data-crop={crop ? '' : undefined}>
+      <Image
+        {src}
+        {alt}
+        {sizes}
+        widths={[480, 704, 1000, 1440]}
+        format="webp"
+        quality={78}
+        loading="lazy"
+        decoding="async"
+      />
+      {crop && (
+        <span class="more mono" aria-hidden="true">
+          Cropped · the page continues
+        </span>
+      )}
+    </div>
+  </div>
+  <figcaption>
+    <p class="mono lbl">{label}</p>
+    <p class="text">{caption}</p>
+  </figcaption>
+</figure>
+
+<style>
+  .win {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--color-rv-white);
+    box-shadow: 0 30px 50px -34px rgb(20 67 114 / 50%);
+  }
+  .win::before {
+    content: '';
+    display: block;
+    height: 22px;
+    border-bottom: 1px solid var(--line);
+    background-image:
+      radial-gradient(circle at 13px 11px, #ff5e58 3.5px, transparent 4px),
+      radial-gradient(circle at 25px 11px, #ffbf30 3.5px, transparent 4px),
+      radial-gradient(circle at 37px 11px, #27c840 3.5px, transparent 4px);
+  }
+  .win :global(img) {
+    width: 100%;
+    height: auto;
+  }
+  .shot {
+    position: relative;
+  }
+  .more {
+    display: none;
+  }
+  figcaption {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+  }
+  .text {
+    margin-top: 8px;
+    font-size: var(--cap, 16px);
+    line-height: 1.4;
+    letter-spacing: -0.03em;
+  }
+
+  @media (width >= 768px) {
+    .win {
+      border-radius: 14px;
+      box-shadow: 0 40px 70px -40px rgb(20 67 114 / 50%);
+    }
+    .win::before {
+      height: 26px;
+      background-image:
+        radial-gradient(circle at 15px 13px, #ff5e58 4px, transparent 4.5px),
+        radial-gradient(circle at 29px 13px, #ffbf30 4px, transparent 4.5px),
+        radial-gradient(circle at 43px 13px, #27c840 4px, transparent 4.5px);
+    }
+    figcaption {
+      margin-top: 18px;
+    }
+    .text {
+      font-size: var(--cap, 17px);
+      letter-spacing: -0.035em;
+    }
+  }
+  /* tablet only: tall captures are cut at 760 px */
+  @media (768px <= width < 1200px) {
+    .shot[data-crop] {
+      height: 790px;
+      overflow: hidden;
+    }
+    .shot[data-crop] :global(img) {
+      height: 760px;
+      object-fit: cover;
+      object-position: 0 0;
+    }
+    .shot[data-crop]::after {
+      content: '';
+      position: absolute;
+      inset: 696px 0 auto;
+      height: 64px;
+      background: linear-gradient(rgb(255 255 255 / 0%), rgb(255 255 255 / 96%));
+      pointer-events: none;
+    }
+    .more {
+      position: absolute;
+      z-index: 2;
+      inset: auto 0 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 30px;
+      border-top: 1px solid var(--line);
+      background: var(--color-rv-white);
+      color: var(--label);
+    }
+  }
+
+  @media (width >= 1200px) {
+    .win {
+      border-radius: 16px;
+    }
+    .win::before {
+      height: 30px;
+      background-image:
+        radial-gradient(circle at 18px 15px, #ff5e58 4.5px, transparent 5px),
+        radial-gradient(circle at 34px 15px, #ffbf30 4.5px, transparent 5px),
+        radial-gradient(circle at 50px 15px, #27c840 4.5px, transparent 5px);
+    }
+    figcaption {
+      margin-top: 26px;
+      padding-top: 16px;
+    }
+    .text {
+      font-size: var(--cap, 19px);
+    }
+  }
+</style>

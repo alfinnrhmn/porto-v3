@@ -1,0 +1,466 @@
+---
+import type { DetailProps } from '../../lib/detail';
+import Hero from './outsole-yk/Hero.astro';
+import Chapter from './outsole-yk/Chapter.astro';
+import Stage from './outsole-yk/Stage.astro';
+import MobileStage from './outsole-yk/MobileStage.astro';
+import NextProject from './outsole-yk/NextProject.astro';
+import { readStory } from './outsole-yk/story';
+import landingTop from '../../assets/projects/outsole-yk/landing-top.webp';
+import landingBottom from '../../assets/projects/outsole-yk/landing-bottom.webp';
+import staffDashboard from '../../assets/projects/outsole-yk/staff-dashboard.webp';
+import adminDashboard from '../../assets/projects/outsole-yk/admin-dashboard.webp';
+import trackingTop from '../../assets/projects/outsole-yk/tracking-top.webp';
+import trackingBottom from '../../assets/projects/outsole-yk/tracking-bottom.webp';
+
+/**
+ * Outsole.yk project page. Doop frames 5ULpkgNMIH (1440), n__vEwWkUg (768), RIFZo5ZzHV (390).
+ * Story text comes from `src/content/projects/outsole-yk.json`; this file holds the layout.
+ */
+type Props = DetailProps<'projects'>;
+const { entry, next, position, total, nextHref } = Astro.props;
+
+const story = readStory(entry);
+const { chapters, facts, prologue, epilogue, outcomeStats, topics } = story;
+const [counter, bench, link] = chapters;
+
+const pad = (n: number) => String(n).padStart(2, '0');
+const ticket = { orderNumber: story.orderNumber, orderStages: story.orderStages };
+---
+
+<Hero {entry} {position} {total} />
+
+<section class="facts" data-doop-id="p1-meta" aria-label="Project facts">
+  <dl>
+    {facts.map((fact) => (
+      <div>
+        <dt>{fact.label}</dt>
+        <dd>{fact.value}</dd>
+      </div>
+    ))}
+  </dl>
+</section>
+
+<section class="prologue" data-doop-id="p1-prologue" aria-labelledby="p1-prologue-title">
+  <h2 id="p1-prologue-title" class="eyebrow">
+    {prologue.eyebrow}
+  </h2>
+  <p class="lead">{story.lead}</p>
+  {prologue.paragraphs.map((paragraph) => (
+    <p class="body">{paragraph}</p>
+  ))}
+</section>
+
+<Chapter id="p1-bento" chapter={counter} {...ticket}>
+  <Stage
+    offset={196}
+    caption="Fig. 01 — The front door: from a first worry to the shop’s address"
+    screens={[
+      {
+        src: landingTop,
+        alt: 'Outsole.yk landing page: hero and the three order steps',
+        part: 'Part 1 of 2 · Hero and order steps',
+      },
+      {
+        src: landingBottom,
+        alt: 'Outsole.yk landing page: services, customer reviews and store address',
+        part: 'Part 2 of 2 · Services, reviews and store',
+      },
+    ]}
+  />
+</Chapter>
+
+<Chapter id="p1-roles" chapter={bench} {...ticket}>
+  <Stage
+    offset={207}
+    caption="Fig. 02 — Behind the counter: the technician’s queue, then the owner’s day"
+    screens={[
+      {
+        src: staffDashboard,
+        alt: 'Outsole.yk staff dashboard with the order queue',
+        part: 'Part 1 of 2 · Staff dashboard',
+      },
+      {
+        src: adminDashboard,
+        alt: 'Outsole.yk admin dashboard with daily numbers, trends, treatments and staff',
+        part: 'Part 2 of 2 · Admin dashboard, full page',
+      },
+    ]}
+  />
+</Chapter>
+
+<section class="quote" data-doop-id="p1-quote">
+  <blockquote>
+    <p>
+      {story.quoteLines.map((line, i) => (
+        <>
+          {i > 0 && <br class="wide" />}
+          {i > 0 && ' '}
+          {line}
+        </>
+      ))}
+    </p>
+  </blockquote>
+</section>
+
+<Chapter id="p1-journey" chapter={link} {...ticket}>
+  <Stage
+    dark
+    offset={302}
+    caption="Fig. 03 — The link in the chat: what Aris opens while waiting"
+    screens={[
+      {
+        src: trackingTop,
+        alt: 'Outsole.yk tracking page: order number, progress steps and dates',
+        part: 'Part 1 of 2 · Order status',
+      },
+      {
+        src: trackingBottom,
+        alt: 'Outsole.yk tracking page: item photos, notes, payment and WhatsApp button',
+        part: 'Part 2 of 2 · Item, notes and payment',
+      },
+    ]}
+  />
+</Chapter>
+
+<MobileStage caption="Fig. 04 — On a phone: the tracking link, the front door and the e-receipt" />
+
+<section class="epilogue" data-doop-id="p1-outcome" aria-labelledby="p1-outcome-title">
+  <p class="eyebrow">{epilogue.eyebrow}</p>
+  <h2 id="p1-outcome-title">
+    {story.epilogueTitleLines.map((line, i) => (
+      <>
+        {i > 0 && <br class="wide" />}
+        {i > 0 && ' '}
+        {line}
+      </>
+    ))}
+  </h2>
+  {epilogue.paragraphs.map((paragraph) => (
+    <p class="body">{paragraph}</p>
+  ))}
+  <ul class="stats">
+    {outcomeStats.map((stat) => (
+      <li>
+        <p class="value">{stat.value}</p>
+        <p class="caption">{stat.label}</p>
+      </li>
+    ))}
+  </ul>
+  <ul class="tags">
+    {topics.map((topic) => (
+      <li class="chip">{topic}</li>
+    ))}
+  </ul>
+</section>
+
+<NextProject
+  href={nextHref}
+  label={`Next story · ${pad(next.data.order)} — ${pad(total)}`}
+  name={next.data.title}
+  teaser={story.nextTeaser}
+  image={next.data.cover}
+/>
+
+<style>
+  /* Shared text styles: mobile first, tablet from 768, desktop from 1024 (Doop 390 / 768 / 1440). */
+  .eyebrow {
+    font-family: var(--font-rv-sans);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    line-height: 1.3;
+    text-transform: uppercase;
+    /* the design's accent, mixed toward the navy so the small text keeps 4.5:1 */
+    color: color-mix(in srgb, var(--color-rv-accent) 72%, var(--color-rv-text));
+  }
+  .body {
+    font-size: 17px;
+    font-weight: 300;
+    letter-spacing: -0.03em;
+    line-height: 1.5;
+  }
+  .body + .body {
+    margin-top: 14px;
+  }
+
+  /* Facts */
+  .facts {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding-inline: 20px;
+  }
+  .facts dl {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 1px solid rgb(20 67 114 / 14%);
+  }
+  .facts div {
+    padding: 24px 12px 24px 0;
+  }
+  .facts div:nth-child(even) {
+    padding: 24px 0 24px 20px;
+    border-left: 1px solid rgb(20 67 114 / 14%);
+  }
+  .facts div:nth-child(n + 3) {
+    border-top: 1px solid rgb(20 67 114 / 14%);
+  }
+  .facts dt {
+    font-family: var(--font-rv-sans);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+  .facts dd {
+    margin-top: 14px;
+    font-size: 22px;
+    font-weight: 300;
+    letter-spacing: -0.05em;
+    line-height: 1.1;
+  }
+
+  /* Prologue */
+  .prologue {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 72px 20px 0;
+  }
+  .lead {
+    margin-top: 24px;
+    font-size: 28px;
+    font-weight: 300;
+    letter-spacing: -0.045em;
+    line-height: 1.16;
+  }
+  .prologue .body {
+    margin-top: 24px;
+  }
+  .prologue .body + .body {
+    margin-top: 14px;
+  }
+
+  /* Pull quote */
+  .quote {
+    padding: 88px 20px 0;
+    text-align: center;
+  }
+  .quote p {
+    font-size: 44px;
+    font-weight: 500;
+    letter-spacing: -0.05em;
+    line-height: 1;
+    color: var(--color-rv-accent);
+    text-wrap: balance;
+  }
+  .wide {
+    display: none;
+  }
+
+  /* Epilogue */
+  .epilogue {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 88px 20px 0;
+  }
+  .epilogue h2 {
+    margin-top: 20px;
+    font-size: 38px;
+    font-weight: 500;
+    letter-spacing: -0.05em;
+    line-height: 0.98;
+  }
+  .epilogue .body {
+    margin-top: 22px;
+  }
+  .stats {
+    margin-top: 36px;
+    border-top: 1px solid rgb(20 67 114 / 14%);
+  }
+  .stats li {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 0;
+    border-bottom: 1px solid rgb(20 67 114 / 14%);
+  }
+  .value {
+    flex: none;
+    width: 96px;
+    font-family: var(--font-rv-sans);
+    font-size: 72px;
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    line-height: 1;
+    color: var(--color-rv-accent);
+  }
+  .caption {
+    font-size: 16px;
+    font-weight: 300;
+    letter-spacing: -0.03em;
+    line-height: 1.3;
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 32px;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    height: 34px;
+    padding: 0 16px;
+    border-radius: 999px;
+    background: var(--color-rv-wash);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  @media (width >= 768px) {
+    .prologue,
+    .epilogue {
+      max-width: 824px;
+    }
+    .facts {
+      padding-inline: 32px;
+    }
+    .facts div {
+      padding: 24px 0;
+    }
+    .facts div:nth-child(even) {
+      padding: 24px 0 24px 28px;
+    }
+    .facts dd {
+      font-size: 24px;
+      line-height: 1.05;
+    }
+
+    .prologue {
+      padding: 96px 32px 0;
+    }
+    .lead {
+      margin-top: 26px;
+      font-size: 32px;
+    }
+    .prologue .body {
+      margin-top: 20px;
+      font-size: 18px;
+    }
+    .prologue .body + .body {
+      margin-top: 14px;
+    }
+
+    .quote {
+      padding: 96px 32px 0;
+    }
+    .quote p {
+      font-size: 56px;
+    }
+    .wide {
+      display: inline;
+    }
+
+    .epilogue {
+      padding: 96px 32px 0;
+    }
+    .epilogue h2 {
+      margin-top: 22px;
+      font-size: 46px;
+    }
+    .epilogue .body {
+      margin-top: 20px;
+      font-size: 18px;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 48px;
+      padding-top: 32px;
+    }
+    .stats li {
+      display: block;
+      padding: 0;
+      border-bottom: 0;
+    }
+    .value {
+      width: auto;
+      font-size: 76px;
+    }
+    .caption {
+      margin-top: 12px;
+      font-size: 15px;
+    }
+    .tags {
+      margin-top: 40px;
+    }
+  }
+
+  @media (width >= 1024px) {
+    .facts div {
+      padding: 28px 0;
+    }
+    .facts div:nth-child(n) {
+      border-top: 0;
+    }
+    .facts dl {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .facts div:nth-child(n + 2) {
+      padding: 28px 0 28px 32px;
+      border-left: 1px solid rgb(20 67 114 / 14%);
+    }
+    .facts dd {
+      margin-top: 16px;
+      font-size: 26px;
+    }
+
+    .prologue {
+      padding-top: 150px;
+    }
+    .lead {
+      margin-top: 30px;
+      font-size: 40px;
+    }
+    .prologue .body {
+      margin-top: 26px;
+      font-size: 22px;
+    }
+
+    .quote {
+      padding-top: 150px;
+    }
+    .quote p {
+      font-size: clamp(56px, 6.11vw, 88px);
+    }
+
+    .epilogue {
+      padding-top: 150px;
+    }
+    .epilogue h2 {
+      margin-top: 26px;
+      font-size: 68px;
+    }
+    .epilogue .body {
+      margin-top: 26px;
+      font-size: 22px;
+    }
+    .stats {
+      margin-top: 56px;
+      padding-top: 36px;
+    }
+    .value {
+      font-size: 88px;
+    }
+    .caption {
+      font-size: 16px;
+    }
+    .tags {
+      margin-top: 44px;
+    }
+  }
+</style>

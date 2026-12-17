@@ -1,0 +1,178 @@
+---
+import Headline from './Headline.astro';
+
+interface Props {
+  eyebrow: string;
+  titleLines: string[];
+  paragraphs: string[];
+  stats: { value: string; label: string }[];
+  tags: string[];
+}
+
+const { eyebrow, titleLines, paragraphs, stats, tags } = Astro.props;
+---
+
+<section class="epilogue" data-doop-id="p2-outcome" data-doop-name="Epilogue">
+  <p class="mono lbl">{eyebrow}</p>
+  <h2>
+    <Headline lines={titleLines} />
+  </h2>
+  {paragraphs.map((p) => (
+    <p class="body">{p}</p>
+  ))}
+  <dl class="stats">
+    {stats.map((s) => (
+      <div class="stat">
+        <dt class="num">{s.value}</dt>
+        <dd>{s.label}</dd>
+      </div>
+    ))}
+  </dl>
+  <ul class="tags">
+    {tags.map((t) => (
+      <li class="chip">{t}</li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .epilogue {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 64px 20px 0;
+    text-align: center;
+  }
+  h2 {
+    margin-top: 16px;
+    font-size: 38px;
+    font-weight: 500;
+    letter-spacing: -0.055em;
+    line-height: 0.98;
+  }
+  .body {
+    margin-top: 20px;
+    text-align: left;
+  }
+  .stats {
+    margin-top: 36px;
+    border-top: 1px solid var(--line);
+    text-align: left;
+  }
+  .stat {
+    display: grid;
+    grid-template-columns: 84px 1fr;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .num {
+    font-family: var(--font-rv-sans);
+    font-size: 64px;
+    font-weight: 700;
+    letter-spacing: -0.06em;
+    line-height: 0.9;
+    color: var(--color-rv-accent);
+  }
+  dd {
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1.35;
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 28px;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    height: 34px;
+    padding: 0 15px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--color-rv-white);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  @media (width >= 768px) {
+    .epilogue {
+      padding: 88px 32px 0;
+    }
+    h2 {
+      margin-top: 20px;
+      font-size: 56px;
+    }
+    .body {
+      width: min(600px, 100%);
+      margin: 26px auto 0;
+      text-align: center;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-top: 48px;
+      border-bottom: 1px solid var(--line);
+      text-align: center;
+    }
+    .stat {
+      display: block;
+      padding: 30px 14px;
+      border-bottom: 0;
+    }
+    .stat + .stat {
+      border-left: 1px solid var(--line);
+    }
+    .num {
+      font-size: 76px;
+    }
+    dd {
+      margin-top: 12px;
+      font-size: 15px;
+    }
+    .tags {
+      margin-top: 36px;
+    }
+    .chip {
+      height: 32px;
+    }
+  }
+  @media (width >= 1200px) {
+    .epilogue {
+      padding-top: 170px;
+    }
+    h2 {
+      margin-top: 24px;
+      font-size: clamp(64px, 6.4vw, 92px);
+    }
+    .body {
+      width: min(700px, 100%);
+      margin-top: 30px;
+    }
+    .stats {
+      margin-top: 64px;
+    }
+    .stat {
+      padding: 36px 20px;
+    }
+    .num {
+      font-size: 110px;
+    }
+    dd {
+      margin-top: 14px;
+      font-size: 17px;
+    }
+    .tags {
+      margin-top: 44px;
+    }
+    .chip {
+      height: 34px;
+      padding: 0 16px;
+    }
+  }
+</style>

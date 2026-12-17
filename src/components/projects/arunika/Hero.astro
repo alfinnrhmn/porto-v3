@@ -1,0 +1,406 @@
+---
+import ProjectLabel from '../ProjectLabel.astro';
+import { Image } from 'astro:assets';
+import laptop from '../../../assets/projects/arunika/hero-laptop.jpg';
+
+/**
+ * Hero of /projects/arunika. One screen tall on desktop (900 px at 1440x900, `100svh` based, never
+ * shorter than 820 px), 1080 px on tablet and 1000 px on mobile as the frames show. It is `sticky`
+ * (pure CSS) so the glass sheet that follows slides over the bottom of the photo.
+ */
+interface Props {
+  lineOne: string;
+  highlight: string;
+  title: string;
+  intro: string;
+  position: number;
+  total: number;
+}
+const { lineOne, highlight, title, intro, position, total } = Astro.props;
+---
+
+<section class="hero" data-doop-id="p3-hero" data-hero>
+  <Image
+    class="mockup"
+    src={laptop}
+    alt="Arunika website on a laptop held up against the sky by two hands"
+    widths={[760, 1166, 1750, 2160]}
+    sizes="(min-width: 1200px) 1166px, (min-width: 768px) 880px, 156vw"
+    format="webp"
+    quality={80}
+    loading="eager"
+    fetchpriority="high"
+    decoding="async"
+  />
+  <div class="top">
+    <div class="wash" aria-hidden="true"></div>
+    <div class="copy">
+      <header class="bar">
+        <a class="all" href="/works">
+          <span aria-hidden="true">←</span>All works
+        </a>
+        <ProjectLabel name={title} {position} {total} />
+      </header>
+      <h1 class="headline">
+        <span class="ln">{lineOne}</span>
+        <span class="ln">
+          <span class="sel">
+            <span class="box" aria-hidden="true">
+              <i class="hd tl"></i>
+              <i class="hd tr"></i>
+              <i class="hd bl"></i>
+              <i class="hd br"></i>
+            </span>
+            <span class="it">{highlight}</span>
+          </span>
+        </span>
+      </h1>
+      <div class="intro">
+        <p class="sub">
+          <strong>{title}</strong> {intro}
+        </p>
+        <div class="buttons">
+          <a class="cta" href="#website">
+            Explore the website
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"></path>
+            </svg>
+          </a>
+          <a class="cta ghost" href="#booking">
+            See the booking flow
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    /* grows a little with the width so the laptop never rides up into the text (frame: 1000 px at 390) */
+    --h: max(1000px, calc(1000px + (100vw - 390px) * 0.24));
+    --iw: calc(607px + (100vw - 390px) * 0.35);
+    --ib: -0.1796;
+    --wash-over: 70px;
+    --wash-fade: 140px;
+    position: sticky;
+    /* a hero taller than the screen stops when its bottom edge reaches the bottom of the screen */
+    top: min(0px, calc(100svh - var(--h)));
+    z-index: 0;
+    height: var(--h);
+    overflow: hidden;
+    background: linear-gradient(
+      #a8caf6 0,
+      #a8caf6 300px,
+      #d3e0f8 500px,
+      #d0def8 700px,
+      #d0e0f6 100%
+    );
+  }
+  .hero :global(.mockup) {
+    position: absolute;
+    left: 50%;
+    bottom: calc(var(--iw) * var(--ib));
+    translate: -50% 0;
+    width: var(--iw);
+    max-width: none;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  }
+  .top {
+    position: relative;
+    z-index: 1;
+  }
+  .wash {
+    position: absolute;
+    inset: 0 0 calc(-1 * var(--wash-over));
+    background: linear-gradient(
+      var(--bg) 0,
+      var(--bg) calc(100% - var(--wash-fade)),
+      color-mix(in srgb, var(--bg) 0%, transparent) 100%
+    );
+  }
+  .copy {
+    position: relative;
+    max-width: var(--col);
+    margin: 0 auto;
+    padding: 96px 20px 0;
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--font-sans);
+    letter-spacing: -0.05em;
+    line-height: 1;
+  }
+  .all {
+    display: inline-flex;
+    align-items: center;
+    /* 44 px tap target without making the bar taller */
+    padding: 12px 0;
+    margin: -12px 0;
+    font-size: 16px;
+  }
+  .all span {
+    margin-right: 6px;
+  }
+
+  .headline {
+    margin-top: 30px;
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: clamp(42px, 13.33vw, 80px);
+    letter-spacing: -0.045em;
+    line-height: 1.1;
+    white-space: nowrap;
+    -webkit-font-smoothing: antialiased;
+  }
+  .ln {
+    display: block;
+  }
+  .ln + .ln {
+    margin-top: 10px;
+  }
+  .sel {
+    position: relative;
+    display: inline-block;
+    padding: 0 0.256em 0 0.144em;
+    font-size: 1.2em;
+    line-height: 1.08;
+  }
+  .box {
+    position: absolute;
+    inset: 3px 0 -2px;
+    border: 1.5px solid var(--color-rv-accent);
+    border-radius: 2px;
+    background: color-mix(in srgb, var(--color-rv-accent) 12%, transparent);
+  }
+  .hd {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: var(--color-rv-white);
+    border: 2px solid var(--color-rv-accent);
+    border-radius: 2px;
+  }
+  .tl {
+    left: -5px;
+    top: -5px;
+  }
+  .tr {
+    right: -5px;
+    top: -5px;
+  }
+  .bl {
+    left: -5px;
+    bottom: -5px;
+  }
+  .br {
+    right: -5px;
+    bottom: -5px;
+  }
+
+  .intro {
+    margin-top: 24px;
+  }
+  .sub {
+    font-size: 17px;
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 1.5;
+  }
+  .buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 24px;
+  }
+  .cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: 52px;
+    padding: 0 20px;
+    border-radius: 10px;
+    background: var(--color-rv-text);
+    color: var(--color-rv-white);
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 20%),
+      0 14px 24px -12px rgb(20 67 114 / 70%);
+    transition:
+      transform 0.25s,
+      background 0.25s,
+      color 0.25s;
+  }
+  .cta:hover {
+    transform: translateY(-2px);
+    background: var(--label);
+  }
+  .cta.ghost {
+    background: var(--color-rv-white);
+    color: var(--color-rv-text);
+    border: 1px solid var(--line);
+    box-shadow: none;
+  }
+  .cta.ghost:hover {
+    background: var(--label);
+    color: var(--color-rv-white);
+  }
+
+  @media (width >= 768px) {
+    .hero {
+      --h: 1080px;
+      --iw: 880px;
+      --ib: -0.2955;
+      --wash-over: 44px;
+      --wash-fade: 190px;
+    }
+    .copy {
+      padding: 112px 32px 0;
+    }
+    .all {
+      font-size: 18px;
+    }
+    .bar {
+      gap: 24px;
+    }
+    .headline {
+      margin-top: 44px;
+      font-size: 80px;
+    }
+    .sel {
+      padding: 0 0.229em 0 0.125em;
+    }
+    .hd {
+      width: 11px;
+      height: 11px;
+    }
+    .intro {
+      margin-top: 16px;
+    }
+    .sub {
+      width: 580px;
+      max-width: 100%;
+      font-size: 18px;
+    }
+    .buttons {
+      flex-direction: row;
+      align-items: center;
+      margin-top: 48px;
+    }
+    .cta {
+      height: 50px;
+    }
+  }
+
+  @media (width >= 1200px) {
+    .hero {
+      --h: clamp(820px, 100vh, 1200px);
+      --h: clamp(820px, 100svh, 1200px);
+      --iw: min(1166px, 81vw, calc(var(--h) * 1.2956));
+      --ib: -0.4134;
+      --wash-over: 50px;
+    }
+    .copy {
+      padding: 132px 44px 0;
+    }
+    .all {
+      font-size: 20px;
+    }
+    .bar {
+      /* the column is padded 44px; the title row sits at 32px like the header */
+      margin-inline: -12px;
+      gap: 42px;
+    }
+    .headline {
+      margin-top: 28px;
+      margin-left: -8px;
+      /* the whitespace between the two lines stays in the text for readers but takes no room */
+      --fs: clamp(76px, 7.5vw, 108px);
+      font-size: 0;
+    }
+    .sel {
+      padding: 0 0.2em 0 0.108em;
+    }
+    .ln {
+      display: inline-block;
+      font-size: var(--fs);
+      letter-spacing: -0.045em;
+    }
+    .ln + .ln {
+      margin-top: 0;
+      margin-left: 24px;
+    }
+    .intro {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 20px;
+    }
+    .sub {
+      width: 600px;
+      font-size: 19px;
+    }
+    .buttons {
+      margin-top: 0;
+      gap: 12px;
+    }
+    .cta {
+      height: 54px;
+      padding: 0 26px;
+      font-size: 17px;
+    }
+  }
+
+  /*
+   * The route imports every project view, so the global nav rules of the dark Eye-Sky hero reach this
+   * page too. Restore the navy nav here, scoped to a page that has this hero.
+   */
+  :global(body:has(.arunika) header.top .logo) {
+    color: var(--color-rv-text);
+  }
+  :global(body:has(.arunika) header.top .logo i) {
+    color: var(--color-rv-accent);
+  }
+  :global(body:has(.arunika) header.top .menu-btn) {
+    background: var(--color-rv-white) !important;
+    border-color: rgb(20 67 114 / 16%) !important;
+  }
+  :global(body:has(.arunika) header.top .menu-btn i) {
+    background: var(--color-rv-text) !important;
+  }
+
+  /* No sticky cover effect when the visitor asked for less motion: the glass still overlaps the photo. */
+  @media (prefers-reduced-motion: reduce) {
+    .hero {
+      position: relative;
+      top: auto;
+    }
+  }
+
+  /* this hero is a centred 768px column up to desktop: the header keeps to it, like the title row */
+  @media (768px <= width < 1200px) {
+    :global(body:has([data-doop-id='p3-hero']) header.top) {
+      max-width: 768px;
+    }
+  }
+</style>

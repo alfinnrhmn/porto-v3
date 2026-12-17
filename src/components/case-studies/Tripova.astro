@@ -1,0 +1,1153 @@
+---
+import { Image } from 'astro:assets';
+import type { DetailProps } from '../../lib/detail';
+import NextBand from '../detail/NextBand.astro';
+import Screen from './tripova/Screen.astro';
+import heroPhoto from '../../assets/home/mock-tripova.jpg';
+import homeFirstScreen from '../../assets/case-studies/tripova/home-first-screen.jpg';
+import packageFirstScreen from '../../assets/case-studies/tripova/package-first-screen.jpg';
+import homePart1 from '../../assets/case-studies/tripova/home-part-1.jpg';
+import homePart2 from '../../assets/case-studies/tripova/home-part-2.jpg';
+import packageFull from '../../assets/case-studies/tripova/package-full.jpg';
+
+/**
+ * Tripova case study. Doop frames: desktop KIDK7qEyV6, tablet 6zildMEHbW, mobile nVnTIfUt_X.
+ * Story text comes from `src/content/case-studies/tripova.json`; captions and screen labels stay here.
+ */
+type Props = DetailProps<'caseStudies'>;
+const { entry, next, position, total, nextHref } = Astro.props;
+const data = entry.data;
+
+interface Chapter {
+  id: string;
+  eyebrow: string;
+  title: string;
+  paragraphs?: string[];
+  travellers?: { name: string; line: string; text: string }[];
+  decisions?: { title: string; text: string }[];
+  steps?: { title: string; text: string }[];
+}
+const chapters = data.chapters as Chapter[];
+const chapter = (id: string) => {
+  const found = chapters.find((c) => c.id === id);
+  if (!found) throw new Error(`tripova.json: chapter "${id}" is missing`);
+  return found;
+};
+const prologue = chapter('prologue');
+const who = chapter('who');
+const decisions = chapter('decisions');
+const path = chapter('path');
+const epilogue = data.epilogue;
+const byline = data.byline as string;
+const pillLabels = ['Web design', 'UI/UX', 'Travel', 'Figma'];
+// Captions differ by one word between wide (side by side) and narrow (stacked) layouts.
+const fig2 = [
+  'Fig. 2 — “Every trip has a story. What’s yours?” The calm water leaves room for the words. ',
+  'Beside',
+  'Below',
+  ' it, a package page.',
+];
+const fig3 = [
+  'Fig. 3 — The home page from top to bottom, ',
+  'beside',
+  'then',
+  ' the package page.',
+];
+const nextOrder = next.data.order;
+// Desktop breaks the headline after the comma ("Start with the story," / "not the map."); narrower screens wrap.
+const [titleHead, titleTail = ''] = data.heroTitle.split(/(?<=,)(?= )/);
+---
+
+<article class="tripova">
+  <section class="hero" data-doop-id="cs3-hero" data-hero aria-labelledby="tripova-title">
+    <div class="hero-in">
+      <div class="meta">
+        <a class="back" href="/works">
+          ← All works
+        </a>
+        <p class="mono case-no">
+          <span>{data.title}</span>
+          <span class="sep"> · </span>
+          <span>
+            Case study {position} of {total}
+          </span>
+        </p>
+      </div>
+      <h1 id="tripova-title">
+        {titleHead}
+        <br class="wide-break" />
+        {titleTail}
+      </h1>
+      <div class="author">
+        <div>
+          <p class="author-name">Alfin Rahman</p>
+          <p class="author-role">{byline}</p>
+        </div>
+        <a class="btn mono" href="/contact">
+          Get in touch ↗
+        </a>
+      </div>
+      <figure class="hero-figure">
+        <Image
+          src={heroPhoto}
+          alt="Tripova website on a laptop in soft window light"
+          widths={[700, 1100, 1376, 1600]}
+          sizes="(min-width: 1440px) 1376px, calc(100vw - 40px)"
+          format="webp"
+          quality={80}
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+        />
+        <figcaption class="cap">Fig. 1 — Tripova, open on a quiet desk.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="prologue" data-doop-id="cs3-prologue" aria-labelledby="chapter-prologue">
+    <div class="col prologue-text">
+      <p class="lead">{data.lead}</p>
+      <p class="mono eyebrow prologue-eyebrow">{prologue.eyebrow}</p>
+      <h2 id="chapter-prologue" class="h2">
+        {prologue.title}
+      </h2>
+      {prologue.paragraphs?.map((p) => (
+        <p class="body">{p}</p>
+      ))}
+    </div>
+    <div class="stage stage-dark">
+      <div class="pair">
+        <div class="pair-item">
+          <p class="mono screen-label">Home · first screen</p>
+          <Screen title="Tripova — Home" bar="plain-mobile-color">
+            <div class="first-screen">
+              <Image
+                src={homeFirstScreen}
+                alt="Tripova home screen: a turquoise mountain lake with rowing boats and the headline Every trip has a story"
+                widths={[480, 700, 1080]}
+                sizes="(min-width: 1200px) 624px, (min-width: 768px) 318px, 350px"
+                format="webp"
+                quality={80}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </Screen>
+        </div>
+        <div class="pair-item pair-offset">
+          <p class="mono screen-label">Package · detail screen</p>
+          <Screen title="Tripova — Package detail" bar="plain-mobile-color">
+            <div class="first-screen">
+              <Image
+                src={packageFirstScreen}
+                alt="Tripova package screen: photographs of the Dubai trip above its description"
+                widths={[480, 700, 1248]}
+                sizes="(min-width: 1200px) 624px, (min-width: 768px) 318px, 350px"
+                format="webp"
+                quality={80}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </Screen>
+        </div>
+      </div>
+      <p class="cap">
+        {fig2[0]}
+        <span class="wide-only">{fig2[1]}</span>
+        <span class="narrow-only">{fig2[2]}</span>
+        {fig2[3]}
+      </p>
+    </div>
+  </section>
+
+  <section
+    class="stage stage-wash fullpage"
+    data-doop-id="cs3-fullpage"
+    aria-label="Full page screens"
+  >
+    <p class="mono eyebrow narrow-only fullpage-label" aria-hidden="true">
+      Full pages
+    </p>
+    <div class="fullpage-grid">
+      <div class="home-full">
+        <div class="part">
+          <p class="mono screen-label dark">Home · Part 1 / 2</p>
+          <Screen title="Tripova — Home, full page" bar="color" join="first">
+            <Image
+              src={homePart1}
+              alt="Tripova home page, part 1: hero, popular destinations and travel packages"
+              widths={[350, 648, 1080]}
+              sizes="(min-width: 1200px) 648px, (min-width: 768px) 656px, 350px"
+              format="webp"
+              quality={80}
+              loading="lazy"
+              decoding="async"
+            />
+          </Screen>
+        </div>
+        <div class="part">
+          <p class="mono screen-label dark">Home · Part 2 / 2</p>
+          <Screen title="Tripova — Home, continued" bar="color" join="last">
+            <Image
+              src={homePart2}
+              alt="Tripova home page, part 2: planning steps, traveller reviews, enquiry form and footer"
+              widths={[350, 648, 1080]}
+              sizes="(min-width: 1200px) 648px, (min-width: 768px) 656px, 350px"
+              format="webp"
+              quality={80}
+              loading="lazy"
+              decoding="async"
+            />
+          </Screen>
+        </div>
+      </div>
+      <div class="package-full">
+        <p class="mono screen-label dark">Package detail · full page</p>
+        <Screen title="Tripova — Package detail" bar="color">
+          <Image
+            src={packageFull}
+            alt="Tripova package detail page for the Dubai luxury trip: photos, itinerary, what is included and the booking form"
+            widths={[350, 648, 1296]}
+            sizes="(min-width: 1200px) 648px, (min-width: 768px) 656px, 350px"
+            format="webp"
+            quality={80}
+            loading="lazy"
+            decoding="async"
+          />
+        </Screen>
+      </div>
+    </div>
+    <p class="cap">
+      {fig3[0]}
+      <span class="desk-only">{fig3[1]}</span>
+      <span class="below-desk-only">{fig3[2]}</span>
+      {fig3[3]}
+    </p>
+  </section>
+
+  <section class="who" data-doop-id="cs3-who" aria-labelledby="chapter-who">
+    <div class="col">
+      <p class="mono eyebrow">{who.eyebrow}</p>
+      <h2 id="chapter-who" class="h2 who-title">
+        {who.title}
+      </h2>
+      <ol class="travellers">
+        {who.travellers?.map((t, i) => (
+          <li class="traveller">
+            <p class="mono num">{String(i + 1).padStart(2, '0')}</p>
+            <h3>{t.name}</h3>
+            <div class="traveller-text">
+              <p class="traveller-line">{t.line}</p>
+              <p class="body">{t.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section
+    class="stage stage-wash decisions"
+    data-doop-id="cs3-decisions"
+    aria-labelledby="chapter-decisions"
+  >
+    <p class="mono eyebrow">{decisions.eyebrow}</p>
+    <h2 id="chapter-decisions" class="pull">
+      {decisions.title}
+    </h2>
+    <ol class="decision-list">
+      {decisions.decisions?.map((d, i) => (
+        <li>
+          <p class="mono num narrow-only">{String(i + 1).padStart(2, '0')}</p>
+          <h3>{d.title}</h3>
+          <p class="body">{d.text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="stage stage-dark path" data-doop-id="cs3-path" aria-labelledby="chapter-path">
+    <p class="mono">{path.eyebrow}</p>
+    <h2 id="chapter-path" class="h2 path-title">
+      {path.title}
+    </h2>
+    <ol class="trip">
+      {path.steps?.map((s) => (
+        <li>
+          <h3>{s.title}</h3>
+          <p class="body">{s.text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  {epilogue && (
+    <section class="epilogue" data-doop-id="cs3-takeaway" aria-labelledby="chapter-epilogue">
+      <div class="col">
+        <p class="mono eyebrow">{epilogue.eyebrow}</p>
+        <h2 id="chapter-epilogue" class="h2">
+          {epilogue.title}
+        </h2>
+        {epilogue.paragraphs.map((p) => (
+          <p class="body">{p}</p>
+        ))}
+        <ul class="tags" aria-label="Project tags">
+          {pillLabels.map((label) => (
+            <li class="tag">{label}</li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <NextBand
+    href={nextHref}
+    label={`Next story · ${nextOrder} of ${total} · ${next.data.title}`}
+    title={next.data.heroTitle}
+    image={next.data.cover}
+    tablet="side"
+    mobile="inset"
+    compact
+    imageAlt={next.data.coverAlt}
+  />
+</article>
+
+<style>
+  /* Mobile first: values of frame nVnTIfUt_X; 768+ follows 6zildMEHbW; 1200+ follows KIDK7qEyV6. */
+  .tripova {
+    --pad: 20px;
+    --eyebrow-ink: color-mix(in srgb, var(--color-rv-accent) 60%, var(--color-rv-text));
+    overflow-x: clip;
+  }
+
+  /* shared type */
+  .mono {
+    font-family: var(--font-rv-sans);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+  .eyebrow {
+    color: var(--eyebrow-ink);
+  }
+  .body {
+    font-size: 16px;
+    font-weight: 300;
+    letter-spacing: -0.025em;
+    line-height: 1.5;
+  }
+  .body + .body {
+    margin-top: 14px;
+  }
+  .lead {
+    font-size: 26px;
+    font-weight: 200;
+    letter-spacing: -0.05em;
+    line-height: 1.15;
+  }
+  .h2 {
+    font-size: 36px;
+    font-weight: 500;
+    letter-spacing: -0.05em;
+    line-height: 1;
+  }
+  .cap {
+    margin-top: 18px;
+    font-size: 13px;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    line-height: 1.4;
+    text-align: center;
+    opacity: 0.85;
+  }
+  .col {
+    padding: 56px var(--pad) 52px;
+  }
+  .wide-only,
+  .wide-break,
+  .desk-only {
+    display: none;
+  }
+
+  /* hero */
+  .hero {
+    padding: 84px var(--pad) 0;
+  }
+  .hero-in {
+    max-width: 1376px;
+    margin: 0 auto;
+  }
+  .meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 44px;
+  }
+  .back {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 16px;
+    letter-spacing: -0.04em;
+  }
+  .case-no {
+    font-size: 10px;
+    text-align: right;
+  }
+  .case-no span {
+    display: block;
+  }
+  .case-no .sep {
+    display: none;
+  }
+  h1 {
+    margin-top: 20px;
+    font-size: clamp(44px, 15.4vw, 60px);
+    font-weight: 500;
+    letter-spacing: -0.055em;
+    line-height: 0.92;
+    text-align: center;
+    text-wrap: balance;
+  }
+  .author {
+    margin-top: 28px;
+    padding-top: 18px;
+    border-top: 1px solid rgb(20 67 114 / 16%);
+  }
+  .author-name {
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: -0.04em;
+  }
+  .author-role {
+    margin-top: 4px;
+    font-size: 15px;
+    font-weight: 300;
+    letter-spacing: -0.025em;
+    line-height: 1.5;
+    opacity: 0.75;
+  }
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 48px;
+    margin-top: 16px;
+    padding: 0 22px;
+    border-radius: var(--radius-pill);
+    background: var(--color-rv-text);
+    color: var(--color-rv-white);
+    font-size: 12px;
+    transition:
+      translate 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 0.2s;
+  }
+  .btn:hover {
+    translate: 0 -2px;
+    background: var(--color-rv-deep);
+  }
+  .hero-figure {
+    margin-top: 20px;
+  }
+  .hero-figure img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 350 / 440;
+    object-fit: cover;
+    object-position: 50% 56%;
+    border-radius: 22px;
+  }
+
+  /* prologue */
+  .prologue-text {
+    padding-top: 52px;
+    padding-bottom: 48px;
+  }
+  .prologue-eyebrow {
+    margin-top: 56px;
+  }
+  .prologue-text .h2 {
+    margin-top: 16px;
+  }
+  .prologue-text .body {
+    font-size: 17px;
+  }
+  .prologue-text .h2 + .body {
+    margin-top: 22px;
+  }
+
+  /* stages (rounded panels) */
+  .stage {
+    border-radius: 28px;
+    overflow: hidden;
+  }
+  .stage-dark {
+    background: var(--color-rv-text);
+    color: var(--color-rv-white);
+  }
+  .stage-wash {
+    background: var(--color-rv-wash);
+  }
+  .stage-dark .cap {
+    opacity: 0.85;
+  }
+  .prologue .stage {
+    padding: 32px var(--pad) 30px;
+  }
+  .pair {
+    display: grid;
+    row-gap: 24px;
+  }
+  .pair-item .screen-label {
+    margin-bottom: 10px;
+    opacity: 0.85;
+  }
+  .first-screen {
+    aspect-ratio: 8 / 5;
+    overflow: hidden;
+  }
+  .first-screen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+  .screen-label.dark {
+    color: var(--color-rv-text);
+  }
+
+  /* full pages */
+  .fullpage {
+    margin-top: 24px;
+    padding: 32px var(--pad) 30px;
+  }
+  .fullpage-grid {
+    margin-top: 16px;
+  }
+  .home-full .part + .part {
+    margin-top: 22px;
+  }
+  .part .screen-label,
+  .package-full .screen-label {
+    margin-bottom: 10px;
+  }
+  .package-full {
+    margin-top: 26px;
+  }
+  .home-full img,
+  .package-full img {
+    width: 100%;
+    height: auto;
+  }
+  .fullpage .cap {
+    margin-top: 18px;
+  }
+
+  /* chapter one: who is travelling */
+  .who-title {
+    margin: 16px 0 28px;
+  }
+  .travellers {
+    border-bottom: 1px solid rgb(20 67 114 / 20%);
+  }
+  .traveller {
+    display: grid;
+    grid-template-columns: 34px 1fr;
+    column-gap: 8px;
+    padding: 20px 0 22px;
+    border-top: 1px solid rgb(20 67 114 / 20%);
+  }
+  .traveller .num {
+    padding-top: 8px;
+  }
+  .traveller h3 {
+    font-size: 34px;
+    font-weight: 500;
+    letter-spacing: -0.05em;
+    line-height: 1;
+  }
+  .traveller-text {
+    grid-column: 2;
+    margin-top: 10px;
+  }
+  .traveller-line {
+    font-size: 21px;
+    font-weight: 200;
+    letter-spacing: -0.05em;
+    line-height: 1.15;
+  }
+  .traveller-text .body {
+    margin-top: 8px;
+  }
+
+  /* chapter two: three decisions */
+  .decisions {
+    padding: 48px var(--pad);
+  }
+  .pull {
+    margin: 24px 0 40px;
+    color: var(--color-rv-accent);
+    font-size: 44px;
+    font-weight: 500;
+    letter-spacing: -0.055em;
+    line-height: 0.92;
+    white-space: pre-line;
+  }
+  .decision-list li {
+    padding: 22px 0 26px;
+    border-top: 1px solid rgb(20 67 114 / 20%);
+  }
+  .decision-list li:last-child {
+    padding-bottom: 0;
+  }
+  .decision-list .num {
+    opacity: 0.75;
+  }
+  .decision-list h3 {
+    margin-top: 12px;
+    font-size: 28px;
+    font-weight: 500;
+    letter-spacing: -0.05em;
+    line-height: 1;
+  }
+  .decision-list .body {
+    margin-top: 12px;
+  }
+
+  /* chapter three: the way through */
+  .path {
+    margin-top: 24px;
+    padding: 48px var(--pad);
+  }
+  .path-title {
+    margin: 16px 0 40px;
+  }
+  .trip {
+    margin-left: 8px;
+  }
+  .trip li {
+    position: relative;
+    padding: 0 0 30px 26px;
+    border-left: 2px solid var(--color-rv-white);
+  }
+  .trip li:last-child {
+    padding-bottom: 0;
+  }
+  .trip li::before {
+    content: '';
+    position: absolute;
+    left: -9px;
+    top: 0;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--color-rv-white);
+  }
+  .trip h3 {
+    margin-top: -4px;
+    font-size: 32px;
+    font-weight: 500;
+    letter-spacing: -0.05em;
+    line-height: 1;
+  }
+  .trip .body {
+    margin-top: 10px;
+  }
+
+  /* epilogue */
+  .epilogue .col {
+    padding: 56px var(--pad);
+  }
+  .epilogue .h2 {
+    margin-top: 16px;
+  }
+  .epilogue .h2 + .body {
+    margin-top: 20px;
+  }
+  .epilogue .body {
+    font-size: 17px;
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+  }
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    height: 36px;
+    padding: 0 16px;
+    border-radius: var(--radius-pill);
+    background: var(--color-rv-wash);
+    font-size: 14px;
+    letter-spacing: -0.02em;
+  }
+
+  /* tablet */
+  @media (width >= 768px) {
+    .tripova {
+      --pad: 32px;
+    }
+    .mono {
+      font-size: 13px;
+      letter-spacing: -0.05em;
+      line-height: 1;
+    }
+    .body {
+      font-size: 19px;
+      line-height: 1.45;
+      letter-spacing: -0.03em;
+    }
+    .body + .body {
+      margin-top: 16px;
+    }
+    .lead {
+      font-size: 30px;
+      line-height: 1.15;
+    }
+    .h2 {
+      font-size: 44px;
+    }
+    .cap {
+      margin-top: 22px;
+      font-size: 14px;
+      line-height: 1.35;
+      opacity: 0.8;
+    }
+    .col {
+      max-width: 800px;
+      margin-inline: auto;
+      padding: 72px var(--pad);
+    }
+    .wide-only {
+      display: inline;
+    }
+    .narrow-only {
+      display: none;
+    }
+
+    .hero {
+      padding-top: 124px;
+    }
+    .meta {
+      align-items: baseline;
+      min-height: 0;
+    }
+    .back {
+      display: inline;
+      min-height: 0;
+      font-size: 18px;
+    }
+    .case-no {
+      font-size: 13px;
+    }
+    .case-no span {
+      display: inline;
+    }
+    .case-no .sep {
+      display: inline;
+    }
+    h1 {
+      margin-top: 44px;
+      font-size: clamp(88px, 11.5vw, 104px);
+    }
+    .author {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 40px;
+      padding: 18px 0;
+    }
+    .author-role {
+      margin-top: 0;
+      font-size: 16px;
+    }
+    .btn {
+      flex: none;
+      height: 44px;
+      margin-top: 0;
+      font-size: 13px;
+    }
+    .hero-figure {
+      margin-top: 8px;
+    }
+    .hero-figure img {
+      aspect-ratio: 704 / 480;
+      border-radius: 28px;
+    }
+
+    .prologue-text {
+      padding-top: 72px;
+      padding-bottom: 56px;
+    }
+    .prologue-eyebrow {
+      margin-top: 72px;
+    }
+    .prologue-text .h2 {
+      margin-top: 20px;
+    }
+    .prologue-text .body {
+      font-size: 20px;
+    }
+    .prologue-text .h2 + .body {
+      margin-top: 28px;
+    }
+
+    .stage {
+      margin-inline: max(var(--pad), calc((100% - 1376px) / 2));
+      border-radius: 28px;
+    }
+    .prologue .stage {
+      padding: 48px 24px 36px;
+    }
+    .pair {
+      grid-template-columns: 1fr 1fr;
+      column-gap: 20px;
+      align-items: start;
+    }
+    .pair-offset {
+      margin-top: 56px;
+    }
+    .screen-label {
+      display: none;
+    }
+    .first-screen {
+      aspect-ratio: 318 / 210;
+    }
+
+    .fullpage {
+      padding: 40px 24px 36px;
+    }
+    .fullpage-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      margin-top: 0;
+    }
+    .home-full {
+      overflow: hidden;
+      border-radius: 12px;
+      box-shadow: 0 36px 70px -34px rgb(5 8 14 / 45%);
+    }
+    .home-full .part + .part {
+      margin-top: 0;
+    }
+    .package-full {
+      margin-top: 0;
+    }
+    .fullpage .cap {
+      margin-top: 22px;
+    }
+
+    .who-title {
+      margin: 20px 0 40px;
+    }
+    .traveller {
+      grid-template-columns: 44px 196px 1fr;
+      column-gap: 0;
+      align-items: baseline;
+      padding: 24px 0;
+    }
+    .traveller .num {
+      padding-top: 0;
+    }
+    .traveller h3 {
+      font-size: 32px;
+    }
+    .traveller-text {
+      grid-column: auto;
+      margin-top: 0;
+    }
+    .traveller-line {
+      font-size: 22px;
+      line-height: 1.15;
+    }
+    .traveller-text .body {
+      font-size: 17px;
+    }
+
+    .decisions {
+      padding: 64px var(--pad);
+    }
+    .pull {
+      margin: 28px 0 48px;
+      font-size: 84px;
+      line-height: 0.9;
+    }
+    .decision-list li {
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      column-gap: 28px;
+      padding: 24px 0;
+    }
+    .decision-list li:last-child {
+      padding-bottom: 0;
+    }
+    .decision-list h3 {
+      margin-top: 0;
+      font-size: 28px;
+    }
+    .decision-list .body {
+      margin-top: 0;
+      font-size: 17px;
+    }
+
+    .path {
+      padding: 64px var(--pad) 72px;
+    }
+    .path-title {
+      margin: 20px 0 64px;
+    }
+    .trip {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      margin-left: 0;
+    }
+    .trip li {
+      padding: 28px 12px 0 0;
+      border-left: 0;
+      border-top: 2px solid var(--color-rv-white);
+    }
+    .trip li:last-child {
+      padding-bottom: 0;
+    }
+    .trip li::before {
+      left: 0;
+      top: -9px;
+    }
+    .trip h3 {
+      margin-top: 0;
+      font-size: 24px;
+    }
+    .trip .body {
+      margin-top: 12px;
+      font-size: 15px;
+    }
+
+    .epilogue .col {
+      padding: 72px var(--pad);
+    }
+    .epilogue .h2 {
+      margin-top: 20px;
+    }
+    .epilogue .h2 + .body {
+      margin-top: 24px;
+    }
+    .epilogue .body {
+      font-size: 20px;
+    }
+    .tags {
+      margin-top: 36px;
+    }
+    .tag {
+      height: 34px;
+    }
+  }
+
+  /* wide tablet and up: the two full pages stand side by side, the second one lower */
+  @media (width >= 1000px) {
+    .desk-only {
+      display: inline;
+    }
+    .below-desk-only {
+      display: none;
+    }
+    .fullpage-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 648px));
+      column-gap: 24px;
+      justify-content: center;
+      align-items: start;
+    }
+    .package-full {
+      margin-top: 80px;
+    }
+  }
+
+  /* desktop */
+  @media (width >= 1200px) {
+    .mono {
+      font-size: 14px;
+    }
+    .body {
+      font-size: 18px;
+    }
+    .body + .body {
+      margin-top: 18px;
+    }
+    .cap {
+      margin-top: 28px;
+    }
+    .wide-break {
+      display: inline;
+    }
+    .col {
+      width: min(760px, 100%);
+      margin-inline: auto;
+      padding: 112px 0;
+    }
+
+    .hero {
+      padding-top: 134px;
+    }
+    .back {
+      font-size: 20px;
+    }
+    h1 {
+      margin-top: 64px;
+      font-size: 104px;
+    }
+    .author {
+      margin-top: 48px;
+      padding: 20px 0;
+    }
+    .author-name {
+      font-size: 22px;
+    }
+    .author-role {
+      font-size: 18px;
+    }
+    .btn {
+      height: 48px;
+      padding: 0 26px;
+      font-size: 14px;
+    }
+    .hero-figure img {
+      aspect-ratio: 1376 / 900;
+      border-radius: 32px;
+    }
+
+    .lead {
+      font-size: 34px;
+      line-height: 1.2;
+    }
+    .h2 {
+      font-size: 56px;
+      line-height: 0.98;
+    }
+    .prologue-text {
+      padding-top: 112px;
+      padding-bottom: 112px;
+    }
+    .prologue-eyebrow {
+      margin-top: 88px;
+    }
+    .prologue-text .h2 {
+      margin-top: 24px;
+    }
+    .prologue-text .body {
+      font-size: 21px;
+    }
+    .prologue-text .h2 + .body {
+      margin-top: 32px;
+    }
+
+    .stage {
+      border-radius: 32px;
+    }
+    .prologue .stage {
+      padding: 80px 0 56px;
+    }
+    .pair {
+      grid-template-columns: repeat(2, minmax(0, 624px));
+      column-gap: 24px;
+      justify-content: center;
+    }
+    .pair-offset {
+      margin-top: 80px;
+    }
+    .first-screen {
+      aspect-ratio: 8 / 5;
+    }
+
+    .fullpage {
+      padding: 56px 16px;
+    }
+    .home-full {
+      border-radius: 14px;
+      box-shadow: 0 40px 80px -36px rgb(5 8 14 / 45%);
+    }
+    .who-title {
+      margin: 24px 0 48px;
+    }
+    .traveller {
+      grid-template-columns: 56px 260px 1fr;
+      padding: 28px 0;
+    }
+    .traveller h3 {
+      font-size: 40px;
+    }
+    .traveller-line {
+      font-size: 24px;
+      line-height: 1.2;
+    }
+    .traveller-text .body {
+      font-size: 18px;
+    }
+
+    .decisions {
+      padding: 88px 64px;
+    }
+    .pull {
+      margin: 32px 0 64px;
+      font-size: 112px;
+    }
+    .decision-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      column-gap: 40px;
+    }
+    .decision-list li {
+      display: block;
+      padding: 28px 0 0;
+    }
+    .decision-list h3 {
+      font-size: 32px;
+    }
+    .decision-list .body {
+      margin-top: 20px;
+      font-size: 18px;
+    }
+
+    .path {
+      padding: 88px 64px;
+    }
+    .path-title {
+      margin: 24px 0 88px;
+    }
+    .trip li {
+      padding: 32px 20px 0 0;
+    }
+    .trip h3 {
+      font-size: 36px;
+    }
+    .trip .body {
+      font-size: 16px;
+    }
+
+    .epilogue .col {
+      padding: 112px 0;
+    }
+    .epilogue .h2 {
+      margin-top: 24px;
+    }
+    .epilogue .h2 + .body {
+      margin-top: 28px;
+    }
+    .epilogue .body {
+      font-size: 21px;
+    }
+    .tags {
+      margin-top: 40px;
+    }
+    .tag {
+      height: 36px;
+      padding: 0 18px;
+    }
+  }
+</style>

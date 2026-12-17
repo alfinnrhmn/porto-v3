@@ -1,0 +1,48 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import type { GetStaticPaths } from 'astro';
+import Base from '../../layouts/Base.astro';
+import { detailHref } from '../../lib/detail';
+import EyeSky from '../../components/projects/EyeSky.astro';
+import OutsoleYk from '../../components/projects/OutsoleYk.astro';
+import Arunika from '../../components/projects/Arunika.astro';
+import Kosu from '../../components/projects/Kosu.astro';
+import Stokpa from '../../components/projects/Stokpa.astro';
+
+const views = {
+  'eye-sky': EyeSky,
+  'outsole-yk': OutsoleYk,
+  arunika: Arunika,
+  kosu: Kosu,
+  stokpa: Stokpa,
+} as const;
+
+export const getStaticPaths = (async () => {
+  const entries = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry, total: entries.length },
+  }));
+}) satisfies GetStaticPaths;
+
+const { entry, total } = Astro.props;
+const next = await getEntry('projects', entry.data.next.id);
+if (!next) throw new Error(`project "${entry.id}": next "${entry.data.next.id}" does not exist`);
+const View = views[entry.id as keyof typeof views];
+if (!View) throw new Error(`project "${entry.id}" has no view component`);
+---
+
+<Base
+  footer="detail"
+  title={`${entry.data.title} — Project — Alfin Rahman`}
+  description={entry.data.summary}
+>
+  <View
+    {entry}
+    {next}
+    position={entry.data.order}
+    {total}
+    href={detailHref('projects', entry.id)}
+    nextHref={detailHref('projects', next.id)}
+  />
+</Base>

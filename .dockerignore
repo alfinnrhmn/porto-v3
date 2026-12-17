@@ -1,0 +1,11 @@
+node_modules
+dist
+.astro
+data
+tests
+test-results
+playwright-report
+export
+"New folder"
+*.pen
+.env

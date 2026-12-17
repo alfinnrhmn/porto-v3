@@ -1,0 +1,162 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+}
+
+body {
+  background: var(--color-rv-white);
+  color: var(--color-rv-text);
+  font-family: var(--font-rv-grotesk);
+  font-variation-settings:
+    'opsz' 14,
+    'wdth' 100;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-rv-accent);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -64px;
+  z-index: 100;
+  padding: 12px 16px;
+  border-radius: var(--radius-chip);
+  background: var(--color-rv-text);
+  color: var(--color-rv-white);
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+.dot-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(circle, rgb(20 67 114 / 24%) 1.1px, transparent 1.4px);
+  background-size: 24px 24px;
+  background-position: 12px 12px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, #000 30%, transparent 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/*
+ * Below-the-fold sections are laid out and painted only when they come near the viewport
+ * (content-visibility). The intrinsic heights match the designs so scrollbar and anchors stay put.
+ * Needs the sections to clip their own overflow, which they already do.
+ */
+:is(
+  [data-doop-id='intro'],
+  [data-doop-id='works'],
+  [data-doop-id='skills'],
+  [data-doop-id='process'],
+  [data-doop-id='about-faq'],
+  [data-doop-id='cta'],
+  .footer
+) {
+  content-visibility: auto;
+}
+[data-doop-id='intro'] {
+  contain-intrinsic-block-size: auto 1363px;
+}
+[data-doop-id='works'] {
+  contain-intrinsic-block-size: auto 861px;
+}
+[data-doop-id='skills'] {
+  contain-intrinsic-block-size: auto 939px;
+}
+[data-doop-id='process'] {
+  contain-intrinsic-block-size: auto 454px;
+}
+[data-doop-id='about-faq'] {
+  contain-intrinsic-block-size: auto 1513px;
+}
+[data-doop-id='cta'] {
+  contain-intrinsic-block-size: auto 799px;
+}
+.footer {
+  contain-intrinsic-block-size: auto 250px;
+}
+
+@media (width >= 768px) {
+  [data-doop-id='intro'] {
+    contain-intrinsic-block-size: auto 1300px;
+  }
+  [data-doop-id='works'] {
+    contain-intrinsic-block-size: auto 940px;
+  }
+  [data-doop-id='skills'] {
+    contain-intrinsic-block-size: auto 1380px;
+  }
+  [data-doop-id='process'] {
+    contain-intrinsic-block-size: auto 600px;
+  }
+  [data-doop-id='about-faq'] {
+    contain-intrinsic-block-size: auto 1583px;
+  }
+  [data-doop-id='cta'] {
+    contain-intrinsic-block-size: auto 860px;
+  }
+  .footer {
+    contain-intrinsic-block-size: auto 248px;
+  }
+}
+@media (width >= 1200px) {
+  [data-doop-id='intro'] {
+    contain-intrinsic-block-size: auto 1000px;
+  }
+  [data-doop-id='works'] {
+    contain-intrinsic-block-size: auto 960px;
+  }
+  [data-doop-id='skills'] {
+    contain-intrinsic-block-size: auto 880px;
+  }
+  [data-doop-id='process'] {
+    contain-intrinsic-block-size: auto 900px;
+  }
+  [data-doop-id='about-faq'] {
+    contain-intrinsic-block-size: auto 1769px;
+  }
+  [data-doop-id='cta'] {
+    contain-intrinsic-block-size: auto 800px;
+  }
+  .footer {
+    contain-intrinsic-block-size: auto 364px;
+  }
+}

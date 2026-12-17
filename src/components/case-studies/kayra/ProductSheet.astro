@@ -1,0 +1,191 @@
+---
+import { Image } from 'astro:assets';
+import Sheet from './Sheet.astro';
+import productTop from '../../../assets/case-studies/kayra/product-top.webp';
+import productBottom from '../../../assets/case-studies/kayra/product-bottom.webp';
+import productFull from '../../../assets/case-studies/kayra/product-full.webp';
+import cart from '../../../assets/case-studies/kayra/cart.webp';
+
+/**
+ * Fig. 3: the product page, then the cart, on the paper stage. Desktop: the product page in two
+ * slices (top on the left, bottom on the right above the cart). Tablet and mobile: one column.
+ */
+const cartAlt = 'Kayra cart page';
+---
+
+<figure data-doop-id="cs2-screens">
+  <Sheet id="kayra-paper-product" ratio={1376 / 1150}>
+    <div class="ky-d pages">
+      <Image
+        class="page a"
+        src={productTop}
+        alt="Kayra product page for the grey lounge chair"
+        widths={[480, 624, 1248]}
+        sizes="(min-width: 1440px) 624px, 45vw"
+        format="webp"
+        quality={82}
+        loading="lazy"
+        decoding="async"
+      />
+      <Image
+        class="page b"
+        src={productBottom}
+        alt="Kayra product page continued: similar furniture and footer"
+        widths={[480, 624, 1248]}
+        sizes="(min-width: 1440px) 624px, 45vw"
+        format="webp"
+        quality={82}
+        loading="lazy"
+        decoding="async"
+      />
+      <Image
+        class="page c"
+        src={cart}
+        alt={cartAlt}
+        widths={[480, 624, 1248]}
+        sizes="(min-width: 1440px) 624px, 45vw"
+        format="webp"
+        quality={82}
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+    <div class="ky-t whole">
+      <Image
+        class="shot"
+        src={productFull}
+        alt="Kayra product page for the grey lounge chair, with similar furniture and footer"
+        widths={[640, 1248]}
+        sizes="640px"
+        format="webp"
+        quality={82}
+        loading="lazy"
+        decoding="async"
+      />
+      <Image
+        class="shot next"
+        src={cart}
+        alt={cartAlt}
+        widths={[640, 1248]}
+        sizes="640px"
+        format="webp"
+        quality={82}
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+    <div class="ky-m parts">
+      <div>
+        <p class="eyebrow">Product page</p>
+        <div class="shot clip">
+          <Image
+            src={productFull}
+            alt="Kayra product page for the grey lounge chair, similar furniture and footer"
+            widths={[350, 700]}
+            sizes="calc(100vw - 40px)"
+            format="webp"
+            quality={82}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </div>
+      <div class="second">
+        <p class="eyebrow">Cart page</p>
+        <div class="shot clip">
+          <Image
+            src={cart}
+            alt={cartAlt}
+            widths={[350, 700]}
+            sizes="calc(100vw - 40px)"
+            format="webp"
+            quality={82}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </div>
+    </div>
+  </Sheet>
+  <figcaption>Fig. 3 — The product page, then the cart.</figcaption>
+</figure>
+
+<style>
+  .pages .page {
+    position: absolute;
+    height: auto;
+    width: 45.35%;
+  }
+  /* percentages of the 1376 x 1150 design stage */
+  .pages .a {
+    left: 3.634%;
+    top: 17.39%;
+  }
+  .pages .b {
+    left: 51.017%;
+    top: 0;
+  }
+  .pages .c {
+    left: 51.017%;
+    top: 37.65%;
+  }
+  .whole {
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  .shot {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: var(--color-rv-white);
+    box-shadow: 0 28px 56px -30px rgb(5 8 14 / 45%);
+  }
+  .shot.next {
+    margin-top: 28px;
+  }
+  .parts img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .clip {
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 24px 50px -28px rgb(5 8 14 / 50%);
+  }
+  .eyebrow {
+    margin-bottom: 10px;
+    font-family: var(--font-rv-sans);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+  }
+  .second {
+    margin-top: 26px;
+  }
+  figcaption {
+    margin-top: 28px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    line-height: 1.35;
+    opacity: 0.8;
+  }
+  @media (width < 1200px) {
+    figcaption {
+      margin-top: 22px;
+    }
+  }
+  @media (width < 768px) {
+    figcaption {
+      margin-top: 18px;
+      padding: 0 20px;
+      font-size: 13px;
+      line-height: 1.4;
+      opacity: 0.85;
+    }
+  }
+</style>

@@ -1,0 +1,90 @@
+{
+  "title": "Outsole.yk",
+  "heroTitle": "“Are my shoes done yet?”",
+  "heroTitleLines": ["“Are my", "shoes"],
+  "heroHighlight": "done yet?”",
+  "heroEyebrow": "Outsole.yk · Shoe care in Yogyakarta · 2026",
+  "heroSubtitle": "A shoe shop hears it all day. This is the story of a design that answers it before anyone has to ask.",
+  "summary": "A POS and order-tracking system for a shoe care shop, replacing handwritten receipts for owners, staff and customers.",
+  "lead": "Aris drops off a pair of Nike Air Force 1. The rubber underneath has come loose, and the pair could use a deep clean, with the fresh scent, please.",
+  "role": "POS & order tracking",
+  "year": 2026,
+  "tags": ["POS & order tracking"],
+  "topics": ["Website", "Dashboard", "Order tracking", "Figma"],
+  "cover": "../../assets/home/cover-outsole-yk.jpg",
+  "coverAlt": "Outsole.yk website mockup",
+  "facts": [
+    { "label": "Role", "value": "UI/UX designer" },
+    { "label": "Year", "value": "2026" },
+    { "label": "Scope", "value": "Landing page, tracking, dashboards" },
+    { "label": "Tools", "value": "Figma" }
+  ],
+  "prologue": {
+    "eyebrow": "Prologue — Friday, 4 December, 14.30",
+    "paragraphs": [
+      "Then comes the part no shop enjoys. A handwritten receipt goes into a pocket, a few days pass, and the question starts arriving in the chat. Someone stops working to go and look. The owner hears about it later, if at all.",
+      "Outsole.yk cleans, repairs and customises shoes in Yogyakarta. I designed the public site, a tracking link and the dashboards that take over from the paper slip. What follows is one pair, passing through them."
+    ]
+  },
+  "orderNumber": "Order #OYK-8K2L9M-Z1",
+  "orderStages": [
+    "Antrian · queued",
+    "Proses · in progress",
+    "Finishing & QC",
+    "Selesai · done",
+    "Picked up or delivered"
+  ],
+  "chapters": [
+    {
+      "id": "counter",
+      "eyebrow": "Chapter one — The counter",
+      "title": "A message first, not a queue.",
+      "titleLines": ["A message first,", "not a queue."],
+      "paragraphs": [
+        "Aris starts on a phone, in WhatsApp, where people already are. The landing page keeps its promise short: consult for free, hand over the pair, follow it from a link. Three steps, no account.",
+        "Further down, it answers the quieter doubts: what can be done to a pair, what other customers said, and where to find the shop."
+      ],
+      "ticket": { "lines": ["Aris Prasetyo", "Nike Air Force 1"], "stage": 0 }
+    },
+    {
+      "id": "bench",
+      "eyebrow": "Chapter two — The bench",
+      "title": "One update, heard by everyone.",
+      "titleLines": ["One update,", "heard by everyone."],
+      "paragraphs": [
+        "Behind the counter, the pair is one card in a technician’s queue: a name, a shoe, a treatment, a status. Moving it forward is the only report anyone has to make.",
+        "The owner reads the same day from above: orders, revenue, what is still unpaid, and which treatment people ask for most. Nobody has to be interrupted to find out."
+      ],
+      "ticket": { "lines": ["Deep Clean", "Rp 120.000"], "stage": 1 }
+    },
+    {
+      "id": "link",
+      "eyebrow": "Chapter three — The link",
+      "title": "Saturday, the question comes up.",
+      "titleLines": ["Saturday, the", "question comes up."],
+      "paragraphs": [
+        "Instead of typing it, Aris opens the link. The pair is in progress. It came in on 4 December, it is expected on 7 December, and the note about the loose rubber is still there, word for word.",
+        "Nothing has to be asked again, and nobody at the counter has to put a shoe down to reply."
+      ],
+      "ticket": { "lines": ["Due Monday,", "7 December, 14.30"], "stage": 1 }
+    }
+  ],
+  "quote": "No account. No password. Just the answer.",
+  "quoteLines": ["No account. No password.", "Just the answer."],
+  "epilogue": {
+    "eyebrow": "Epilogue — After the last paper receipt",
+    "title": "The paper slip is gone. The shop remembers for itself.",
+    "paragraphs": [
+      "The pair is due on Monday. Until then there is nothing left to wonder about: orders, payments and staff share one place, customers follow their own jobs, and the owner opens the day with the numbers already on screen."
+    ]
+  },
+  "epilogueTitleLines": ["The paper slip is gone.", "The shop remembers", "for itself."],
+  "outcomeStats": [
+    { "value": "3", "label": "roles in one story: owner, staff and customer" },
+    { "value": "20", "label": "design iterations from paper receipt to dashboard" },
+    { "value": "0", "label": "logins needed to track an order" }
+  ],
+  "nextTeaser": "A mountain fills the screen, and one question follows: are there seats left?",
+  "next": "arunika",
+  "order": 2
+}

@@ -1,0 +1,471 @@
+---
+/**
+ * The contact form card (Doop frames: desktop sga9Nfr7qd, tablet qtzuHmi1g9, mobile 7giNEEO1Cp).
+ * No server mail: with JavaScript, src/scripts/contact-form.ts validates with the shared zod schema and
+ * opens the visitor's email app with a prefilled message to site.email (mailto:). Without JavaScript the
+ * form posts to the same mailto: address as plain text.
+ */
+import { needs, type Need } from '../../lib/contact-schema';
+import { site } from '../../lib/site';
+import { sendLabel } from '../../scripts/contact-messages';
+
+// Chip labels are the design's short forms; the values are the shared `needs` contract.
+const chipLabels: Record<Need, string> = {
+  ui_ux_design: 'UI/UX design',
+  front_end: 'Front-end',
+  collaboration: 'Collaboration',
+};
+---
+
+<form
+  id="contact-form"
+  class="fm rise"
+  method="post"
+  action={`mailto:${site.email}`}
+  enctype="text/plain"
+  novalidate
+  aria-labelledby="contact-form-title"
+  data-contact-form
+  data-doop-name="Contact form"
+  data-no-motion
+>
+  <h2 id="contact-form-title" class="fm__title">
+    Tell me about it
+  </h2>
+
+  <div class="status" data-status role="status" aria-live="polite" tabindex="-1"></div>
+
+  <div class="field" data-field="name">
+    <label class="lbl" for="cf-name">
+      Your name
+    </label>
+    <input
+      id="cf-name"
+      class="ctl"
+      name="name"
+      type="text"
+      required
+      minlength="2"
+      maxlength="80"
+      autocomplete="name"
+      placeholder="Jane Cooper"
+      aria-describedby="cf-name-err"
+    />
+    <p class="err" id="cf-name-err" data-error hidden></p>
+  </div>
+
+  <div class="field" data-field="email">
+    <label class="lbl" for="cf-email">
+      Email
+    </label>
+    <input
+      id="cf-email"
+      class="ctl"
+      name="email"
+      type="email"
+      required
+      maxlength="254"
+      autocomplete="email"
+      inputmode="email"
+      placeholder="you@company.com"
+      aria-describedby="cf-email-err"
+    />
+    <p class="err" id="cf-email-err" data-error hidden></p>
+  </div>
+
+  <fieldset class="field" data-field="need" aria-describedby="cf-need-err">
+    <legend class="lbl">What do you need?</legend>
+    <div class="chips">
+      {needs.map((value, i) => (
+        <label class="chip">
+          <input type="radio" name="need" value={value} checked={i === 0} required />
+          <span>{chipLabels[value]}</span>
+        </label>
+      ))}
+    </div>
+    <p class="err" id="cf-need-err" data-error hidden></p>
+  </fieldset>
+
+  <div class="field" data-field="message">
+    <div class="lbl-row">
+      <label class="lbl" for="cf-message">
+        Message
+      </label>
+      <span class="lbl count" id="cf-message-count" data-count>
+        0 / 2000
+      </span>
+    </div>
+    <textarea
+      id="cf-message"
+      class="ctl ctl--area"
+      name="message"
+      required
+      minlength="10"
+      maxlength="2000"
+      rows="4"
+      placeholder="A few lines about your idea, your users and your timeline…"
+      aria-describedby="cf-message-err cf-message-count"
+    ></textarea>
+    <p class="err" id="cf-message-err" data-error hidden></p>
+  </div>
+
+  <button class="btn send" type="submit" data-send data-label={sendLabel}>
+    <span data-send-label>SEND MESSAGE</span>
+    <span class="send__arrow" aria-hidden="true">
+      →
+    </span>
+  </button>
+</form>
+
+<script>
+  import '../../scripts/contact-form';
+</script>
+
+<style>
+  .fm {
+    position: relative;
+    min-width: 0;
+    margin-top: 44px;
+    padding: 26px 20px 24px;
+    border: 1px solid rgb(20 67 114 / 10%);
+    border-radius: 26px;
+    background: linear-gradient(180deg, var(--color-rv-white), var(--color-rv-wash));
+    box-shadow: 0 30px 60px -30px rgb(20 67 114 / 30%);
+    --err: #b3261e;
+    --hint: #5f7894;
+  }
+  .rise {
+    animation: contact-form-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: 0.25s;
+  }
+  @keyframes contact-form-rise {
+    from {
+      opacity: 0;
+      transform: translateY(22px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .fm__title {
+    font-size: 32px;
+    font-weight: 500;
+    letter-spacing: -0.05em;
+    line-height: 1;
+  }
+
+  /* Status banner: success, failure, rate limit. Empty = not shown. */
+  .status {
+    margin-top: 18px;
+    padding: 14px 16px;
+    border: 1px solid rgb(45 135 228 / 35%);
+    border-radius: 12px;
+    background: var(--color-rv-white);
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1.35;
+    scroll-margin-block: 96px;
+  }
+  /* Stays in the accessibility tree while empty so a screen reader announces the first message. */
+  .status:empty {
+    height: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+  }
+  .status[data-state='error'] {
+    border-color: var(--err);
+    color: var(--err);
+  }
+  .status[data-state='success'] {
+    border-color: var(--color-rv-accent);
+    background: var(--color-rv-wash);
+    color: var(--color-rv-text);
+  }
+  .status :global(.status__retry) {
+    min-height: 44px;
+    margin-top: 10px;
+    padding: 0 18px;
+    border: 1px solid currentcolor;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .status :global(.status__retry:hover) {
+    background: rgb(179 38 30 / 8%);
+  }
+  .status :global(.status__actions) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .status :global(a.status__retry) {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+  }
+  .status[data-state='success'] :global(.status__retry:hover) {
+    background: rgb(45 135 228 / 10%);
+  }
+
+  .field {
+    display: block;
+    min-width: 0;
+    margin: 20px 0 0;
+    padding: 0;
+    border: 0;
+  }
+  .lbl {
+    display: block;
+    margin-bottom: 10px;
+    padding: 0;
+    font-family: var(--font-rv-mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+    text-transform: uppercase;
+    opacity: 0.78;
+  }
+  .lbl-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .count {
+    font-variant-numeric: tabular-nums;
+  }
+  .ctl {
+    display: block;
+    width: 100%;
+    height: 52px;
+    padding: 0 16px;
+    border: 1px solid rgb(20 67 114 / 18%);
+    border-radius: 12px;
+    background: var(--color-rv-white);
+    color: var(--color-rv-text);
+    font: inherit;
+    font-size: 16px;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    transition:
+      border-color 0.2s,
+      box-shadow 0.2s;
+  }
+  .ctl::placeholder {
+    color: var(--hint);
+    opacity: 1;
+  }
+  .ctl:hover {
+    border-color: rgb(20 67 114 / 35%);
+  }
+  .ctl:focus-visible {
+    border-color: var(--color-rv-accent);
+    outline: 2px solid var(--color-rv-accent);
+    outline-offset: 2px;
+  }
+  .ctl--area {
+    height: 132px;
+    padding-top: 16px;
+    line-height: 1.35;
+    resize: vertical;
+    min-height: 120px;
+  }
+  .ctl[aria-invalid='true'] {
+    border-color: var(--err);
+  }
+  .err {
+    margin-top: 8px;
+    color: var(--err);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+  }
+
+  /* Need: radio chips. The radio is visually hidden but keeps native arrow-key behaviour. */
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .chip {
+    position: relative;
+    display: inline-flex;
+  }
+  .chip input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .chip span {
+    display: inline-flex;
+    align-items: center;
+    height: 44px;
+    padding: 0 18px;
+    border: 1px solid rgb(20 67 114 / 20%);
+    border-radius: var(--radius-pill);
+    background: var(--color-rv-white);
+    font-size: 16px;
+    letter-spacing: -0.02em;
+    transition:
+      background 0.2s,
+      color 0.2s,
+      border-color 0.2s;
+  }
+  .chip input:hover + span {
+    border-color: var(--color-rv-accent);
+  }
+  .chip input:checked + span {
+    border-color: var(--color-rv-text);
+    background: var(--color-rv-text);
+    color: var(--color-rv-white);
+  }
+  .chip input:focus-visible + span {
+    outline: 2px solid var(--color-rv-accent);
+    outline-offset: 3px;
+  }
+
+  .send {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    isolation: isolate;
+    width: 100%;
+    height: 56px;
+    margin-top: 28px;
+    overflow: hidden;
+    border: 0;
+    border-radius: 8px;
+    background: var(--color-rv-text);
+    color: var(--color-rv-white);
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background 0.25s,
+      translate 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .send:hover {
+    background: var(--color-rv-accent);
+  }
+  .send__arrow {
+    font-size: 22px;
+  }
+  .send:disabled {
+    background: var(--color-rv-text);
+    cursor: progress;
+    opacity: 0.7;
+    translate: 0 0;
+    animation: none;
+  }
+  .send:focus-visible {
+    outline: 2px solid var(--color-rv-accent);
+    outline-offset: 3px;
+  }
+
+  @media (width >= 768px) {
+    .fm {
+      margin-top: 77px;
+      padding: 36px;
+      border-radius: 28px;
+      box-shadow: 0 30px 70px -30px rgb(20 67 114 / 30%);
+    }
+    .fm__title {
+      font-size: 36px;
+    }
+    .field {
+      margin-top: 22px;
+    }
+    .lbl {
+      font-size: 11px;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+    .ctl {
+      height: 54px;
+      font-size: 17px;
+      letter-spacing: -0.03em;
+    }
+    .ctl--area {
+      height: 130px;
+      padding-top: 16px;
+    }
+    .chip span {
+      height: 38px;
+      font-size: 15px;
+      letter-spacing: -0.03em;
+    }
+    .send {
+      display: inline-flex;
+      width: auto;
+      height: auto;
+      padding: 16px 22px;
+      border-radius: 6px;
+      font-size: 19px;
+      letter-spacing: -0.05em;
+    }
+  }
+
+  @media (768px <= width < 1200px) {
+    .fm {
+      min-height: 690px; /* the design card keeps room below the button; a status message fills it */
+    }
+  }
+
+  @media (width >= 1200px) {
+    .fm {
+      margin-top: 0;
+    }
+    .lbl {
+      font-size: 12px;
+    }
+    .ctl {
+      height: 52px;
+    }
+    .ctl--area {
+      height: 120px;
+      padding-top: 15px;
+    }
+    .chip span {
+      height: 36px;
+    }
+    .send {
+      padding: 14px 18px;
+      font-size: 20px;
+    }
+    /* dithered tint from the design's button */
+    .send::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: conic-gradient(
+          var(--color-rv-accent) 25%,
+          transparent 0 50%,
+          var(--color-rv-accent) 0 75%,
+          transparent 0
+        )
+        0 0 / 4px 4px;
+      opacity: 0.35;
+      mask-image: linear-gradient(90deg, #000, transparent 70%);
+    }
+  }
+</style>

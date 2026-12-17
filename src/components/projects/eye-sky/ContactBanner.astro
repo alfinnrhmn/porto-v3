@@ -1,0 +1,223 @@
+---
+import { Image } from 'astro:assets';
+import alfin from '../../../assets/home/alfin.webp';
+
+/**
+ * Closing "Ready to turn your idea into a product?" banner of the project pages (Doop frames
+ * fpMI8JrsAi 1440 x 800, PDxSIz3R04 768 x 660, _IyUQbonXK flow). Reusable by the other project pages.
+ */
+interface Props {
+  id?: string;
+}
+
+const { id = 'eye-cta' } = Astro.props;
+---
+
+<section class="banner" data-doop-id={id} aria-labelledby={`${id}-title`}>
+  <div class="photo">
+    <Image
+      src={alfin}
+      alt=""
+      widths={[480, 768, 880, 1200]}
+      sizes="(min-width: 1200px) 880px, (min-width: 768px) 468px, 100vw"
+      format="webp"
+      quality={75}
+      loading="lazy"
+      decoding="async"
+    />
+  </div>
+  <div class="dot-grid" aria-hidden="true"></div>
+  <div class="stage">
+    <h2 id={`${id}-title`}>
+      Ready to turn your <br class="wide" />
+      idea into a product?
+    </h2>
+    <p>
+      Every good product starts with a problem someone cares about. Tell me yours, and we’ll shape
+      it until it feels right to use.
+    </p>
+    <a class="go" href="/contact">
+      Start a Project <span aria-hidden="true">→</span>
+    </a>
+  </div>
+</section>
+
+<style>
+  /* Mobile: photo strip on top that fades into the text (Doop _IyUQbonXK) */
+  .banner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    margin-top: 72px;
+    padding-bottom: 48px;
+    overflow: hidden;
+    border-radius: 0 0 48px 48px;
+    background: var(--color-rv-night);
+    color: var(--color-rv-white);
+  }
+  .photo {
+    position: relative;
+    height: 250px;
+    overflow: hidden;
+  }
+  .photo::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 150px;
+    background: linear-gradient(0deg, #05080e 0%, rgb(5 8 14 / 0%) 100%);
+  }
+  .photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 20%;
+    filter: brightness(0.7);
+  }
+  .banner .dot-grid {
+    background-image: radial-gradient(circle, rgb(255 255 255 / 26%) 1.1px, transparent 1.4px);
+  }
+  .stage {
+    position: relative;
+    padding: 0 20px;
+  }
+  .wide {
+    display: none;
+  }
+  h2 {
+    font-size: 46px;
+    font-weight: 500;
+    letter-spacing: -0.05em;
+    line-height: 0.92;
+  }
+  p {
+    margin-top: 22px;
+    font-size: 17px;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1.4;
+  }
+  .go {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    height: 56px;
+    margin-top: 28px;
+    padding: 0 22px;
+    border-radius: 8px;
+    /* accent mixed toward the navy so white text keeps 4.5:1 (as on Home) */
+    background: color-mix(in srgb, var(--color-rv-accent) 74%, var(--color-rv-text));
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: -0.05em;
+    line-height: 1;
+    transition:
+      translate 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 0.2s;
+  }
+  .go:hover {
+    translate: 0 -2px;
+    background: var(--color-rv-accent);
+  }
+  .go span {
+    font-size: 24px;
+  }
+
+  /* Tablet: 768 x 660, photo on the right behind a fade (Doop PDxSIz3R04) */
+  @media (width >= 768px) {
+    .banner {
+      display: block;
+      margin-top: 96px;
+      padding: 0;
+      border-radius: 0 0 64px 64px;
+    }
+    .photo {
+      position: absolute;
+      inset: 0 0 0 auto;
+      width: 60.9%;
+      height: auto;
+    }
+    .photo::after {
+      inset: 0;
+      height: auto;
+      background: linear-gradient(90deg, #05080e 0, rgb(5 8 14 / 0%) 420px);
+    }
+    .stage {
+      position: relative;
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 0;
+      aspect-ratio: 768 / 660;
+      container-type: inline-size;
+    }
+    .wide {
+      display: inline;
+    }
+    h2 {
+      position: absolute;
+      left: 3.646cqw;
+      top: 8.485%;
+      font-size: 9.115cqw;
+      line-height: 0.9;
+      white-space: nowrap;
+    }
+    p {
+      position: absolute;
+      left: 4.167cqw;
+      top: 40.6%;
+      width: 59.9cqw;
+      margin: 0;
+      font-size: max(17px, 2.604cqw);
+      line-height: 1.3;
+      letter-spacing: -0.04em;
+    }
+    .go {
+      position: absolute;
+      left: 4.167cqw;
+      top: 60.6%;
+      display: inline-flex;
+      height: auto;
+      margin: 0;
+      padding: 14px 22px;
+      border-radius: 6px;
+      font-size: 22px;
+    }
+  }
+
+  /* Desktop: 1440 x 800 */
+  @media (width >= 1024px) {
+    .banner {
+      border-radius: 0 0 100px 100px;
+      margin-top: 140px;
+    }
+    .photo {
+      left: max(38.89%, calc(50% - 160px));
+      width: auto;
+    }
+    .photo::after {
+      background: linear-gradient(90deg, #05080e 80px, rgb(5 8 14 / 0%) 490px);
+    }
+    .stage {
+      max-width: 1440px;
+      aspect-ratio: 1440 / 800;
+    }
+    h2 {
+      left: 1.944cqw;
+      top: 6.5%;
+      font-size: 10.208cqw;
+      line-height: 0.77;
+    }
+    p {
+      left: 1.944cqw;
+      top: 45%;
+      width: 36.11cqw;
+      font-size: max(17px, 1.389cqw);
+    }
+    .go {
+      left: 1.944cqw;
+      top: 60%;
+      font-size: max(20px, 1.667cqw);
+    }
+  }
+</style>

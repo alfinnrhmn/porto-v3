@@ -1,0 +1,261 @@
+{
+  "title": "Kosu",
+  "heroTitle": "One house, three keys.",
+  "heroTitleLines": ["One house,", "*three keys.*"],
+  "summary": "One platform for finding a boarding house and managing its rooms, tenants and monthly payments.",
+  "lead": "Kosu is a boarding house app where the owner, the caretaker and the resident each get their own way into the same house.",
+  "role": "Boarding house platform",
+  "year": 2025,
+  "tags": ["Boarding house platform"],
+  "cover": "../../assets/home/cover-kosu.jpg",
+  "coverAlt": "Kosu boarding house platform mockup",
+  "facts": [
+    { "label": "UI/UX designer", "value": "Alfin Rahman" },
+    { "label": "Year", "value": "2025" },
+    { "label": "Platform", "value": "Mobile app" },
+    { "label": "Tools", "value": "Figma" }
+  ],
+  "prologue": {
+    "eyebrow": "Prologue — Thursday, 4 December, 08.12",
+    "opening": "Rent is due tomorrow, and Nadia has just sent a transfer of Rp1.200.000.",
+    "paragraphs": [
+      "Nadia rents room A-09. Pak Slamet looks after the building. Java owns it, and has 36 rooms to make add up. The money has left one account, but nobody in the house has checked it off yet.",
+      "Kosu is where the three of them meet: one app, with a different door for each."
+    ]
+  },
+  "chapters": [
+    {
+      "id": "app",
+      "eyebrow": "Before anyone signs in",
+      "title": "Which door is yours?",
+      "titleLines": ["Which door", "is *yours?*"],
+      "paragraphs": [
+        "The app asks who you are before it asks anything else, because the three jobs share a building and almost nothing on a to-do list."
+      ],
+      "screens": [
+        {
+          "image": "choose-role",
+          "label": "01 · Choose a role",
+          "text": "Owner, caretaker or resident, each with a line about what they can do.",
+          "alt": "Kosu screen asking whether you are the owner, caretaker or resident"
+        },
+        {
+          "image": "join-code",
+          "label": "02 · Join with a code",
+          "text": "Caretakers and residents type a six-character code sent over WhatsApp, and see the house before joining.",
+          "alt": "Kosu screen for entering a six character invitation code"
+        },
+        {
+          "image": "account-ready",
+          "label": "03 · Ready",
+          "text": "The owner lands with a free trial, WhatsApp reminders on, and one next step: add a property.",
+          "alt": "Kosu screen confirming that the owner account is ready"
+        }
+      ]
+    },
+    {
+      "id": "owner",
+      "eyebrow": "Chapter one · The owner",
+      "title": "“Who has paid, and who is late?”",
+      "titleLines": ["“Who has paid,", "and who is *late?*”"],
+      "paragraphs": [
+        "Java opens the app before anything else. It answers in the order the worry arrives: money, then rooms, then names, then what is left at the end of the month."
+      ],
+      "screens": [
+        {
+          "image": "owner-home",
+          "label": "Home · The month so far",
+          "text": "Rp24.300.000 of Rp31.500.000 is in. “Ingatkan” sends the reminder nobody likes to write.",
+          "alt": "Kosu owner home: December income, 29 of 36 rooms filled and rents due"
+        },
+        {
+          "image": "owner-property",
+          "label": "Property · A dot per room",
+          "text": "A-03 is red for late rent. A-06 is orange while its AC is serviced.",
+          "alt": "Kosu property screen with a status dot on every room"
+        },
+        {
+          "image": "owner-bills",
+          "label": "Bills · Names, not numbers",
+          "text": "23 paid, 4 waiting, 2 late. One button reminds all six on WhatsApp.",
+          "alt": "Kosu bills screen with paid, waiting and late counts"
+        },
+        {
+          "image": "owner-report",
+          "label": "Report · What is left",
+          "text": "Rp21.050.000 net in December, up 8% from November, with every expense listed.",
+          "alt": "Kosu financial report with December net profit and expenses"
+        }
+      ]
+    },
+    {
+      "id": "caretaker",
+      "eyebrow": "Chapter two · The caretaker",
+      "title": "Five things before noon.",
+      "titleLines": ["Five things", "before *noon.*"],
+      "paragraphs": [
+        "Pak Slamet does not need a dashboard. The day arrives as a list: a transfer to check, a leaking AC, a new resident at one o’clock."
+      ],
+      "screens": [
+        {
+          "image": "caretaker-home",
+          "label": "Home · The list",
+          "text": "Five tasks left out of seven, with Nadia’s transfer at the top.",
+          "alt": "Kosu caretaker home with five tasks left today"
+        },
+        {
+          "image": "caretaker-proof",
+          "label": "Proof · Already matched",
+          "text": "Amount, account and date are checked for him. One button confirms it as paid.",
+          "alt": "Kosu screen comparing a transfer receipt with the bill"
+        },
+        {
+          "image": "caretaker-complaint",
+          "label": "Complaint · A trail",
+          "text": "Reported, seen, technician booked for 10.00. It closes when the resident agrees.",
+          "alt": "Kosu complaint detail with photos and a status trail"
+        },
+        {
+          "image": "caretaker-rooms",
+          "label": "Rooms · Floor by floor",
+          "text": "Filled, empty, under repair or waiting for check-in, readable while walking the corridor.",
+          "alt": "Kosu room status screen by floor"
+        }
+      ]
+    },
+    {
+      "id": "resident",
+      "eyebrow": "Chapter three · The resident",
+      "title": "Next bill, no guessing.",
+      "titleLines": ["Next bill,", "no *guessing.*"],
+      "paragraphs": [
+        "Weeks later, Nadia opens the app and the January bill is already there: what it is for, how long is left, and three ways to pay it."
+      ],
+      "screens": [
+        {
+          "image": "resident-home",
+          "label": "Home · One number",
+          "text": "Rp1.200.000, five days to go. December shows as paid, confirmed by Pak Slamet.",
+          "alt": "Kosu resident home with the January bill and the confirmed December rent"
+        },
+        {
+          "image": "resident-pay",
+          "label": "Bill · Broken down",
+          "text": "Rent Rp1.100.000 and electricity Rp100.000, paid by QRIS, bank transfer or cash.",
+          "alt": "Kosu payment screen with bill details and QRIS, bank transfer or cash"
+        },
+        {
+          "image": "resident-receipt",
+          "label": "Receipt · Sent to both",
+          "text": "The receipt goes to the owner and the caretaker, so nobody has to forward a screenshot.",
+          "alt": "Kosu payment successful screen with a receipt"
+        },
+        {
+          "image": "resident-complaint",
+          "label": "Complaint · In their words",
+          "text": "Pick a category, say what is wrong, add a photo. The caretaker takes it from there.",
+          "alt": "Kosu complaint form with category, description and photo"
+        }
+      ]
+    },
+    {
+      "id": "landing",
+      "eyebrow": "Outside the app · Landing page",
+      "title": "A front door for new owners.",
+      "titleLines": ["A front door", "for new *owners.*"],
+      "paragraphs": [
+        "Before any of this, an owner has to decide to move off the spreadsheet. The mobile landing page makes that case in one long scroll, shown here in three parts."
+      ],
+      "paragraphsInFourParts": [
+        "Before any of this, an owner has to decide to move off the spreadsheet. The mobile landing page makes that case in one long scroll, cut here into four consecutive slices and read two by two, left to right, top to bottom."
+      ],
+      "threeParts": [
+        {
+          "label": "01 · The promise and who it is for",
+          "alt": "Kosu landing page: promise, reasons and who it is for"
+        },
+        {
+          "label": "02 · Features, setup and first price",
+          "alt": "Kosu landing page: features, how it works, testimonials and the first plan"
+        },
+        {
+          "label": "03 · Plans, questions and contact",
+          "alt": "Kosu landing page: plans, questions, contact and footer"
+        }
+      ],
+      "threePartsOnMobile": [
+        { "label": "Part 1 · The promise and who it is for" },
+        { "label": "Part 2 · Features, setup and first price" },
+        { "label": "Part 3 · Plans, questions and contact" }
+      ],
+      "fourParts": [
+        {
+          "label": "Part 1 / 4 · The promise",
+          "text": "The headline, the first numbers and who it is for.",
+          "alt": "Kosu landing page part one: the promise, why Kosu and who it is for"
+        },
+        {
+          "label": "Part 2 / 4 · Roles and features",
+          "text": "What each role gets, the six features and a 10-minute setup.",
+          "alt": "Kosu landing page part two: roles, features and how it starts"
+        },
+        {
+          "label": "Part 3 / 4 · Proof and price",
+          "text": "Two owners in their own words, then Basic, Pro and Custom.",
+          "alt": "Kosu landing page part three: testimonials and plans"
+        },
+        {
+          "label": "Part 4 / 4 · Questions and contact",
+          "text": "The FAQ, a closing call, how to reach the team and the footer.",
+          "alt": "Kosu landing page part four: questions, closing call, contact and footer"
+        }
+      ]
+    }
+  ],
+  "interlude": {
+    "eyebrow": "The same morning",
+    "title": "One transfer, three screens.",
+    "titleLines": ["One transfer,", "three screens."],
+    "steps": [
+      {
+        "eyebrow": "Nadia · 08.12",
+        "title": "Sends the proof",
+        "text": "A receipt for Rp1.200.000, December rent for room A-09.",
+        "tone": "light"
+      },
+      {
+        "eyebrow": "Pak Slamet",
+        "title": "Confirms it paid",
+        "text": "The app has matched amount, account and date. The last word is still a person’s.",
+        "tone": "accent"
+      },
+      {
+        "eyebrow": "Java and Nadia",
+        "title": "Stop wondering",
+        "text": "The bill that read “Cek bukti” is settled, and Nadia’s home screen says who confirmed it.",
+        "tone": "light"
+      }
+    ]
+  },
+  "epilogue": {
+    "eyebrow": "Epilogue — The next first of the month",
+    "title": "Rent day no longer needs a detective.",
+    "paragraphs": [
+      "The notebook, the group chat and the good memory now share one home. The owner sees who owes what, the caretaker knows what is next, and the resident knows where to ask."
+    ]
+  },
+  "epilogueTitleLines": ["Rent day no longer", "needs a *detective.*"],
+  "stats": [
+    { "value": "3", "label": "roles: owner, caretaker and resident" },
+    { "value": "27", "label": "mobile screens, from splash to complaint" },
+    { "value": "1", "label": "landing page for new owners" }
+  ],
+  "closingTags": ["Mobile app", "Property management", "Landing page", "Figma"],
+  "nextBand": {
+    "eyebrow": "Next story · 05 — 05",
+    "summary": "Six people in line, one cashier, and the milk is running low.",
+    "cta": "VIEW PROJECT →"
+  },
+  "next": "stokpa",
+  "order": 4
+}

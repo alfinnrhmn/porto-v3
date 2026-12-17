@@ -1,0 +1,23 @@
+/*
+ * Kayra: some screens are cut differently per layout (desktop two columns, tablet one column,
+ * mobile parts). Each variant has its own markup; only the matching one is displayed, so the others
+ * never load their lazy images. Desktop >= 1200, tablet 768-1199, mobile < 768.
+ */
+@media (width >= 1200px) {
+  .ky-t,
+  .ky-m {
+    display: none !important;
+  }
+}
+@media (768px <= width <= 1199px) {
+  .ky-d,
+  .ky-m {
+    display: none !important;
+  }
+}
+@media (width < 768px) {
+  .ky-d,
+  .ky-t {
+    display: none !important;
+  }
+}

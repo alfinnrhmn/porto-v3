@@ -1,0 +1,95 @@
+{
+  "title": "Tripova",
+  "heroTitle": "Start with the story, not the map.",
+  "summary": "Travel website. Packages sorted by the trip you want.",
+  "role": "UI/UX designer",
+  "tags": ["Website"],
+  "cover": "../../assets/home/mock-tripova.jpg",
+  "coverAlt": "Tripova website mockup",
+  "next": "kopi-sorean",
+  "order": 3,
+  "byline": "UI/UX designer · Travel website · Figma",
+  "lead": "Tripova sells travel packages by the kind of trip you want to have. So the website asks about you before it talks about places.",
+  "chapters": [
+    {
+      "id": "prologue",
+      "eyebrow": "Prologue · Before the destination",
+      "title": "Most journeys begin with a reason, not a place.",
+      "paragraphs": [
+        "A first trip alone. An anniversary that should not be forgotten. A school holiday with three generations in one car. The reason usually arrives before anyone knows where they are going.",
+        "A travel site that opens with a list of destinations skips that part. Tripova starts there instead, with a question."
+      ]
+    },
+    {
+      "id": "who",
+      "eyebrow": "Chapter one · Who is travelling",
+      "title": "Five travellers, one front door.",
+      "travellers": [
+        {
+          "name": "Solo",
+          "line": "Adventures at your own pace.",
+          "text": "Leaves when it suits them, and needs a plan that does not assume company."
+        },
+        {
+          "name": "Romantic",
+          "line": "Getaways built for two.",
+          "text": "Wants time together more than a long checklist of sights."
+        },
+        {
+          "name": "Family",
+          "line": "Holidays that work for every age.",
+          "text": "The plan has to suit the youngest and the oldest on the same day."
+        },
+        {
+          "name": "Group",
+          "line": "Escapes planned for many people at once.",
+          "text": "Many calendars, one booking, and somebody stuck being the organiser."
+        },
+        {
+          "name": "Honeymoon",
+          "line": "The trip you only take once.",
+          "text": "Expectations travel along in the luggage, so the details matter."
+        }
+      ]
+    },
+    {
+      "id": "decisions",
+      "eyebrow": "Chapter two · Three decisions",
+      "title": "“Ask,\ndon’t announce.”",
+      "decisions": [
+        {
+          "title": "Turn the headline into a question.",
+          "text": "“What’s yours?” hands the story to the visitor. The single button answers it: Find Your Package."
+        },
+        {
+          "title": "Let the place do the selling.",
+          "text": "One full-screen photograph, with calm water in the lower half where the words can sit without a dark overlay."
+        },
+        {
+          "title": "Keep the view open.",
+          "text": "The navigation is a thin frosted bar, so the landscape carries on behind it instead of stopping at a solid header."
+        }
+      ]
+    },
+    {
+      "id": "path",
+      "eyebrow": "Chapter three · The way through",
+      "title": "From a question to a person.",
+      "steps": [
+        { "title": "Home", "text": "You are asked what your story is." },
+        { "title": "About us", "text": "You meet who plans the trips." },
+        { "title": "Package", "text": "The button brings you here." },
+        { "title": "Gallery", "text": "You see proof from the road." },
+        { "title": "Contact", "text": "You talk it through with someone." }
+      ]
+    }
+  ],
+  "epilogue": {
+    "eyebrow": "Epilogue",
+    "title": "A question is a warmer door than a list.",
+    "paragraphs": [
+      "The first screen names each kind of trip in one sentence, so visitors can find themselves before reading a single place name or price.",
+      "The next step I would design is the Package page. It has to keep the promise by asking which of the five travellers you are before it shows you anything else."
+    ]
+  }
+}

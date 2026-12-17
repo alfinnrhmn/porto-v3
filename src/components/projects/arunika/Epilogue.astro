@@ -1,0 +1,192 @@
+---
+import { headingParts } from './heading';
+
+/** Epilogue: closing line, three figures and the project tags. */
+interface Props {
+  epilogue: { eyebrow: string; title: string; paragraphs: string[] };
+  heading: { breakAfter: string; emphasis: string };
+  stats: { value: string; label: string }[];
+  tags: string[];
+}
+const { epilogue, heading, stats, tags } = Astro.props;
+const parts = headingParts(epilogue.title, heading.breakAfter, heading.emphasis);
+---
+
+<section class="epilogue" data-doop-id="p3-outcome" aria-labelledby="epilogue-title">
+  <p class="mono lbl">{epilogue.eyebrow}</p>
+  <h2 id="epilogue-title">
+    {parts.before} <br />
+    {parts.middle}
+    <span class="it">{parts.emphasis}</span>
+  </h2>
+  {epilogue.paragraphs.map((text) => (
+    <p class="body lead">{text}</p>
+  ))}
+  <ul class="stats">
+    {stats.map((stat) => (
+      <li>
+        <p class="num">{stat.value}</p>
+        <p class="label">{stat.label}</p>
+      </li>
+    ))}
+  </ul>
+  <ul class="tags">
+    {tags.map((tag) => (
+      <li class="chip">{tag}</li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .epilogue {
+    max-width: var(--col);
+    margin: 0 auto;
+    padding: 72px 20px 0;
+    text-align: center;
+  }
+  h2 {
+    margin-top: 20px;
+    font-size: 42px;
+    font-weight: 500;
+    letter-spacing: -0.055em;
+    line-height: 0.98;
+    text-wrap: balance;
+  }
+  /* mobile reads the heading as one wrapped line, the frames break it from tablet up */
+  h2 br {
+    display: none;
+  }
+  .lead {
+    max-width: 330px;
+    margin: 24px auto 0;
+  }
+  .stats {
+    margin-top: 40px;
+    border-top: 1px solid var(--line);
+    text-align: left;
+  }
+  .stats li {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .num {
+    flex: none;
+    width: 104px;
+    font-family: var(--font-rv-sans);
+    font-weight: 700;
+    font-size: 64px;
+    letter-spacing: -0.06em;
+    line-height: 0.9;
+    color: var(--color-rv-accent);
+  }
+  .label {
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1.3;
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 32px;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    height: 34px;
+    padding: 0 16px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--color-rv-white);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  @media (width >= 768px) {
+    .epilogue {
+      padding: 88px 32px 0;
+    }
+    h2 {
+      font-size: 54px;
+      text-wrap: wrap;
+    }
+    h2 br {
+      display: inline;
+    }
+    .lead {
+      max-width: 540px;
+      margin-top: 26px;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      margin-top: 48px;
+      border-bottom: 1px solid var(--line);
+      text-align: center;
+    }
+    .stats li {
+      display: block;
+      padding: 30px 14px;
+      border-bottom: 0;
+    }
+    .stats li + li {
+      border-left: 1px solid var(--line);
+    }
+    .num {
+      width: auto;
+      font-size: 76px;
+    }
+    .label {
+      margin-top: 12px;
+      font-size: 15px;
+    }
+    .tags {
+      margin-top: 36px;
+    }
+    .chip {
+      height: 32px;
+      padding: 0 15px;
+    }
+  }
+
+  @media (width >= 1200px) {
+    .epilogue {
+      max-width: 920px;
+      padding: 120px 0 0;
+    }
+    h2 {
+      margin-top: 24px;
+      font-size: 88px;
+    }
+    .lead {
+      max-width: 660px;
+      margin-top: 30px;
+    }
+    .stats {
+      margin-top: 64px;
+    }
+    .stats li {
+      padding: 36px 20px;
+    }
+    .num {
+      font-size: 110px;
+    }
+    .label {
+      margin-top: 14px;
+      font-size: 17px;
+    }
+    .tags {
+      margin-top: 44px;
+    }
+    .chip {
+      height: 34px;
+      padding: 0 16px;
+    }
+  }
+</style>

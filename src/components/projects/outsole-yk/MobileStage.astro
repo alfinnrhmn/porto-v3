@@ -1,0 +1,274 @@
+---
+import { Image } from 'astro:assets';
+import phoneTracking from '../../../assets/projects/outsole-yk/phone-tracking.webp';
+import phoneLanding from '../../../assets/projects/outsole-yk/phone-landing.webp';
+import phoneReceipt from '../../../assets/projects/outsole-yk/phone-receipt.webp';
+
+/**
+ * "Fig. 04": three floating phones, already tilted inside their images, on a pale blue stage.
+ * Desktop and tablet place them by percentages of the stage, so the arrangement scales; mobile
+ * stacks them, one per row, each with a label (Doop 5ULpkgNMIH, n__vEwWkUg, RIFZo5ZzHV).
+ */
+interface Props {
+  caption: string;
+}
+const { caption } = Astro.props;
+
+const phones = [
+  {
+    key: 'tracking',
+    src: phoneTracking,
+    alt: 'Outsole.yk mobile order tracking: status steps and dates',
+    part: 'Part 1 of 3 · Tracking link',
+  },
+  {
+    key: 'landing',
+    src: phoneLanding,
+    alt: 'Outsole.yk mobile landing page',
+    part: 'Part 2 of 3 · Front door',
+  },
+  {
+    key: 'receipt',
+    src: phoneReceipt,
+    alt: 'Outsole.yk mobile e-receipt with item, delivery fee and total',
+    part: 'Part 3 of 3 · E-receipt',
+  },
+];
+---
+
+<section class="mobile" data-doop-id="p1-mobile" aria-label="Mobile screens">
+  <figure>
+    <div class="stage">
+      {phones.map((phone) => (
+        <div class={`phone ${phone.key}`}>
+          <p class="part">{phone.part}</p>
+          <Image
+            src={phone.src}
+            alt={phone.alt}
+            widths={[210, 280, 420, 573, 840]}
+            sizes="(min-width: 1440px) 573px, (min-width: 1024px) 42vw, (min-width: 768px) 60vw, 280px"
+            format="webp"
+            quality={80}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      ))}
+    </div>
+    <figcaption>{caption}</figcaption>
+  </figure>
+</section>
+
+<style>
+  /* Mobile: one phone per row (Doop RIFZo5ZzHV) */
+  .mobile {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 88px 20px 0;
+  }
+  .stage {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 28px 18px;
+    overflow: hidden;
+    border-radius: 22px;
+    background:
+      radial-gradient(
+        52% 40% at 100% 100%,
+        color-mix(in srgb, var(--color-rv-accent) 58%, transparent) 0%,
+        transparent 100%
+      ),
+      radial-gradient(
+        44% 34% at 0% 62%,
+        color-mix(in srgb, var(--color-rv-accent) 34%, transparent) 0%,
+        transparent 100%
+      ),
+      radial-gradient(
+        46% 30% at 66% 4%,
+        color-mix(in srgb, var(--color-rv-accent) 22%, transparent) 0%,
+        transparent 100%
+      ),
+      radial-gradient(60% 30% at 18% 8%, var(--color-rv-white) 0%, transparent 100%),
+      linear-gradient(
+        174deg,
+        var(--color-rv-white) 0%,
+        color-mix(in srgb, var(--color-rv-accent) 9%, var(--color-rv-white)) 40%,
+        color-mix(in srgb, var(--color-rv-text) 20%, var(--color-rv-white)) 100%
+      );
+  }
+  .phone {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .part {
+    align-self: flex-start;
+    font-family: var(--font-rv-mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    text-transform: uppercase;
+    opacity: 0.85;
+  }
+  .phone img {
+    height: auto;
+    filter: drop-shadow(-14px 22px 20px rgb(20 50 90 / 28%))
+      drop-shadow(-3px 6px 6px rgb(20 50 90 / 18%));
+  }
+  .tracking {
+    align-items: flex-start;
+  }
+  .tracking img {
+    width: 89.2%;
+    margin-left: -2.55%;
+  }
+  .landing {
+    align-items: center;
+  }
+  .landing img {
+    width: 75.2%;
+    filter: drop-shadow(-16px 26px 24px rgb(20 50 90 / 30%))
+      drop-shadow(-4px 7px 7px rgb(20 50 90 / 20%));
+  }
+  .receipt {
+    align-items: flex-end;
+  }
+  .receipt img {
+    width: 66.9%;
+    filter: drop-shadow(-14px 20px 20px rgb(20 50 90 / 24%))
+      drop-shadow(-3px 6px 6px rgb(20 50 90 / 16%));
+  }
+  figcaption {
+    margin-top: 14px;
+    font-family: var(--font-rv-mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    text-transform: uppercase;
+    opacity: 0.8;
+  }
+
+  /* Tablet and desktop: the phones float, climbing from lower left to upper right */
+  @media (width >= 768px) {
+    .mobile {
+      padding: 96px 32px 0;
+    }
+    .stage {
+      position: relative;
+      display: block;
+      aspect-ratio: 704 / 904;
+      padding: 0;
+      border-radius: 28px;
+      background:
+        radial-gradient(
+          52% 62% at 100% 100%,
+          color-mix(in srgb, var(--color-rv-accent) 58%, transparent) 0%,
+          transparent 100%
+        ),
+        radial-gradient(
+          44% 58% at 0% 72%,
+          color-mix(in srgb, var(--color-rv-accent) 34%, transparent) 0%,
+          transparent 100%
+        ),
+        radial-gradient(
+          46% 52% at 66% 4%,
+          color-mix(in srgb, var(--color-rv-accent) 22%, transparent) 0%,
+          transparent 100%
+        ),
+        radial-gradient(60% 55% at 18% 8%, var(--color-rv-white) 0%, transparent 100%),
+        linear-gradient(
+          174deg,
+          var(--color-rv-white) 0%,
+          color-mix(in srgb, var(--color-rv-accent) 9%, var(--color-rv-white)) 40%,
+          color-mix(in srgb, var(--color-rv-text) 20%, var(--color-rv-white)) 100%
+        );
+    }
+    .part {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .phone {
+      position: absolute;
+      display: block;
+    }
+    .phone img {
+      width: 100%;
+      margin: 0;
+    }
+    .tracking {
+      left: 1.42%;
+      top: 43.69%;
+      width: 59.66%;
+    }
+    .landing {
+      left: 35.51%;
+      top: 15.49%;
+      width: 44.03%;
+    }
+    .receipt {
+      left: 61.08%;
+      top: 3.32%;
+      width: 35.51%;
+    }
+    .tracking img {
+      filter: drop-shadow(-18px 28px 24px rgb(20 50 90 / 28%))
+        drop-shadow(-4px 8px 8px rgb(20 50 90 / 18%));
+    }
+    .landing img {
+      width: 100%;
+      filter: drop-shadow(-20px 32px 28px rgb(20 50 90 / 30%))
+        drop-shadow(-5px 9px 9px rgb(20 50 90 / 20%));
+    }
+    .receipt img {
+      width: 100%;
+      filter: drop-shadow(-16px 24px 24px rgb(20 50 90 / 24%))
+        drop-shadow(-4px 8px 8px rgb(20 50 90 / 16%));
+    }
+    figcaption {
+      line-height: 1;
+    }
+  }
+  @media (width >= 1024px) {
+    .mobile {
+      padding-top: 130px;
+    }
+    .stage {
+      aspect-ratio: 1376 / 1000;
+      border-radius: 31px;
+    }
+    .tracking {
+      left: 9.59%;
+      top: 32.2%;
+      width: 41.64%;
+    }
+    .landing {
+      left: 33.43%;
+      top: 10%;
+      width: 29.8%;
+    }
+    .receipt {
+      left: 60.47%;
+      top: 3.8%;
+      width: 30.31%;
+    }
+    .tracking img {
+      filter: drop-shadow(-22px 34px 30px rgb(20 50 90 / 28%))
+        drop-shadow(-5px 9px 9px rgb(20 50 90 / 18%));
+    }
+    .landing img {
+      filter: drop-shadow(-24px 40px 36px rgb(20 50 90 / 30%))
+        drop-shadow(-6px 10px 10px rgb(20 50 90 / 20%));
+    }
+    .receipt img {
+      filter: drop-shadow(-20px 30px 30px rgb(20 50 90 / 24%))
+        drop-shadow(-4px 8px 8px rgb(20 50 90 / 16%));
+    }
+  }
+</style>

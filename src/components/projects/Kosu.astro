@@ -1,0 +1,343 @@
+---
+import { Image } from 'astro:assets';
+import type { DetailProps } from '../../lib/detail';
+import Hero from './kosu/Hero.astro';
+import Chapter from './kosu/Chapter.astro';
+import Onboarding from './kosu/Onboarding.astro';
+import Interlude from './kosu/Interlude.astro';
+import Landing from './kosu/Landing.astro';
+import Epilogue from './kosu/Epilogue.astro';
+import NextProject from './kosu/NextProject.astro';
+import { avatar } from './kosu/assets';
+import type { KosuStory } from './kosu/types';
+import './kosu/kosu.css';
+
+type Props = DetailProps<'projects'>;
+const { entry, next, position, total, nextHref } = Astro.props;
+const d = entry.data as unknown as KosuStory & { heroTitle: string };
+
+const byId = Object.fromEntries(d.chapters.map((c) => [c.id, c]));
+const { app, owner, caretaker, resident, landing } = byId;
+---
+
+<div class="kosu">
+  <Hero
+    name={entry.data.title}
+    title={d.heroTitle}
+    titleLines={d.heroTitleLines}
+    lead={d.lead}
+    {position}
+    {total}
+  />
+
+  <section class="facts" data-doop-id="p2-band" data-doop-name="Project facts">
+    <dl class="facts-grid">
+      {d.facts.map((fact, i) => (
+        <div class="fact">
+          <dt class="mono lbl">{fact.label}</dt>
+          <dd>
+            {i === 0 && (
+              <Image
+                src={avatar}
+                alt="Alfin"
+                width={104}
+                height={104}
+                class="avatar"
+                loading="lazy"
+                decoding="async"
+              />
+            )}
+            <span class="val">{fact.value}</span>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section class="photo" data-doop-name="Photo band">
+    <figure>
+      <Image
+        src={entry.data.cover}
+        alt="Kosu app on two phones"
+        widths={[704, 1056, 1376, 2000]}
+        sizes="(min-width: 1440px) 1376px, calc(100vw - 40px)"
+        format="webp"
+        quality={80}
+        loading="lazy"
+        decoding="async"
+      />
+    </figure>
+  </section>
+
+  <section class="prologue" data-doop-id="p2-segments" data-doop-name="Prologue">
+    <p class="mono lbl">{d.prologue.eyebrow}</p>
+    <p class="opening">{d.prologue.opening}</p>
+    {d.prologue.paragraphs.map((p) => (
+      <p class="body">{p}</p>
+    ))}
+  </section>
+
+  <Onboarding
+    id={app.id}
+    eyebrow={app.eyebrow}
+    titleLines={app.titleLines}
+    paragraphs={app.paragraphs}
+    screens={app.screens}
+  />
+
+  <Chapter
+    id={owner.id}
+    docId="p2-features"
+    name="Chapter one · The owner"
+    eyebrow={owner.eyebrow}
+    titleLines={owner.titleLines}
+    paragraphs={owner.paragraphs}
+    screens={owner.screens}
+    white
+  />
+
+  <Chapter
+    id={caretaker.id}
+    docId="p2-screens"
+    name="Chapter two · The caretaker"
+    eyebrow={caretaker.eyebrow}
+    titleLines={caretaker.titleLines}
+    paragraphs={caretaker.paragraphs}
+    screens={caretaker.screens}
+  />
+
+  <Interlude
+    eyebrow={d.interlude.eyebrow}
+    titleLines={d.interlude.titleLines}
+    steps={d.interlude.steps}
+  />
+
+  <Chapter
+    id={resident.id}
+    name="Chapter three · The resident"
+    eyebrow={resident.eyebrow}
+    titleLines={resident.titleLines}
+    paragraphs={resident.paragraphs}
+    screens={resident.screens}
+  />
+
+  <Landing
+    id={landing.id}
+    eyebrow={landing.eyebrow}
+    titleLines={landing.titleLines}
+    paragraphs={landing.paragraphs}
+    paragraphsInFourParts={landing.paragraphsInFourParts}
+    threeParts={landing.threeParts}
+    threePartsOnMobile={landing.threePartsOnMobile}
+    fourParts={landing.fourParts}
+  />
+
+  <Epilogue
+    eyebrow={d.epilogue.eyebrow}
+    titleLines={d.epilogueTitleLines}
+    paragraphs={d.epilogue.paragraphs}
+    stats={d.stats}
+    tags={d.closingTags}
+  />
+
+  <NextProject
+    href={nextHref}
+    eyebrow={d.nextBand.eyebrow}
+    title={next.data.title}
+    summary={d.nextBand.summary}
+    cta={d.nextBand.cta}
+    image={next.data.cover}
+    imageAlt={next.data.title}
+  />
+</div>
+
+<style>
+  .facts {
+    width: min(100% - 40px, 1376px);
+    margin: 0 auto;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .facts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .fact {
+    padding: 20px 0;
+  }
+  .fact:first-child {
+    display: grid;
+  }
+  /* first fact: label above the name, avatar to the left (dt and dd share one cell) */
+  .fact:first-child dt {
+    grid-area: 1 / 1;
+    z-index: 1;
+    align-self: start;
+    margin-left: 50px;
+  }
+  .fact:first-child dd {
+    grid-area: 1 / 1;
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    min-height: 40px;
+    margin-top: 0;
+  }
+  .fact:nth-child(even) {
+    display: block;
+    padding-left: 24px;
+    border-left: 1px solid var(--line);
+  }
+  .fact:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+  .fact :global(.avatar) {
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  dd {
+    margin-top: 8px;
+    font-size: 22px;
+    font-weight: 300;
+    letter-spacing: -0.05em;
+  }
+  .fact:first-child .val {
+    font-size: 19px;
+    line-height: 1.1;
+  }
+
+  .photo {
+    width: min(100% - 40px, 1376px);
+    margin: 24px auto 0;
+  }
+  .photo figure {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: 24px;
+    background: var(--color-rv-night);
+  }
+  .photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .prologue {
+    width: min(800px, 100% - 2 * var(--gutter));
+    margin: 0 auto;
+    padding-top: 64px;
+  }
+  .opening {
+    margin-top: 18px;
+    margin-bottom: 22px;
+    font-size: 30px;
+    letter-spacing: -0.05em;
+    line-height: 1.12;
+  }
+
+  @media (width >= 768px) {
+    .facts {
+      width: min(100% - 64px, 1376px);
+    }
+    .fact {
+      gap: 14px;
+      padding: 22px 0;
+    }
+    .fact:nth-child(even) {
+      padding-left: 32px;
+    }
+    .fact :global(.avatar) {
+      width: 48px;
+      height: 48px;
+    }
+    dd,
+    .fact:first-child dd {
+      margin-top: 10px;
+      font-size: 24px;
+      line-height: inherit;
+    }
+    .fact:first-child dd {
+      margin-top: 0;
+      gap: 14px;
+      min-height: 48px;
+    }
+    .fact:first-child dt {
+      margin-left: 62px;
+    }
+    .fact:first-child .val {
+      font-size: 24px;
+    }
+    .photo {
+      width: min(100% - 64px, 1376px);
+      margin-top: 32px;
+    }
+    .photo figure {
+      border-radius: 32px;
+    }
+    .prologue {
+      padding-top: 88px;
+    }
+    .opening {
+      margin-top: 24px;
+      margin-bottom: 28px;
+      font-size: 40px;
+      line-height: 1.1;
+    }
+  }
+  @media (width >= 960px) {
+    .facts-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .fact {
+      gap: 16px;
+      padding: 28px 0;
+    }
+    .fact:nth-child(even) {
+      display: block;
+    }
+    .fact:nth-child(n + 2) {
+      padding-left: 32px;
+      border-left: 1px solid var(--line);
+    }
+    .fact:nth-child(n + 3) {
+      border-top: 0;
+    }
+    .fact :global(.avatar) {
+      width: 52px;
+      height: 52px;
+    }
+    dd,
+    .fact:first-child dd {
+      margin-top: 12px;
+      font-size: 26px;
+    }
+    .fact:first-child dd {
+      margin-top: 0;
+      gap: 16px;
+      min-height: 52px;
+    }
+    .fact:first-child dt {
+      margin-left: 68px;
+    }
+    .fact:first-child .val {
+      font-size: 26px;
+    }
+    .photo figure {
+      aspect-ratio: 1376 / 860;
+      border-radius: 36px;
+    }
+  }
+  @media (width >= 1200px) {
+    .prologue {
+      padding-top: 160px;
+    }
+    .opening {
+      margin-top: 30px;
+      margin-bottom: 34px;
+      font-size: 52px;
+    }
+  }
+</style>

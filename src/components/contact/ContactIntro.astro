@@ -1,0 +1,195 @@
+---
+/**
+ * Left column of /contact (Doop frames sga9Nfr7qd desktop / qtzuHmi1g9 tablet / 7giNEEO1Cp mobile):
+ * lead, short brief and the three direct contact rows. Details come from src/lib/site.ts.
+ */
+import { gmailCompose, site } from '../../lib/site';
+
+const bare = (url: string) => url.replace(/^https?:\/\//, '');
+const rows = [
+  { label: 'Email', text: site.email, href: gmailCompose(site.email), external: true },
+  { label: 'LinkedIn', text: bare(site.linkedin), href: site.linkedin, external: true },
+  { label: 'GitHub', text: bare(site.github), href: site.github, external: true },
+];
+---
+
+<div class="intro" data-doop-name="Contact intro" data-no-motion>
+  <p class="lead rise" style="--d: 0.2s">
+    Let’s build something that feels obvious.
+  </p>
+  <p class="brief rise" style="--d: 0.3s">
+    Whether it’s a product, a study project or a collaboration, tell me what you’re working on and
+    who it’s for. I’ll take it from there.
+  </p>
+  <ul class="list rise" style="--d: 0.35s" data-doop-name="Contact list">
+    {rows.map((row) => (
+      <li data-doop-name={`Contact item · ${row.label}`}>
+        <a
+          class="row"
+          href={row.href}
+          target={row.external ? '_blank' : undefined}
+          rel={row.external ? 'noopener noreferrer' : undefined}
+          data-doop-name={`Contact row · ${row.label}`}
+        >
+          <span class="row__label">{row.label}</span>
+          <span class="row__text">{row.text}</span>
+          <span class="row__arrow" aria-hidden="true">
+            ↗
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .intro {
+    min-width: 0;
+  }
+  .rise {
+    animation: contact-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: var(--d, 0s);
+  }
+  @keyframes contact-rise {
+    from {
+      opacity: 0;
+      transform: translateY(22px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* mobile first */
+  .lead {
+    margin-top: 30px;
+    font-size: 38px;
+    font-weight: 250;
+    letter-spacing: -0.05em;
+    line-height: 1.02;
+  }
+  .brief {
+    margin-top: 20px;
+    font-size: 17px;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1.35;
+  }
+  .list {
+    margin-top: 28px;
+    border-top: 1px solid rgb(20 67 114 / 12%);
+  }
+  .row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 12px;
+    min-height: 84px;
+    padding: 14px 2px;
+    border-bottom: 1px solid rgb(20 67 114 / 12%);
+    transition: background 0.25s;
+  }
+  .row:hover {
+    background: rgb(45 135 228 / 5%);
+  }
+  .row__label {
+    grid-column: 1;
+    margin-bottom: 8px;
+    font-family: var(--font-rv-mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+    text-transform: uppercase;
+    opacity: 0.78;
+  }
+  .row__text {
+    grid-column: 1;
+    /* a slightly deeper blue than the accent keeps 4.5:1 on white at this size and weight */
+    color: color-mix(in srgb, var(--color-rv-accent) 65%, var(--color-rv-text));
+    font-size: 21px;
+    font-weight: 500;
+    letter-spacing: -0.05em;
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+  }
+  .row__arrow {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    color: var(--color-rv-accent);
+    font-size: 24px;
+  }
+
+  @media (width >= 768px) {
+    .lead {
+      margin-top: 29px;
+      max-width: 600px;
+      font-size: 46px;
+      font-weight: 200;
+      line-height: 1;
+    }
+    .brief {
+      max-width: 560px;
+      margin-top: 22px;
+      font-size: 20px;
+      letter-spacing: -0.04em;
+      line-height: 1.3;
+    }
+    .list {
+      margin-top: 40px;
+    }
+    .row {
+      grid-template-columns: 110px minmax(0, 1fr) auto;
+      column-gap: 0;
+      min-height: 88px;
+      padding: 0 0 0 2px;
+    }
+    .row__label {
+      grid-column: auto;
+      margin: 0;
+      font-size: 11px;
+      letter-spacing: -0.02em;
+    }
+    .row__text {
+      grid-column: auto;
+      color: var(--color-rv-accent); /* large text (>= 24px) */
+      font-size: 28px;
+    }
+    .row__arrow {
+      grid-column: auto;
+      grid-row: auto;
+      margin-right: 8px;
+      font-size: 26px;
+    }
+  }
+
+  @media (width >= 1200px) {
+    .lead {
+      max-width: 680px;
+      margin-top: 0;
+      font-size: clamp(42px, 3.9vw, 56px);
+    }
+    .brief {
+      margin-top: 28px;
+    }
+    .list {
+      max-width: 690px;
+      margin-top: 78px;
+    }
+    .row {
+      grid-template-columns: clamp(100px, 9vw, 130px) minmax(0, 1fr) auto;
+      min-height: 96px;
+    }
+    .row__label {
+      font-size: 12px;
+    }
+    .row__text {
+      font-size: clamp(22px, 2.1vw, 30px);
+    }
+    .row__arrow {
+      margin-right: 14px;
+      font-size: 28px;
+    }
+  }
+</style>

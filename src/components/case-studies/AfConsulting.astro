@@ -1,0 +1,581 @@
+---
+import { Image } from 'astro:assets';
+import type { DetailProps } from '../../lib/detail';
+import NextBand from '../detail/NextBand.astro';
+import Chapter from './af-consulting/Chapter.astro';
+import Compare from './af-consulting/Compare.astro';
+import HomeStage from './af-consulting/HomeStage.astro';
+import PagesStage from './af-consulting/PagesStage.astro';
+
+/**
+ * AF Consulting case study (Doop frames qFdkJa5Afv desktop, YcDGgjE9Vv tablet, fRi_SfN-di mobile).
+ * Story text comes from `src/content/case-studies/af-consulting.json`; screens, captions, the
+ * before/after table and the service cards are layout and live here.
+ */
+type Props = DetailProps<'caseStudies'>;
+const { entry, next, position, total } = Astro.props;
+const data = entry.data;
+
+const chapter = (id: string) => {
+  const found = data.chapters.find((c) => c.id === id);
+  if (!found) throw new Error(`af-consulting: chapter "${id}" is missing in the JSON`);
+  return found;
+};
+const fact = (label: string) => data.facts.find((f) => f.label === label)?.value;
+const byline = ['Role', 'Type', 'Tools'].map(fact).filter(Boolean).join(' · ');
+
+const services = [
+  { title: 'Tax Advisory', line: 'Set tax up correctly from the start.' },
+  { title: 'Tax Disputes', line: 'Support from the audit through to the objection.' },
+  { title: 'International Tax', line: 'Map the risk before a cross-border deal.' },
+  { title: 'Transfer Pricing', line: 'Documents ready when the authority asks.' },
+];
+---
+
+<div class="af">
+  <section class="hero" data-doop-id="cs1-hero" data-hero data-nav-wide>
+    <div class="top-row">
+      <a class="back" href="/works">
+        ← All works
+      </a>
+      <p class="eyebrow count">
+        <span>{data.title}</span>
+        <span class="sep"> · </span>
+        <span>
+          Case study {position} of {total}
+        </span>
+      </p>
+    </div>
+    <h1>{data.heroTitle}</h1>
+    <div class="author">
+      <div>
+        <p class="name">Alfin Rahman</p>
+        <p class="byline">{byline}</p>
+      </div>
+      <a class="btn eyebrow" href="/contact">
+        Get in touch ↗
+      </a>
+    </div>
+    <figure class="photo">
+      <Image
+        src={data.cover}
+        alt={data.coverAlt}
+        widths={[640, 1056, 1376, 1920]}
+        sizes="(min-width: 1440px) 1376px, (min-width: 768px) calc(100vw - 64px), calc(100vw - 40px)"
+        format="webp"
+        quality={80}
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+      />
+      <figcaption>
+        Fig. 1 — The homepage that came out of the rewrite. Inside the design, the firm goes by{' '}
+        <em>Taxwell</em>.
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="brief" data-doop-id="cs1-brief">
+    <div class="col">
+      {data.lead && <p class="lead">{data.lead}</p>}
+      <dl class="facts">
+        {data.facts.map((f) => (
+          <div>
+            <dt class="eyebrow">{f.label}</dt>
+            <dd>{f.value}</dd>
+          </div>
+        ))}
+      </dl>
+      <Chapter {...chapter('prologue')} />
+      {data.quote && <p class="quote">{data.quote}</p>}
+    </div>
+  </section>
+
+  <HomeStage />
+
+  <section class="versions" data-doop-id="cs1-versions">
+    <div class="col">
+      <Chapter {...chapter('first-draft')} />
+      <Chapter {...chapter('rewrite')} />
+    </div>
+    <Compare />
+  </section>
+
+  <section class="services" data-doop-id="cs1-services">
+    <div class="col">
+      <Chapter {...chapter('four-doors')} />
+    </div>
+    <ul class="cards">
+      {services.map((s, i) => (
+        <li>
+          <p class="eyebrow num">{String(i + 1).padStart(2, '0')}</p>
+          <h3>{s.title}</h3>
+          <p class="line">{s.line}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <PagesStage />
+
+  {data.epilogue && (
+    <section class="takeaway" data-doop-id="cs1-takeaway">
+      <div class="col">
+        <Chapter id="epilogue" {...data.epilogue} />
+        <ul class="tags">
+          {data.tags.map((tag) => (
+            <li class="tag">{tag}</li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <NextBand
+    href={Astro.props.nextHref}
+    label={`Next story · ${next.data.order} of ${total} · ${next.data.title}`}
+    title={next.data.heroTitle}
+    image={next.data.cover}
+    tablet="side"
+    mobile="inset"
+  />
+</div>
+
+<style>
+  .af {
+    --pad: 32px;
+    --eyebrow-ink: color-mix(in srgb, var(--color-rv-accent) 66%, var(--color-rv-text));
+    --hairline: rgb(20 67 114 / 16%);
+  }
+  .eyebrow {
+    font-family: var(--font-rv-sans);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    text-transform: uppercase;
+  }
+
+  /* hero */
+  .hero {
+    padding: 134px var(--pad) 0;
+  }
+  .top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .back {
+    font-size: 20px;
+    letter-spacing: -0.04em;
+  }
+  h1 {
+    margin-top: 64px;
+    text-align: center;
+    font-size: clamp(92px, 7.78vw, 112px);
+    font-weight: 500;
+    letter-spacing: -0.055em;
+    line-height: 0.9;
+    text-wrap: balance;
+  }
+  .author {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-top: 48px;
+    padding: 20px 0;
+    border-top: 1px solid var(--hairline);
+  }
+  .name {
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: -0.04em;
+  }
+  .byline {
+    font-size: 18px;
+    font-weight: 300;
+    line-height: 1.45;
+    letter-spacing: -0.03em;
+    opacity: 0.75;
+  }
+  .btn {
+    display: flex;
+    align-items: center;
+    flex: none;
+    height: 48px;
+    padding: 0 26px;
+    border-radius: 999px;
+    background: var(--color-rv-text);
+    color: var(--color-rv-white);
+  }
+  .photo {
+    margin-top: 8px;
+  }
+  .photo img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1376 / 880;
+    object-fit: cover;
+    object-position: 50% 46%;
+    border-radius: 32px;
+  }
+  figcaption {
+    margin-top: 28px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    opacity: 0.8;
+  }
+  figcaption em {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.2em;
+  }
+
+  /* text columns */
+  .col {
+    max-width: calc(760px + 2 * var(--pad));
+    margin: 0 auto;
+    padding: 112px var(--pad);
+  }
+  .lead {
+    font-size: 34px;
+    font-weight: 200;
+    letter-spacing: -0.05em;
+    line-height: 1.15;
+  }
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 40px;
+    margin-top: 40px;
+    font-size: 18px;
+    letter-spacing: -0.03em;
+  }
+  .facts > div {
+    padding: 16px 0;
+    border-top: 1px solid rgb(20 67 114 / 20%);
+  }
+  .facts dd {
+    margin-top: 10px;
+  }
+  .facts + :global(.chapter) {
+    margin-top: 88px;
+  }
+  .col > :global(.chapter + .chapter) {
+    margin-top: 72px;
+  }
+  .quote {
+    margin-top: 72px;
+    font-size: 64px;
+    font-weight: 500;
+    letter-spacing: -0.05em;
+    line-height: 0.98;
+    color: var(--color-rv-accent);
+    text-wrap: balance;
+  }
+
+  .brief .col {
+    padding-bottom: 112px;
+  }
+  .versions .col {
+    padding-bottom: 112px;
+  }
+  .versions {
+    padding-bottom: 0;
+  }
+  .services .col {
+    padding-bottom: 64px;
+  }
+
+  /* service cards */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    width: min(1376px, 100% - 64px);
+    margin: 0 auto;
+    border-radius: 32px;
+    overflow: hidden;
+    background: var(--color-rv-night);
+    color: var(--color-rv-white);
+  }
+  .cards li {
+    min-height: 230px;
+    padding: 32px;
+  }
+  .cards li + li {
+    border-left: 1px solid rgb(255 255 255 / 18%);
+  }
+  .num {
+    opacity: 0.6;
+  }
+  .cards h3 {
+    margin-top: 72px;
+    font-size: 30px;
+    font-weight: 500;
+    letter-spacing: -0.05em;
+  }
+  .line {
+    margin-top: 10px;
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1.45;
+    letter-spacing: -0.03em;
+    opacity: 0.8;
+  }
+
+  /* epilogue */
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 40px;
+  }
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    height: 36px;
+    padding: 0 18px;
+    border-radius: 999px;
+    background: var(--color-rv-wash);
+    font-size: 14px;
+    letter-spacing: -0.02em;
+  }
+
+  /* tablet */
+  @media (width < 1200px) {
+    .hero {
+      padding-top: 124px;
+    }
+    .back {
+      font-size: 18px;
+    }
+    .eyebrow {
+      font-size: 13px;
+    }
+    h1 {
+      margin-top: 44px;
+      font-size: clamp(92px, 12vw, 112px);
+    }
+    .author {
+      margin-top: 40px;
+      padding: 18px 0;
+    }
+    .name {
+      font-size: 20px;
+    }
+    .byline {
+      font-size: 16px;
+    }
+    .btn {
+      height: 44px;
+      padding: 0 22px;
+    }
+    .photo img {
+      aspect-ratio: 704 / 470;
+      border-radius: 28px;
+    }
+    figcaption {
+      margin-top: 22px;
+      line-height: 1.35;
+    }
+    .col {
+      padding-block: 72px;
+    }
+    .lead {
+      font-size: 30px;
+    }
+    .facts {
+      column-gap: 32px;
+      margin-top: 36px;
+    }
+    .facts + :global(.chapter) {
+      margin-top: 72px;
+    }
+    .col > :global(.chapter + .chapter) {
+      margin-top: 64px;
+    }
+    .quote {
+      margin-top: 56px;
+      font-size: 52px;
+    }
+    .brief .col {
+      padding-bottom: 64px;
+    }
+    .versions .col {
+      padding-bottom: 56px;
+    }
+    .versions :global(.cmp) {
+      margin-bottom: 88px;
+    }
+    .services .col {
+      padding-top: 0;
+      padding-bottom: 48px;
+    }
+    .cards {
+      grid-template-columns: 1fr 1fr;
+      border-radius: 28px;
+    }
+    .cards li {
+      min-height: 220px;
+      padding: 28px;
+    }
+    .cards li:nth-child(odd) {
+      border-left: 0;
+    }
+    .cards li:nth-child(n + 3) {
+      border-top: 1px solid rgb(255 255 255 / 18%);
+    }
+    .cards h3 {
+      margin-top: 60px;
+      line-height: 1;
+    }
+    .tags {
+      margin-top: 36px;
+    }
+    .tag {
+      height: 34px;
+      padding: 0 16px;
+    }
+  }
+
+  /* mobile */
+  @media (width < 768px) {
+    .af {
+      --pad: 20px;
+    }
+    .hero {
+      padding-top: 84px;
+    }
+    .top-row {
+      align-items: center;
+      min-height: 44px;
+    }
+    .back {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      font-size: 16px;
+    }
+    .count {
+      font-size: 10px;
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+      text-align: right;
+    }
+    .count span {
+      display: block;
+    }
+    .count .sep {
+      display: none;
+    }
+    h1 {
+      margin-top: 20px;
+      font-size: clamp(52px, 17.44vw, 92px);
+    }
+    .author {
+      display: block;
+      margin-top: 28px;
+      padding: 18px 0 0;
+    }
+    .byline {
+      margin-top: 4px;
+      font-size: 15px;
+    }
+    .btn {
+      justify-content: center;
+      height: 48px;
+      margin-top: 16px;
+      font-size: 12px;
+    }
+    .photo {
+      margin-top: 20px;
+    }
+    .photo img {
+      aspect-ratio: 350 / 440;
+      border-radius: 22px;
+    }
+    figcaption {
+      margin-top: 18px;
+      font-size: 13px;
+      line-height: 1.4;
+      opacity: 0.85;
+    }
+    .col {
+      padding-block: 52px 48px;
+    }
+    .lead {
+      font-size: 26px;
+    }
+    .facts {
+      column-gap: 20px;
+      margin-top: 28px;
+      font-size: 16px;
+    }
+    .facts > div {
+      padding: 14px 0 16px;
+    }
+    .facts dd {
+      margin-top: 8px;
+    }
+    .facts .eyebrow {
+      font-size: 11px;
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+    }
+    .facts + :global(.chapter) {
+      margin-top: 56px;
+    }
+    .col > :global(.chapter + .chapter) {
+      margin-top: 52px;
+    }
+    .quote {
+      margin-top: 44px;
+      font-size: clamp(32px, 10.26vw, 52px);
+    }
+    .brief .col {
+      padding-bottom: 48px;
+    }
+    .versions .col {
+      padding-block: 56px 40px;
+    }
+    .versions :global(.cmp) {
+      margin-bottom: 64px;
+    }
+    .services .col {
+      padding-bottom: 32px;
+    }
+    .cards {
+      grid-template-columns: 1fr;
+      width: auto;
+      margin: 0 var(--pad);
+      border-radius: 22px;
+    }
+    .cards li {
+      min-height: 0;
+      padding: 24px 22px 26px;
+    }
+    .cards li + li {
+      border-left: 0;
+      border-top: 1px solid rgb(255 255 255 / 18%);
+    }
+    .num {
+      font-size: 11px;
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+    }
+    .cards h3 {
+      margin-top: 32px;
+    }
+    .takeaway .col {
+      padding-block: 56px;
+    }
+    .tags {
+      margin-top: 28px;
+    }
+    .tag {
+      height: 36px;
+    }
+  }
+</style>

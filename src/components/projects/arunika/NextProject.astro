@@ -1,0 +1,224 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+/**
+ * "Next story" band of the project frames: navy with a dot pattern, the next project's name very
+ * large, its one-liner, a VIEW PROJECT button and its photo cut off at the bottom edge. The button is
+ * the real link (named after the project); the photo repeats it for pointer users only.
+ */
+interface Props {
+  href: string;
+  label: string;
+  name: string;
+  tagline: string;
+  image: ImageMetadata;
+}
+const { href, label, name, tagline, image } = Astro.props;
+---
+
+<section class="next" data-doop-id="p3-next" data-no-motion aria-labelledby="next-name">
+  <div class="dots" aria-hidden="true"></div>
+  <div class="inner">
+    <p class="mono label">{label}</p>
+    <h2 id="next-name" class="name">
+      {name}
+    </h2>
+    <p class="tagline">{tagline}</p>
+    <a class="view" {href}>
+      VIEW PROJECT →<span class="sr"> {name}</span>
+    </a>
+    <a class="preview" {href} tabindex="-1" aria-hidden="true">
+      <Image
+        src={image}
+        alt=""
+        widths={[656, 1000, 1296]}
+        sizes="(min-width: 1200px) 50vw, 100vw"
+        format="webp"
+        quality={75}
+        loading="lazy"
+        decoding="async"
+      />
+    </a>
+  </div>
+</section>
+
+<style>
+  .next {
+    position: relative;
+    margin-top: 88px;
+    overflow: hidden;
+    border-radius: 0 0 44px 44px;
+    background: var(--color-rv-text);
+    color: var(--color-rv-white);
+  }
+  .dots {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: radial-gradient(circle, rgb(255 255 255 / 26%) 1.1px, transparent 1.4px);
+    background-size: 24px 24px;
+    background-position: 12px 12px;
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, #000 30%, transparent 100%);
+    animation: next-dots 6s linear infinite;
+  }
+  @keyframes next-dots {
+    to {
+      background-position: 36px 36px;
+    }
+  }
+  .inner {
+    position: relative;
+    max-width: var(--col);
+    margin: 0 auto;
+    padding: 44px 20px 0;
+  }
+  .label {
+    color: rgb(255 255 255 / 70%);
+  }
+  .name {
+    margin-top: 28px;
+    font-size: 132px;
+    font-weight: 500;
+    letter-spacing: -0.05em;
+    line-height: 0.8;
+    white-space: nowrap;
+  }
+  .tagline {
+    margin-top: 28px;
+    font-size: 26px;
+    font-weight: 300;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+    color: rgb(255 255 255 / 88%);
+  }
+  .view {
+    display: inline-flex;
+    align-items: center;
+    height: 52px;
+    margin-top: 28px;
+    padding: 0 22px;
+    border-radius: 5px;
+    background: var(--accent-fill);
+    color: var(--color-rv-white);
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: -0.05em;
+    line-height: 1;
+    transition: transform 0.25s;
+  }
+  .view:hover {
+    transform: translateY(-2px);
+  }
+  .sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .preview {
+    display: block;
+    /* full-bleed like the case study band: no inset, no corners of its own */
+    height: 260px;
+    margin: 40px -20px 0;
+    overflow: hidden;
+    background: #000;
+  }
+  .preview :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: scale 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .preview:hover :global(img) {
+    scale: 1.05;
+  }
+
+  @media (width >= 768px) {
+    .next {
+      margin-top: 88px;
+      border-radius: 0 0 64px 64px;
+    }
+    .inner {
+      height: 800px;
+      padding: 0;
+    }
+    .label {
+      position: absolute;
+      left: 32px;
+      top: 44px;
+    }
+    .name {
+      position: absolute;
+      left: 28px;
+      top: 90px;
+      margin: 0;
+      font-size: 190px;
+    }
+    .tagline {
+      position: absolute;
+      left: 32px;
+      top: 272px;
+      width: 520px;
+      margin: 0;
+      font-size: 30px;
+      font-weight: 200;
+      letter-spacing: -0.05em;
+      line-height: 1.05;
+    }
+    .view {
+      position: absolute;
+      left: 32px;
+      top: 352px;
+      height: auto;
+      margin: 0;
+      padding: 12px 14px;
+    }
+    .preview {
+      position: absolute;
+      left: calc(50% - 50vw);
+      right: calc(50% - 50vw);
+      top: 440px;
+      height: 360px;
+      margin: 0;
+    }
+  }
+
+  @media (width >= 1200px) {
+    .next {
+      margin-top: 120px;
+      border-radius: 0 0 100px 100px;
+    }
+    .inner {
+      height: 600px;
+    }
+    .label {
+      left: 28px;
+      top: 48px;
+    }
+    .name {
+      top: 110px;
+      font-size: clamp(160px, 16vw, 230px);
+    }
+    .tagline {
+      top: 340px;
+      width: 560px;
+      font-size: 32px;
+    }
+    .view {
+      left: 28px;
+      top: 470px;
+      padding: 13px 16px;
+      font-size: 20px;
+    }
+    .preview {
+      /* from where the text column ends to the window edge, top to bottom */
+      left: calc(100% - 32px - min(648px, 46vw));
+      right: calc(50% - 50vw);
+      top: 0;
+      height: 100%;
+    }
+  }
+</style>

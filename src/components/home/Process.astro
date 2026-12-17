@@ -1,0 +1,347 @@
+---
+import { Image } from 'astro:assets';
+import processBg from '../../assets/home/process-bg.webp';
+
+/**
+ * Home "Process" section (Doop frames rfX5pCtYvX / 5dLGCLW_Pl / IK9Yctz83V).
+ * The designs show step 1 of 5 only. `steps` is a list so the other four can be added later;
+ * until then the counter keeps the designed total of 5.
+ */
+const total = 5;
+const steps = [
+  {
+    name: 'Discover',
+    text: 'It starts with listening: who the users are, what gets in their way and what the context demands. Every decision that follows builds on it.',
+    activities: ['User interviews', 'Personas', 'Problem framing', 'Competitor review'],
+  },
+];
+const current = 1;
+---
+
+<section class="process" data-doop-id="process" aria-labelledby="process-title">
+  <Image
+    class="pr-bg"
+    src={processBg}
+    alt=""
+    widths={[768, 1280, 1920]}
+    sizes="100vw"
+    format="webp"
+    quality={60}
+    loading="lazy"
+    decoding="async"
+  />
+  <div class="pr-shade" aria-hidden="true"></div>
+  <div class="dot-grid pr-dots" aria-hidden="true"></div>
+
+  <div class="pr-inner">
+    <div class="pr-top">
+      <span class="pr-scroll" aria-hidden="true">
+        Scroll
+      </span>
+      <p class="pr-count">
+        <span class="sr-only">Step </span>
+        {current}
+        <span class="pr-dash" aria-hidden="true">
+          —
+        </span>
+        <span class="sr-only"> of </span>
+        {total}
+      </p>
+    </div>
+
+    <h2 id="process-title" class="pr-title">
+      The Process
+    </h2>
+
+    <div class="pr-foot">
+      <div class="pr-line" aria-hidden="true">
+        <span></span>
+      </div>
+      <ol class="pr-steps">
+        {steps.map((step) => (
+          <li class="pr-step">
+            <h3 class="pr-name">
+              <span aria-hidden="true">[ </span>
+              {step.name}
+              <span aria-hidden="true"> ]</span>
+            </h3>
+            <div class="pr-detail">
+              <p>{step.text}</p>
+              <ul class="pr-acts">
+                {step.activities.map((activity) => (
+                  <li>{activity}</li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .process {
+    --pr-progress: 25.7%;
+    position: relative;
+    overflow: hidden;
+    padding: 28px 0 48px;
+    background: var(--color-rv-night);
+    color: #fff;
+  }
+  .pr-bg {
+    position: absolute;
+    inset: -40px;
+    width: calc(100% + 80px);
+    height: calc(100% + 80px);
+    max-width: none;
+    object-fit: cover;
+    filter: blur(14px) brightness(0.28) saturate(0.8);
+  }
+  .pr-shade {
+    position: absolute;
+    inset: 0;
+    background: rgb(5 8 14 / 62%);
+  }
+  .pr-dots.dot-grid {
+    background-image: radial-gradient(circle, rgb(255 255 255 / 26%) 1.1px, transparent 1.4px);
+  }
+  .pr-inner {
+    position: relative;
+    max-width: var(--page-max);
+    margin-inline: auto;
+    padding-inline: 20px;
+  }
+
+  .pr-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .pr-scroll {
+    font-family: var(--font-rv-mono);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+  .pr-count {
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    font-variant-numeric: tabular-nums;
+  }
+  .pr-dash {
+    margin: 0 6px;
+  }
+  .pr-title {
+    margin-top: 28px;
+    font-size: clamp(48px, 15.9vw, 122px);
+    font-weight: 500;
+    line-height: 0.82;
+    letter-spacing: -0.05em;
+    white-space: nowrap;
+  }
+
+  .pr-line {
+    position: relative;
+    margin-top: 40px;
+    height: 1px;
+    background: rgb(255 255 255 / 14%);
+  }
+  .pr-line span {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: var(--pr-progress);
+    height: 1px;
+    background: rgb(255 255 255 / 50%);
+  }
+  .pr-name {
+    margin-top: 24px;
+    font-family: var(--font-rv-sans);
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    text-transform: uppercase;
+  }
+  .pr-detail {
+    margin-top: 22px;
+  }
+  .pr-detail p {
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.35;
+    letter-spacing: -0.03em;
+  }
+  .pr-acts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    margin-top: 20px;
+    font-size: 18px;
+    font-weight: 300;
+    letter-spacing: -0.03em;
+    color: rgb(255 255 255 / 75%);
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* scroll cue (tablet and desktop) */
+  @keyframes pr-cue {
+    0% {
+      background-position: 0 -16px;
+    }
+    65%,
+    100% {
+      background-position: 0 44px;
+    }
+  }
+
+  /* ---- tablet 768-1199 ---- */
+  @media (width >= 768px) {
+    .process {
+      --pr-progress: 20%;
+      min-height: 600px;
+      padding: 0;
+    }
+    .pr-inner {
+      display: flex;
+      flex-direction: column;
+      min-height: 600px;
+      padding: 60px 32px 0;
+    }
+    .pr-top {
+      position: absolute;
+      inset: 0;
+      display: block;
+      pointer-events: none;
+    }
+    .pr-count {
+      position: absolute;
+      right: 32px;
+      top: 30px;
+      font-size: 26px;
+    }
+    .pr-dash {
+      margin: 0 8px;
+    }
+    .pr-scroll {
+      position: absolute;
+      left: 32px;
+      top: 196px;
+      font-size: 8px;
+    }
+    .pr-scroll::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 16px;
+      width: 1px;
+      height: 44px;
+      background:
+        linear-gradient(#fff, #fff) 0 -16px / 1px 16px no-repeat,
+        rgb(255 255 255 / 20%);
+      animation: pr-cue 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+    }
+    .pr-title {
+      margin-top: 0;
+      font-size: clamp(128px, 16.67vw, 200px);
+      line-height: 0.77;
+    }
+    .pr-foot {
+      margin-top: auto;
+      min-height: 290px;
+    }
+    .pr-line {
+      margin-top: 0;
+    }
+    .pr-name {
+      margin-top: 25px;
+    }
+    .pr-detail {
+      width: min(560px, 100%);
+      margin-top: 32px;
+    }
+    .pr-detail p {
+      font-size: 18px;
+      line-height: 1.3;
+      letter-spacing: -0.04em;
+    }
+    .pr-acts {
+      gap: 6px 18px;
+      font-size: 20px;
+      font-weight: 200;
+      letter-spacing: -0.04em;
+      color: rgb(255 255 255 / 70%);
+    }
+  }
+
+  /* ---- desktop >= 1200 ---- */
+  @media (width >= 1200px) {
+    .process {
+      --pr-progress: 16.4%;
+      min-height: 900px;
+    }
+    .pr-inner {
+      min-height: 900px;
+      padding-top: 52px;
+    }
+    .pr-count {
+      top: 36px;
+      font-size: 32px;
+    }
+    .pr-scroll {
+      left: 86.1%;
+      top: 210px;
+    }
+    .pr-title {
+      font-size: min(15.56vw, 224px);
+    }
+    .pr-foot {
+      min-height: 300px;
+    }
+    .pr-line {
+      margin-inline: -12px;
+    }
+    .pr-steps {
+      display: block;
+    }
+    .pr-step {
+      display: grid;
+      grid-template-columns: 1fr 540px;
+      align-items: start;
+      margin-right: -17px;
+      padding-top: 16px;
+    }
+    .pr-name {
+      margin-top: 0;
+    }
+    .pr-detail {
+      width: auto;
+      margin: 0;
+    }
+    .pr-detail p {
+      font-size: 16px;
+      line-height: 1.3;
+    }
+    .pr-acts {
+      margin-top: 22px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pr-scroll::after {
+      animation: none;
+    }
+  }
+</style>

@@ -1,0 +1,250 @@
+---
+import type { OutsoleChapter } from './story';
+
+/**
+ * One chapter of the story: the story text and, beside it (above it on mobile), the order ticket
+ * that shows where the pair is. The screens of the chapter go in the default slot.
+ * Doop frames 5ULpkgNMIH (340 + 760 columns), n__vEwWkUg (236 + rest), RIFZo5ZzHV (stacked).
+ */
+interface Props {
+  chapter: OutsoleChapter;
+  orderNumber: string;
+  orderStages: string[];
+  id: string;
+}
+
+const { chapter, orderNumber, orderStages, id } = Astro.props;
+const [first, second] = chapter.ticket.lines;
+---
+
+<section class="chapter" data-doop-id={id} aria-labelledby={`${id}-title`}>
+  <div class="text">
+    <div class="story">
+      <p class="eyebrow">{chapter.eyebrow}</p>
+      <h2 id={`${id}-title`}>
+        {chapter.titleLines.map((line, i) => (
+          <>
+            {i > 0 && <br />}
+            {line}
+          </>
+        ))}
+      </h2>
+      {chapter.paragraphs.map((paragraph) => (
+        <p class="body">{paragraph}</p>
+      ))}
+    </div>
+    <aside class="ticket" aria-label="Order status">
+      <p class="order">{orderNumber}</p>
+      <p class="what">
+        {first}
+        <br />
+        {second}
+      </p>
+      <ol class="stages">
+        {orderStages.map((stage, i) => (
+          <li
+            class={i < chapter.ticket.stage ? 'done' : i === chapter.ticket.stage ? 'now' : ''}
+            aria-current={i === chapter.ticket.stage ? 'step' : undefined}
+          >
+            <i aria-hidden="true" />
+            {stage}
+          </li>
+        ))}
+      </ol>
+    </aside>
+  </div>
+  <slot />
+</section>
+
+<style>
+  /* Mobile: story first, ticket under it */
+  .chapter {
+    max-width: 1440px;
+    margin: 0 auto;
+  }
+  .text {
+    display: flex;
+    flex-direction: column;
+    padding: 72px 20px 0;
+  }
+  .eyebrow {
+    font-family: var(--font-rv-sans);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    line-height: 1;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--color-rv-accent) 72%, var(--color-rv-text));
+  }
+  h2 {
+    margin-top: 16px;
+    font-size: 38px;
+    font-weight: 500;
+    letter-spacing: -0.05em;
+    line-height: 0.98;
+  }
+  .body {
+    margin-top: 18px;
+    font-size: 17px;
+    font-weight: 300;
+    letter-spacing: -0.03em;
+    line-height: 1.5;
+  }
+  .body + .body {
+    margin-top: 14px;
+  }
+
+  .ticket {
+    margin-top: 28px;
+    padding: 22px;
+    border: 1px solid rgb(15 23 42 / 10%);
+    border-radius: 22px;
+    background: var(--color-outsole-wash);
+    color: var(--color-outsole-ink);
+  }
+  .order {
+    font-family: var(--font-rv-mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    text-transform: uppercase;
+  }
+  .what {
+    margin-top: 14px;
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: -0.05em;
+    line-height: 1.05;
+  }
+  .stages {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+  }
+  .stages li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 15px;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    /* the design fades upcoming steps to 45%; 62% keeps the text above 4.5:1 */
+    opacity: 0.62;
+  }
+  .stages i {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--color-outsole-ink);
+    border-radius: 50%;
+  }
+  .stages .done {
+    opacity: 0.8;
+  }
+  .stages .done i {
+    background: var(--color-outsole-ink);
+  }
+  .stages .now {
+    opacity: 1;
+    font-weight: 600;
+  }
+  .stages .now i {
+    background: var(--color-rv-accent);
+    border-color: var(--color-rv-accent);
+    box-shadow: 0 0 0 4px rgb(45 135 228 / 20%);
+  }
+
+  /* Tablet: ticket left (236 px), story right */
+  @media (width >= 768px) {
+    .text {
+      display: grid;
+      grid-template-columns: 236px minmax(0, 1fr);
+      column-gap: 32px;
+      align-items: start;
+      padding: 96px 32px 0;
+    }
+    .story {
+      grid-column: 2;
+      grid-row: 1;
+    }
+    .ticket {
+      grid-column: 1;
+      grid-row: 1;
+      margin-top: 0;
+      border-radius: 22px;
+    }
+    h2 {
+      margin-top: 18px;
+      font-size: 44px;
+    }
+    .body {
+      margin-top: 20px;
+      font-size: 18px;
+    }
+    .what {
+      margin-top: 12px;
+      font-size: 22px;
+    }
+    .stages li {
+      gap: 10px;
+      font-size: 14px;
+    }
+    .stages i {
+      width: 13px;
+      height: 13px;
+    }
+  }
+
+  /* Desktop: 340 px ticket, 60 px gap, 760 px story, the pair centred on the page with justified
+     paragraphs; type scales down to 1024 */
+  @media (width >= 1024px) {
+    .text {
+      grid-template-columns: 340px minmax(0, 760px);
+      column-gap: 60px;
+      justify-content: center;
+      padding-top: 150px;
+    }
+    .ticket {
+      padding: 28px;
+      border-radius: 26px;
+    }
+    h2 {
+      margin-top: 22px;
+      font-size: clamp(44px, 4.444vw, 64px);
+    }
+    .body {
+      margin-top: 26px;
+      font-size: clamp(18px, 1.528vw, 22px);
+      text-align: justify;
+    }
+    .body + .body {
+      margin-top: 18px;
+    }
+    .what {
+      margin-top: 14px;
+      font-size: 26px;
+    }
+    .stages {
+      gap: 14px;
+      margin-top: 24px;
+    }
+    .stages li {
+      gap: 12px;
+      font-size: 16px;
+    }
+    .stages i {
+      width: 14px;
+      height: 14px;
+    }
+    .stages .now i {
+      box-shadow: 0 0 0 5px rgb(45 135 228 / 20%);
+    }
+  }
+  @media (width >= 1024px) and (width < 1440px) {
+    .text {
+      grid-template-columns: minmax(240px, 340px) minmax(0, 760px);
+    }
+  }
+</style>

@@ -1,0 +1,164 @@
+---
+import { Image } from 'astro:assets';
+import Gallery from './Gallery.astro';
+import three1 from '../../../assets/projects/arunika/home-three-1.webp';
+import three2 from '../../../assets/projects/arunika/home-three-2.webp';
+import three3 from '../../../assets/projects/arunika/home-three-3.webp';
+import four1 from '../../../assets/projects/arunika/home-four-1.webp';
+import four2 from '../../../assets/projects/arunika/home-four-2.webp';
+import four3 from '../../../assets/projects/arunika/home-four-3.webp';
+import four4 from '../../../assets/projects/arunika/home-four-4.webp';
+
+/**
+ * The full home page capture (800x9103) shown as consecutive slices, cut into separate files:
+ * three columns on desktop and mobile (swipe strip), four slices in two columns on tablet.
+ */
+const three = [
+  {
+    src: three1,
+    alt: 'Arunika homepage: hero, how trips work and destinations',
+    label: '01 · The place',
+    prefix: 'Part 1 of 3 · ',
+  },
+  {
+    src: three2,
+    alt: 'Arunika homepage: ideas, stays, open trips and reviews',
+    label: '02 · The mood and the price',
+    prefix: 'Part 2 of 3 · ',
+  },
+  {
+    src: three3,
+    alt: 'Arunika homepage: lodges, people, photo gallery and closing call',
+    label: '03 · The night and the yes',
+    prefix: 'Part 3 of 3 · ',
+  },
+];
+const four = [
+  {
+    src: four1,
+    alt: 'Arunika homepage part one: hero, one house two ways, guides and itinerary',
+    label: 'Part 1 / 4 · The first screen',
+    text: 'The hero, then why Arunika: one house, two ways to travel.',
+  },
+  {
+    src: four2,
+    alt: 'Arunika homepage part two: destination slider, ideas and the dark stays intro',
+    label: 'Part 2 / 4 · The mood',
+    text: 'Destinations one at a time, ideas by theme, then the dark stays intro.',
+  },
+  {
+    src: four3,
+    alt: 'Arunika homepage part three: open trips, reviews and places to stay',
+    label: 'Part 3 / 4 · The price',
+    text: 'Open trip cards with seats left, a review, and the lodges by name.',
+  },
+  {
+    src: four4,
+    alt: 'Arunika homepage part four: people along the route, photo gallery and closing call',
+    label: 'Part 4 / 4 · The people and the yes',
+    text: 'The neighbours, a photo gallery and the closing call to pick a trip.',
+  },
+];
+---
+
+<Gallery
+  cols="parts"
+  show="not-tablet"
+  carousel={{ unit: 'Part', count: 3, label: 'Homepage in three parts' }}
+>
+  {three.map((part) => (
+    <figure>
+      <div class="col">
+        <Image
+          src={part.src}
+          alt={part.alt}
+          widths={[300, 400, 600, 800]}
+          sizes="(min-width: 1200px) 400px, 300px"
+          format="webp"
+          quality={78}
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <figcaption>
+        <p class="mono lbl">
+          <span class="prefix">{part.prefix}</span>
+          {part.label}
+        </p>
+      </figcaption>
+    </figure>
+  ))}
+</Gallery>
+<Gallery cols="quad" show="tablet">
+  {four.map((part) => (
+    <figure>
+      <div class="col">
+        <Image
+          src={part.src}
+          alt={part.alt}
+          widths={[352, 704]}
+          sizes="352px"
+          format="webp"
+          quality={78}
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <figcaption>
+        <p class="mono lbl">{part.label}</p>
+        <p class="text">{part.text}</p>
+      </figcaption>
+    </figure>
+  ))}
+</Gallery>
+
+<style>
+  .col {
+    overflow: hidden;
+    border-radius: 16px;
+    background: var(--color-rv-white);
+    box-shadow:
+      0 0 0 1px var(--line),
+      0 30px 50px -34px rgb(20 67 114 / 45%);
+  }
+  .col :global(img) {
+    width: 100%;
+    height: auto;
+  }
+  figcaption {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+  }
+  .text {
+    margin-top: 8px;
+    font-size: 17px;
+    line-height: 1.4;
+    letter-spacing: -0.035em;
+  }
+  .prefix {
+    display: inline;
+  }
+  @media (width >= 768px) {
+    .col {
+      box-shadow:
+        0 0 0 1px var(--line),
+        0 40px 70px -40px rgb(20 67 114 / 45%);
+    }
+    figcaption {
+      margin-top: 18px;
+    }
+  }
+  @media (width >= 1200px) {
+    .prefix {
+      display: none;
+    }
+    .col {
+      border-radius: 20px;
+    }
+    figcaption {
+      margin-top: 26px;
+      padding-top: 16px;
+    }
+  }
+</style>

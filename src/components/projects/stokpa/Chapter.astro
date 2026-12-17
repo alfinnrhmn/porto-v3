@@ -1,0 +1,73 @@
+---
+import type { StokpaChapter } from './schema';
+import Screen from './Screen.astro';
+
+interface Props {
+  chapter: StokpaChapter;
+  /** Keeps the `data-doop-id` of the frame section on the first chapter. */
+  doopId?: string;
+}
+
+const { chapter, doopId } = Astro.props;
+const lines = chapter.title.split('\n');
+---
+
+<section
+  class="sk-chapter"
+  data-doop-id={doopId}
+  data-doop-name={`Chapter · ${chapter.id}`}
+  aria-labelledby={`sk-${chapter.id}`}
+>
+  <div class="sk-ch-head">
+    <div class="sk-ch-title">
+      <p class="sk-mono sk-lbl">{chapter.eyebrow}</p>
+      <h2 id={`sk-${chapter.id}`}>
+        {lines.map((line, i) => (
+          <>
+            {i > 0 && <br />}
+            {i < lines.length - 1 ? `${line} ` : line}
+          </>
+        ))}
+      </h2>
+    </div>
+    <div class="sk-ch-story">
+      {chapter.queue && (
+        <div class="sk-queue">
+          <i class:list={[{ 'sk-now': chapter.queue.first === 'now' }]} aria-hidden="true"></i>
+          <i aria-hidden="true"></i>
+          <i aria-hidden="true"></i>
+          <i aria-hidden="true"></i>
+          <i aria-hidden="true"></i>
+          <i aria-hidden="true"></i>
+          <span class="sk-mono">{chapter.queue.label}</span>
+        </div>
+      )}
+      {chapter.paragraphs.map((p) => (
+        <p class="sk-body">{p}</p>
+      ))}
+    </div>
+  </div>
+
+  {chapter.calculation && (
+    <div class="sk-calc" data-doop-id="p4-stock" data-doop-name="Stock estimate · the sum">
+      <div class="sk-sum">
+        <p>{chapter.calculation[0].value}</p>
+        <p class="sk-mono sk-lbl">{chapter.calculation[0].label}</p>
+      </div>
+      <span class="sk-op">÷</span>
+      <div class="sk-sum">
+        <p>{chapter.calculation[1].value}</p>
+        <p class="sk-mono sk-lbl">{chapter.calculation[1].label}</p>
+      </div>
+      <span class="sk-op">=</span>
+      <div class="sk-sum sk-sum-result">
+        <p>{chapter.calculation[2].value}</p>
+        <p class="sk-mono">{chapter.calculation[2].label}</p>
+      </div>
+    </div>
+  )}
+
+  {chapter.screens.map((screen, i) => (
+    <Screen {screen} spaced={i > 0} />
+  ))}
+</section>

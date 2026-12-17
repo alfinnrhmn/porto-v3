@@ -1,0 +1,233 @@
+---
+import { nav } from '../lib/site';
+
+interface Props {
+  current?: string;
+}
+
+const { current = '/' } = Astro.props;
+// Case study and project pages belong to Works (the designs highlight it there).
+const section = /^\/(case-studies|projects)(\/|$)/.test(current) ? '/works' : current;
+const isOn = (href: string) => href === section || (href !== '/' && section.startsWith(href));
+---
+
+<header class="top">
+  <a class="logo" href="/" aria-label="Finn. — home">
+    <b>Finn</b>
+    <i>.</i>
+  </a>
+
+  <nav class="pill" aria-label="Main">
+    {nav.map((item) => (
+      <a href={item.href} aria-current={isOn(item.href) ? 'page' : undefined}>
+        {item.label}
+      </a>
+    ))}
+  </nav>
+
+  <button
+    class="menu-btn"
+    type="button"
+    aria-expanded="false"
+    aria-controls="menu"
+    aria-label="Open menu"
+  >
+    <i></i>
+    <i></i>
+  </button>
+
+  <nav id="menu" class="menu" aria-label="Menu" hidden>
+    {nav.map((item) => (
+      <a href={item.href} aria-current={isOn(item.href) ? 'page' : undefined}>
+        {item.label}
+      </a>
+    ))}
+  </nav>
+</header>
+
+<style>
+  .top {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: var(--page-max);
+    margin: 0 auto;
+    padding: 32px var(--gutter) 0;
+    font-family: var(--font-sans);
+  }
+  .logo {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 2px;
+  }
+  .logo b {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  .logo i {
+    font-family: var(--font-serif);
+    font-size: 30px;
+    color: var(--color-rv-accent);
+    line-height: 1;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 32px;
+    height: 46px;
+    padding: 0 28px;
+    border: 1px solid rgb(20 67 114 / 16%);
+    border-radius: var(--radius-pill);
+    background: var(--color-rv-white);
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .pill a {
+    transition: color 0.2s;
+  }
+  .pill a:hover,
+  .pill a[aria-current='page'] {
+    color: color-mix(in srgb, var(--color-rv-accent) 72%, var(--color-rv-text));
+  }
+  .menu-btn {
+    display: none;
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgb(20 67 114 / 16%);
+    border-radius: 50%;
+    background: var(--color-rv-white);
+    cursor: pointer;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .menu-btn i {
+    display: block;
+    width: 18px;
+    height: 2px;
+    border-radius: 1px;
+    background: var(--color-rv-text);
+  }
+  .menu-btn i + i {
+    width: 12px;
+  }
+  .menu {
+    position: absolute;
+    right: var(--gutter);
+    top: 84px;
+    display: flex;
+    flex-direction: column;
+    min-width: 200px;
+    padding: 8px;
+    border: 1px solid rgb(20 67 114 / 16%);
+    border-radius: var(--radius-card);
+    background: var(--color-rv-white);
+    box-shadow: 0 24px 60px -20px rgb(20 67 114 / 35%);
+  }
+  .menu[hidden] {
+    display: none;
+  }
+  .menu a {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 16px;
+    border-radius: var(--radius-chip);
+    font-size: 18px;
+    font-weight: 500;
+  }
+  .menu a[aria-current='page'] {
+    color: color-mix(in srgb, var(--color-rv-accent) 72%, var(--color-rv-text));
+  }
+  @media (768px <= width < 1200px) {
+    .top {
+      padding-top: 24px;
+    }
+    .pill {
+      gap: 22px;
+      height: 42px;
+      padding: 0 22px;
+      font-size: 14px;
+    }
+  }
+  /* desktop: same side insets as the "All works / Name · Project N of 5" row of the detail pages */
+  @media (width >= 1200px) {
+    .top {
+      padding-inline: 32px;
+    }
+    /* full-bleed heroes keep that row at the window edges, so the header follows */
+    :global(body:has([data-nav-wide])) .top {
+      max-width: none;
+    }
+  }
+  @media (width < 768px) {
+    .top {
+      padding-top: 16px;
+    }
+    .pill {
+      display: none;
+    }
+    .menu-btn {
+      display: flex;
+    }
+  }
+  @media (width >= 768px) {
+    .menu {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  // Mobile menu (open state is not designed yet, PRD OQ-01): toggle, Esc / outside click / link
+  // click / resize close it, Tab is trapped inside the open menu, focus returns to the button.
+  const btn = document.querySelector<HTMLButtonElement>('.menu-btn');
+  const menu = document.getElementById('menu');
+  if (btn && menu) {
+    const isOpen = () => !menu.hasAttribute('hidden');
+    const links = () => [...menu.querySelectorAll<HTMLAnchorElement>('a')];
+    const set = (open: boolean, returnFocus = true) => {
+      btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      menu.toggleAttribute('hidden', !open);
+      if (open) links()[0]?.focus();
+      else if (returnFocus) btn.focus();
+    };
+    btn.addEventListener('click', () => set(!isOpen()));
+    menu.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).closest('a')) set(false, false);
+    });
+    document.addEventListener('click', (e) => {
+      if (isOpen() && !menu.contains(e.target as Node) && !btn.contains(e.target as Node))
+        set(false, false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (!isOpen()) return;
+      if (e.key === 'Escape') {
+        set(false);
+        return;
+      }
+      if (e.key !== 'Tab') return;
+      const items = [btn, ...links()];
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    });
+    matchMedia('(width >= 768px)').addEventListener('change', (e) => {
+      if (e.matches && isOpen()) set(false, false);
+    });
+  }
+</script>

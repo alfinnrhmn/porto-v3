@@ -1,0 +1,94 @@
+---
+import Headline from './Headline.astro';
+
+/** Eyebrow + big headline on the left, the story paragraph on the right (stacked below desktop). */
+interface Props {
+  eyebrow: string;
+  titleLines: string[];
+  paragraphs: string[];
+  /** Replaces the paragraphs between 768 and 1199 px (the landing page text differs on tablet). */
+  tabletParagraphs?: string[];
+}
+
+const { eyebrow, titleLines, paragraphs, tabletParagraphs } = Astro.props;
+---
+
+<div class="head">
+  <div>
+    <p class="mono lbl">{eyebrow}</p>
+    <h2>
+      <Headline lines={titleLines} />
+    </h2>
+  </div>
+  <div class:list={['story', { standard: tabletParagraphs }]}>
+    {paragraphs.map((p) => (
+      <p class="body">{p}</p>
+    ))}
+  </div>
+  {tabletParagraphs && (
+    <div class="story tablet">
+      {tabletParagraphs.map((p) => (
+        <p class="body">{p}</p>
+      ))}
+    </div>
+  )}
+</div>
+
+<style>
+  .head {
+    max-width: var(--page-max);
+    margin: 0 auto;
+    padding: 52px 20px 0;
+  }
+  h2 {
+    margin-top: 14px;
+    font-size: 40px;
+    font-weight: 500;
+    letter-spacing: -0.05em;
+    line-height: 0.98;
+  }
+  .story {
+    margin-top: 18px;
+  }
+  .tablet {
+    display: none;
+  }
+  @media (768px <= width < 1200px) {
+    .standard {
+      display: none;
+    }
+    .tablet {
+      display: block;
+    }
+  }
+  @media (width >= 768px) {
+    .head {
+      padding: 88px 32px 0;
+    }
+    h2 {
+      margin-top: 18px;
+      font-size: 56px;
+    }
+    .story {
+      margin-top: 22px;
+    }
+  }
+  @media (width >= 1200px) {
+    .head {
+      display: grid;
+      grid-template-columns: minmax(0, 700fr) minmax(0, 520fr);
+      column-gap: 48px;
+      align-items: end;
+      padding: 150px 96px 0;
+    }
+    h2 {
+      margin-top: 22px;
+      font-size: clamp(60px, 5.3vw, 76px);
+    }
+    .story {
+      margin-top: 0;
+      max-width: 520px;
+      justify-self: end;
+    }
+  }
+</style>

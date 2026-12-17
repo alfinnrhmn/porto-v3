@@ -1,0 +1,64 @@
+{
+  "title": "AF Consulting",
+  "heroTitle": "The day before the deadline.",
+  "summary": "Tax consultancy website. Two takes on a hero, one clear promise.",
+  "lead": "Nobody browses for a tax consultant for fun. This is how a website for a tax and transfer pricing firm learned to open with the thing its visitor is already worried about.",
+  "role": "UI/UX designer",
+  "tags": ["Web design", "UI/UX", "Company website", "Figma"],
+  "cover": "../../assets/home/mock-af-consulting.jpg",
+  "coverAlt": "AF Consulting website on a laptop held by two hands",
+  "facts": [
+    { "label": "Role", "value": "UI/UX designer" },
+    { "label": "Type", "value": "Company website" },
+    { "label": "Audience", "value": "Business owners and finance teams" },
+    { "label": "Tools", "value": "Figma" }
+  ],
+  "chapters": [
+    {
+      "id": "prologue",
+      "eyebrow": "Prologue · A date on their mind",
+      "title": "People arrive here with a problem, not with curiosity.",
+      "paragraphs": [
+        "Picture a business owner near the end of the month. A payment is due, a report is waiting, or a letter from the tax office is sitting on the desk. They open a new tab, and they are not looking for inspiration. They are looking for someone who handles exactly this.",
+        "That visitor became the brief. The site had to show what the firm does, prove that real people will answer, and make the next step obvious, all without a wall of tax vocabulary."
+      ]
+    },
+    {
+      "id": "first-draft",
+      "eyebrow": "Chapter one · The first draft",
+      "title": "It looked the part.",
+      "paragraphs": [
+        "The first version did what corporate sites do. A glass tower filled the screen, the services sat in tabs across the photo, and the headline promised “Kepastian pajak untuk bisnis yang bertumbuh”: tax certainty for growing businesses.",
+        "It read as professional at a glance. It said very little about what would happen after you got in touch."
+      ]
+    },
+    {
+      "id": "rewrite",
+      "eyebrow": "Chapter two · The rewrite",
+      "title": "A building cannot answer a question.",
+      "paragraphs": [
+        "So I started the first screen again. The tower made way for the consultants themselves, and the next tax deadline moved up beside them, where a worried visitor would see it first.",
+        "The promise changed too: “Pajak tertib, risiko terukur, bisnis tenang”. Taxes in order, risk measured, a calm business."
+      ]
+    },
+    {
+      "id": "four-doors",
+      "eyebrow": "Chapter three · Four doors",
+      "title": "You may know the problem without knowing its name.",
+      "paragraphs": [
+        "So each service introduces itself in one ordinary sentence. A visitor can choose a door without reading a glossary first."
+      ]
+    }
+  ],
+  "quote": "“Make a tax firm feel certain, not complicated.”",
+  "epilogue": {
+    "eyebrow": "Epilogue",
+    "title": "A date and a face did more than a skyline.",
+    "paragraphs": [
+      "The kept version answers three questions before anyone scrolls: who will help me, what is due next, and how fast will they reply.",
+      "One promise carries into the build: the deadline card has to read from a real calendar, never from fixed text. A wrong date would break the one thing this page does best."
+    ]
+  },
+  "next": "kayra",
+  "order": 1
+}

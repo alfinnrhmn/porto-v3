@@ -1,0 +1,120 @@
+---
+/**
+ * /contact (Doop frames sga9Nfr7qd desktop / qtzuHmi1g9 tablet / 7giNEEO1Cp mobile).
+ * A static page: the form hands the message to Gmail (or the email app) in the visitor's browser.
+ */
+import Base from '../layouts/Base.astro';
+import ContactIntro from '../components/contact/ContactIntro.astro';
+import ContactForm from '../components/contact/ContactForm.astro';
+---
+
+<Base
+  title="Contact — Alfin Rahman"
+  description="Tell Alfin Rahman about your product, study project or collaboration through the form, or write by email, LinkedIn or GitHub."
+>
+  <section class="contact" data-doop-id="contact-hero" data-hero>
+    <div class="dot-grid" aria-hidden="true"></div>
+    <div class="wrap">
+      <p class="sh" data-doop-name="Section header · Contact" aria-hidden="true">
+        Contact
+      </p>
+      <h1 class="wm rise" data-no-motion>
+        Contact
+      </h1>
+      <div class="grid">
+        <ContactIntro />
+        <ContactForm />
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .contact {
+    position: relative;
+    overflow: hidden;
+    padding: 88px 0 44px;
+  }
+  .wrap {
+    position: relative;
+    max-width: var(--page-max);
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+  .sh {
+    display: flex;
+    align-items: center;
+    min-height: 34px; /* the mobile design row also holds an availability chip */
+    font-size: 24px;
+    font-weight: 400;
+    letter-spacing: -0.05em;
+    line-height: 1;
+  }
+  .wm {
+    margin: 30px 0 0 -6px;
+    color: var(--color-rv-text);
+    font-size: min(100px, 26vw);
+    font-weight: 500;
+    letter-spacing: -0.05em;
+    line-height: 0.8;
+    white-space: nowrap;
+  }
+  .rise {
+    animation: contact-title-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: 0.05s;
+  }
+  @keyframes contact-title-rise {
+    from {
+      opacity: 0;
+      transform: translateY(22px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .grid {
+    display: block;
+  }
+
+  @media (width >= 768px) {
+    .contact {
+      padding: 116px 0 70px;
+    }
+    .wrap {
+      padding: 0 32px;
+    }
+    .sh {
+      min-height: 0;
+      font-size: 28px;
+    }
+    .wm {
+      margin: 32px 0 0 -12px;
+      font-size: clamp(196px, 20.83vw, 300px);
+    }
+  }
+
+  @media (width >= 1200px) {
+    .contact {
+      padding: 132px 0 106px;
+    }
+    .wrap {
+      padding: 0 60px 0 22px;
+    }
+    .sh {
+      font-size: 32px;
+    }
+    .wm {
+      margin: 32px 0 0 -8px;
+      line-height: 0.77;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 690px) clamp(440px, 46vw, 620px);
+      justify-content: space-between;
+      align-items: start;
+      column-gap: 48px;
+      margin-top: 73px;
+    }
+  }
+</style>

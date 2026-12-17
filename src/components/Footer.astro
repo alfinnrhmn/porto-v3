@@ -1,0 +1,238 @@
+---
+import { Image } from 'astro:assets';
+import pixelArt from '../assets/home/pixel-art.png';
+import { gmailCompose, nav, site } from '../lib/site';
+
+interface Props {
+  /**
+   * `home` adds the pixel art of the Home design. `detail` is for case study and project pages,
+   * whose desktop frames have no dot grid. The layout is the same compact one everywhere.
+   */
+  variant?: 'default' | 'home' | 'detail';
+}
+
+const { variant = 'default' } = Astro.props;
+---
+
+<footer class="footer" data-variant={variant}>
+  <div class="dot-grid" aria-hidden="true"></div>
+  <div class="inner">
+    {variant === 'home' && (
+      <div class="art" aria-hidden="true">
+        <Image
+          src={pixelArt}
+          alt=""
+          widths={[220, 420, 640]}
+          sizes="(min-width: 1200px) 420px, (min-width: 768px) 300px, 220px"
+          format="webp"
+          quality={60}
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+    )}
+
+    <ul class="menu">
+      {nav.map((item) => (
+        <li>
+          <a href={item.href}>{item.label}</a>
+        </li>
+      ))}
+    </ul>
+
+    <ul class="socials">
+      <li>
+        <a href={gmailCompose(site.email)} target="_blank" rel="noopener noreferrer">
+          {site.email}
+        </a>
+      </li>
+      <li>
+        <a href={site.linkedin} rel="noopener noreferrer">
+          LinkedIn ↗
+        </a>
+      </li>
+      <li>
+        <a href={site.github} rel="noopener noreferrer">
+          GitHub ↗
+        </a>
+      </li>
+    </ul>
+
+    <div class="info">
+      <p>Based in Indonesia · Working worldwide</p>
+      <p>Open to collabs · UTDI Informatics</p>
+      <p>© 2026 Finn. Studio</p>
+    </div>
+
+    <p class="wordmark" aria-hidden="true">
+      <span>Alfin</span>
+      <span>Rahman</span>
+    </p>
+  </div>
+</footer>
+
+<style>
+  /* Compact footer (Doop frames): menu + contact links, one info line, the name on one line. */
+  .footer {
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(
+      120% 90% at 70% 10%,
+      var(--color-rv-wash) 0%,
+      var(--color-rv-white) 80%
+    );
+  }
+
+  /* ---------- Base = mobile (390) ---------- */
+  .inner {
+    position: relative;
+    max-width: var(--page-max);
+    margin-inline: auto;
+    padding: 20px 20px 18px;
+  }
+  .inner > :not(.art) {
+    position: relative;
+    z-index: 1;
+  }
+  .menu,
+  .socials {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    column-gap: 8px;
+  }
+  .menu {
+    font-size: min(22px, 6.2vw); /* one row down to 320 */
+    font-weight: 500;
+    letter-spacing: -0.05em;
+    line-height: 44px;
+  }
+  .socials {
+    font-size: min(14px, 3.9vw);
+    letter-spacing: -0.04em;
+    line-height: 44px;
+  }
+  .socials a {
+    display: inline-block;
+    text-decoration: underline;
+  }
+  .menu a {
+    display: inline-block;
+  }
+  .info {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 12px;
+    margin-top: 6px;
+    padding-top: 12px;
+    border-top: 1px solid rgb(20 67 114 / 14%);
+    font-size: 13px;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+  }
+  .wordmark {
+    display: flex;
+    justify-content: center;
+    gap: 0.22em;
+    margin-top: 18px;
+    font-size: 15.38vw; /* 60 at 390 */
+    font-weight: 500;
+    letter-spacing: -0.05em;
+    line-height: 0.8;
+    white-space: nowrap;
+    color: var(--color-rv-accent);
+  }
+  .wordmark span + span {
+    color: var(--color-rv-text);
+  }
+
+  .art {
+    position: absolute;
+    right: -70px;
+    top: -30px;
+    width: 220px;
+    pointer-events: none;
+  }
+  .art :global(img) {
+    width: 100%;
+    height: auto;
+    image-rendering: pixelated;
+    opacity: 0.16;
+    filter: blur(3px);
+  }
+
+  /* ---------- Tablet (768 - 1199): 248 tall ---------- */
+  @media (width >= 768px) {
+    .inner {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      column-gap: 24px;
+      padding: 30px 32px 21px;
+    }
+    .menu {
+      justify-content: flex-start;
+      column-gap: 22px;
+      font-size: 26px;
+      line-height: 1.1;
+    }
+    .socials {
+      justify-self: end;
+      justify-content: flex-end;
+      line-height: 1.1;
+    }
+    .info {
+      grid-column: 1 / -1;
+      flex-wrap: nowrap;
+      margin-top: 17px;
+      font-size: 13px;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+    }
+    .wordmark {
+      grid-column: 1 / -1;
+      justify-content: flex-start;
+      margin: 25px 0 0 -3px;
+      font-size: 15.75vw; /* 121 at 768 */
+    }
+    .art {
+      right: -60px;
+      top: -40px;
+      width: 300px;
+    }
+  }
+
+  /* ---------- Desktop (>= 1200): 364 tall on the 1440 canvas ---------- */
+  @media (width >= 1200px) {
+    .inner {
+      padding: 36px 32px 22px;
+    }
+    .menu {
+      column-gap: 32px;
+      font-size: 32px;
+    }
+    .socials {
+      column-gap: 24px;
+      font-size: 15px;
+    }
+    .info {
+      margin-top: 21px;
+      padding-top: 14px;
+      font-size: 14px;
+    }
+    .wordmark {
+      margin: 29px 0 0 -8px;
+      font-size: min(238px, 16.53vw);
+    }
+    .art {
+      right: -60px;
+      top: -60px;
+      width: 420px;
+    }
+    [data-variant='detail'] .dot-grid {
+      display: none;
+    }
+  }
+</style>

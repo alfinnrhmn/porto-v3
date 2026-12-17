@@ -1,0 +1,182 @@
+---
+/**
+ * "Line by line" before/after table (Fig. between chapter two and three; text only). A real table:
+ * grid columns on desktop and tablet, one card per row on mobile ("Before" / "After" labels come
+ * from `data-label`).
+ */
+const rows = [
+  {
+    topic: 'Headline',
+    before: '“Kepastian pajak untuk bisnis yang bertumbuh”',
+    after: '“Pajak tertib, risiko terukur, bisnis tenang”',
+  },
+  { topic: 'Hero image', before: 'An office tower', after: 'The consultants themselves' },
+  {
+    topic: 'Proof',
+    before: 'A “10+ years” card',
+    after: 'Reply within one working day, data kept private',
+  },
+  {
+    topic: 'Services',
+    before: 'Four tabs laid over the photo',
+    after: 'Four cards, each with one plain line',
+  },
+  {
+    topic: 'Action',
+    before: '“Layanan” and “Konsultasi”',
+    after: '“Konsultasikan pajak Anda” and “Lihat layanan”',
+  },
+];
+---
+
+<table class="cmp">
+  <thead>
+    <tr>
+      <th scope="col">Line by line</th>
+      <th scope="col">Before</th>
+      <th scope="col" class="after">
+        After
+      </th>
+    </tr>
+  </thead>
+  <tbody>
+    {rows.map((row) => (
+      <tr>
+        <th scope="row">{row.topic}</th>
+        <td class="before" data-label="Before">
+          {row.before}
+        </td>
+        <td data-label="After">{row.after}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+<style>
+  .cmp {
+    display: block;
+    width: min(1120px, 100% - 2 * var(--pad));
+    margin: 0 auto;
+    border-bottom: 1px solid rgb(20 67 114 / 16%);
+    border-collapse: collapse;
+    text-align: left;
+  }
+  .cmp thead,
+  .cmp tbody {
+    display: block;
+  }
+  .cmp tr {
+    display: grid;
+    grid-template-columns: 200px 1fr 1fr;
+    column-gap: 20px;
+    padding: 20px 0;
+    border-top: 1px solid rgb(20 67 114 / 16%);
+    font-size: 19px;
+    letter-spacing: -0.03em;
+    line-height: 1.3;
+  }
+  .cmp th,
+  .cmp td {
+    font-weight: 400;
+    text-align: left;
+  }
+  .cmp thead tr {
+    border-top: 0;
+    font-family: var(--font-rv-sans);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+  .cmp thead th {
+    font-weight: 700;
+  }
+  .cmp .after {
+    color: var(--eyebrow-ink);
+  }
+  .cmp .before {
+    opacity: 0.8;
+  }
+
+  @media (width < 1200px) {
+    .cmp tr {
+      grid-template-columns: 104px 1fr 1fr;
+      column-gap: 16px;
+      padding: 16px 0;
+      font-size: 16px;
+    }
+    .cmp thead tr {
+      font-size: 13px;
+    }
+  }
+
+  /* mobile: header becomes one line, each row a rounded card with labelled Before / After */
+  @media (width < 768px) {
+    .cmp {
+      border-bottom: 0;
+    }
+    .cmp tr {
+      display: block;
+      margin-top: 12px;
+      padding: 18px;
+      border: 0;
+      border-radius: 22px;
+      background: var(--color-rv-wash);
+      font-size: 16px;
+    }
+    .cmp thead tr {
+      margin-top: 0;
+      padding: 0 0 14px;
+      border-radius: 0;
+      border-bottom: 1px solid rgb(20 67 114 / 16%);
+      background: none;
+      font-size: 11px;
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+    }
+    .cmp thead th {
+      display: inline;
+    }
+    .cmp thead th:nth-child(1)::after {
+      content: ' · ';
+    }
+    .cmp thead th:nth-child(2)::after {
+      content: ' → ';
+    }
+    .cmp tbody tr:first-child {
+      margin-top: 14px;
+    }
+    .cmp tbody th {
+      display: block;
+      font-family: var(--font-rv-sans);
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      opacity: 0.8;
+    }
+    .cmp td {
+      display: block;
+      margin-top: 12px;
+    }
+    .cmp .before {
+      font-size: 15px;
+    }
+    .cmp td::before {
+      content: attr(data-label);
+      display: block;
+      margin-bottom: 4px;
+      font-family: var(--font-rv-sans);
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+    }
+    .cmp td:not(.before)::before {
+      color: var(--eyebrow-ink);
+    }
+  }
+</style>

@@ -1,0 +1,89 @@
+---
+import ChapterHead from './ChapterHead.astro';
+import ScreenFigure from './ScreenFigure.astro';
+
+/** A chapter: heading block, then its screens in a staggered row (4 across on desktop, 2 below). */
+interface Props {
+  id: string;
+  name: string;
+  eyebrow: string;
+  titleLines: string[];
+  paragraphs: string[];
+  screens: { image: string; alt: string; label: string; text: string }[];
+  white?: boolean;
+  docId?: string;
+}
+
+const { id, name, eyebrow, titleLines, paragraphs, screens, white = false, docId } = Astro.props;
+const sizes = '(min-width: 1200px) 282px, (min-width: 768px) 336px, 165px';
+---
+
+<section class:list={['chapter', { white }]} data-doop-id={docId} data-doop-name={name} id={id}>
+  <ChapterHead {eyebrow} {titleLines} {paragraphs} />
+  <div class="row">
+    {screens.map((s) => (
+      <ScreenFigure {...s} {sizes} />
+    ))}
+  </div>
+</section>
+
+<style>
+  .chapter.white {
+    margin-top: 52px;
+    padding-bottom: 52px;
+    background: var(--color-rv-white);
+  }
+  .row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 20px;
+    row-gap: 26px;
+    align-items: start;
+    max-width: min(var(--page-max), 560px);
+    margin: 28px auto 0;
+    padding: 0 20px;
+  }
+  .row > :global(figure:nth-child(even)) {
+    margin-top: 26px;
+  }
+  @media (width >= 768px) {
+    .chapter.white {
+      margin-top: 88px;
+      padding-bottom: 88px;
+    }
+    .row {
+      column-gap: 32px;
+      row-gap: 48px;
+      max-width: var(--page-max);
+      margin-top: 44px;
+      padding: 0 32px;
+    }
+    .row > :global(figure:nth-child(even)) {
+      margin-top: 0;
+    }
+  }
+  @media (960px <= width < 1200px) {
+    .row {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      column-gap: 24px;
+    }
+    .row > :global(figure:nth-child(even)) {
+      margin-top: 48px;
+    }
+  }
+  @media (width >= 1200px) {
+    .chapter.white {
+      margin-top: 170px;
+      padding-bottom: 150px;
+    }
+    .row {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      column-gap: 40px;
+      margin-top: 72px;
+      padding: 0 96px;
+    }
+    .row > :global(figure:nth-child(even)) {
+      margin-top: 64px;
+    }
+  }
+</style>

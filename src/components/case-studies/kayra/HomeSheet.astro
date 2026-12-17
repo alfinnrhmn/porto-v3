@@ -1,0 +1,197 @@
+---
+import { Image } from 'astro:assets';
+import Sheet from './Sheet.astro';
+import full from '../../../assets/case-studies/kayra/home-full.webp';
+import left from '../../../assets/case-studies/kayra/home-left.webp';
+import right from '../../../assets/case-studies/kayra/home-right.webp';
+import part1 from '../../../assets/case-studies/kayra/home-part-1.webp';
+import part2 from '../../../assets/case-studies/kayra/home-part-2.webp';
+
+/**
+ * Fig. 2: the whole home page on the paper stage. Desktop: two overlapping slices read left to
+ * right (the left one drops off the bottom edge, the right one starts at the top edge). Tablet: the
+ * whole page in one column. Mobile: two labelled parts.
+ */
+const alts = {
+  left: 'Kayra home page: hero with chairs, brand strip, new arrivals and dining collection',
+  right: 'Kayra home page continued: dining collection, trust section, questions and footer',
+  full: 'Kayra home page, full length: hero with chairs, brand strip, new arrivals, dining collection, trust section, questions and footer',
+  part1:
+    'Kayra home page, part 1: hero with chairs, brand strip, new arrivals and dining collection',
+  part2: 'Kayra home page, part 2: dining collection, trust section, questions and footer',
+};
+---
+
+<figure data-doop-id="cs2-fullpage">
+  <Sheet id="kayra-paper-home" ratio={1376 / 1560}>
+    <div class="ky-d pages">
+      <Image
+        class="page a"
+        src={left}
+        alt={alts.left}
+        widths={[480, 624, 1248]}
+        sizes="(min-width: 1440px) 624px, 45vw"
+        format="webp"
+        quality={82}
+        loading="lazy"
+        decoding="async"
+      />
+      <Image
+        class="page b"
+        src={right}
+        alt={alts.right}
+        widths={[480, 624, 1248]}
+        sizes="(min-width: 1440px) 624px, 45vw"
+        format="webp"
+        quality={82}
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+    <div class="ky-t whole">
+      <Image
+        class="shot"
+        src={full}
+        alt={alts.full}
+        widths={[640, 1248]}
+        sizes="(min-width: 768px) 640px"
+        format="webp"
+        quality={82}
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+    <div class="ky-m parts">
+      <div>
+        <p class="eyebrow">Home · Part 1 / 2</p>
+        <div class="shot clip">
+          <Image
+            src={part1}
+            alt={alts.part1}
+            widths={[350, 700]}
+            sizes="calc(100vw - 40px)"
+            format="webp"
+            quality={82}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </div>
+      <div class="second">
+        <p class="eyebrow">Home · Part 2 / 2</p>
+        <div class="shot clip">
+          <Image
+            src={part2}
+            alt={alts.part2}
+            widths={[350, 700]}
+            sizes="calc(100vw - 40px)"
+            format="webp"
+            quality={82}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </div>
+    </div>
+  </Sheet>
+  <figcaption>
+    Fig. 2 — The home page, from the hero{' '}
+    <span class="lr">on the left to the footer on the right</span>
+    <span class="tb">at the top to the footer at the bottom</span>
+    <span class="tbm">on top to the footer at the bottom</span>.
+  </figcaption>
+</figure>
+
+<style>
+  .pages .page {
+    position: absolute;
+    height: auto;
+  }
+  /* percentages of the 1376 x 1560 design stage */
+  .pages .a {
+    left: 3.634%;
+    top: 19.23%;
+    width: 45.35%;
+  }
+  .pages .b {
+    left: 51.017%;
+    top: 0;
+    width: 45.35%;
+  }
+  .whole,
+  .parts {
+    position: relative;
+  }
+  .whole {
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  .shot {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: var(--color-rv-white);
+    box-shadow: 0 28px 56px -30px rgb(5 8 14 / 45%);
+  }
+  .parts img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .clip {
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 24px 50px -28px rgb(5 8 14 / 50%);
+  }
+  .eyebrow {
+    margin-bottom: 10px;
+    font-family: var(--font-rv-sans);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+  }
+  .second {
+    margin-top: 22px;
+  }
+  figcaption {
+    margin-top: 28px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    line-height: 1.35;
+    opacity: 0.8;
+  }
+  .tb,
+  .tbm {
+    display: none;
+  }
+  @media (width < 1200px) {
+    figcaption {
+      margin-top: 22px;
+    }
+    .lr {
+      display: none;
+    }
+    .tb {
+      display: inline;
+    }
+  }
+  @media (width < 768px) {
+    .tb {
+      display: none;
+    }
+    .tbm {
+      display: inline;
+    }
+    figcaption {
+      margin-top: 18px;
+      padding: 0 20px;
+      font-size: 13px;
+      line-height: 1.4;
+      opacity: 0.85;
+    }
+  }
+</style>

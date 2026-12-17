@@ -1,0 +1,62 @@
+{
+  "title": "Kayra Furniture",
+  "heroTitle": "Let the chair do the talking.",
+  "summary": "Furniture website. A showroom screen that lets the chair talk.",
+  "lead": "A furniture website where the interface takes a step back, so shape, finish and colour get to make the first impression.",
+  "role": "UI/UX designer",
+  "tags": ["Website"],
+  "cover": "../../assets/home/mock-kayra.jpg",
+  "coverAlt": "Kayra website on a laptop in a living room",
+  "byline": "UI/UX designer · Furniture website · Figma",
+  "chapters": [
+    {
+      "id": "prologue",
+      "eyebrow": "Prologue",
+      "title": "Furniture is bought with the eyes first.",
+      "paragraphs": [
+        "Before anyone compares prices, they look. Is the back curved or straight? Does that brown read warm or flat? Would it sit well beside the table at home? A page crowded with thumbnails and filter chips asks people to decide before they have really seen anything.",
+        "So the direction for Kayra was to behave less like a warehouse and more like a quiet room with one good window."
+      ]
+    },
+    {
+      "id": "one-wide-room",
+      "eyebrow": "Chapter one · One wide room",
+      "title": "The first screen gives the chairs almost all of the space.",
+      "paragraphs": [
+        "One wide, evenly lit scene does the selling. Nothing on top of it competes: no price, no discount badge, no carousel. You see the object before you are asked to do anything about it."
+      ]
+    },
+    {
+      "id": "look-closer",
+      "eyebrow": "Chapter two · Look closer",
+      "title": "Four quiet details hold the room together.",
+      "paragraphs": []
+    },
+    {
+      "id": "palette-and-type",
+      "eyebrow": "Chapter three · Palette and type",
+      "title": "The colours were borrowed from the furniture.",
+      "paragraphs": [
+        "Paper for the page, stone for the stage, walnut from the chair, ink for the type. Headlines are heavy and tight; navigation and buttons stay light and round."
+      ]
+    },
+    {
+      "id": "site-structure",
+      "eyebrow": "Chapter four · Site structure",
+      "title": "After the first look, a short walk through.",
+      "paragraphs": []
+    }
+  ],
+  "quote": "“A showroom, not a shelf.”",
+  "epilogue": {
+    "eyebrow": "Epilogue",
+    "title": "What stayed off the screen matters most.",
+    "paragraphs": [
+      "Every element left out gives the chair more room. Restraint is the design decision here, and the hardest one to protect once a catalogue starts to grow.",
+      "For the build, the photography carries the page. Consistent light and camera angle will matter as much as any component."
+    ]
+  },
+  "epilogueTags": ["Web design", "UI/UX", "E-commerce", "Figma"],
+  "next": "tripova",
+  "order": 2
+}

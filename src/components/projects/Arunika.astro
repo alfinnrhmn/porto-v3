@@ -1,0 +1,249 @@
+---
+import type { DetailProps } from '../../lib/detail';
+import './arunika/shared.css';
+import Hero from './arunika/Hero.astro';
+import Glass from './arunika/Glass.astro';
+import Chapter from './arunika/Chapter.astro';
+import Gallery from './arunika/Gallery.astro';
+import Screen from './arunika/Screen.astro';
+import Interlude from './arunika/Interlude.astro';
+import HomeParts from './arunika/HomeParts.astro';
+import Epilogue from './arunika/Epilogue.astro';
+import NextProject from './arunika/NextProject.astro';
+import homeHero from '../../assets/projects/arunika/home-hero.jpg';
+import destinations from '../../assets/projects/arunika/destinations.jpg';
+import ideas from '../../assets/projects/arunika/ideas.jpg';
+import staysIntro from '../../assets/projects/arunika/stays-intro.jpg';
+import openTrips from '../../assets/projects/arunika/open-trips.jpg';
+import tripPrice from '../../assets/projects/arunika/trip-price.jpg';
+import stays from '../../assets/projects/arunika/stays.jpg';
+import people from '../../assets/projects/arunika/people.jpg';
+import booking1 from '../../assets/projects/arunika/booking-1-date.jpg';
+import booking2 from '../../assets/projects/arunika/booking-2-travellers.jpg';
+import booking3 from '../../assets/projects/arunika/booking-3-deposit.jpg';
+import booking4 from '../../assets/projects/arunika/booking-4-confirmed.jpg';
+import quote1 from '../../assets/projects/arunika/quote-request.jpg';
+import quote2 from '../../assets/projects/arunika/quote-proposal.jpg';
+import quote3 from '../../assets/projects/arunika/quote-status.jpg';
+
+type Props = DetailProps<'projects'>;
+const { entry, next, position, total, nextHref } = Astro.props;
+/** Story pieces that only this page has (the collection schema is a looseObject). */
+interface Heading {
+  breakAfter: string;
+  emphasis: string;
+}
+interface ChapterData extends Heading {
+  id: string;
+  eyebrow: string;
+  title: string;
+  paragraphs: string[];
+}
+interface Extras {
+  headline: { lineOne: string; highlight: string };
+  heroIntro: string;
+  prologue: { eyebrow: string; paragraphs: string[] };
+  chapters: ChapterData[];
+  interlude: {
+    eyebrow: string;
+    title: string;
+    breakAfter: string;
+    promises: { label: string; title: string; text: string }[];
+  };
+  fullPage: ChapterData & { paragraphsTablet: string[] };
+  epilogueHeading: Heading;
+  stats: { value: string; label: string }[];
+}
+const data = entry.data as typeof entry.data & Extras;
+const [view, mood, price, night, yes, privateTrip] = data.chapters;
+const fullPage = data.fullPage;
+const nextNumber = String((position % total) + 1).padStart(2, '0');
+const nextLabel = `Next story · ${nextNumber} — ${String(total).padStart(2, '0')}`;
+const sizes2 = '(min-width: 1200px) 660px, (min-width: 768px) 704px, 100vw';
+const sizes3 = '(min-width: 1200px) 440px, (min-width: 768px) 704px, 77vw';
+const sizes4 = '(min-width: 1200px) 330px, (min-width: 768px) 704px, 77vw';
+---
+
+<div class="arunika">
+  <div class="stage">
+    <Hero
+      lineOne={data.headline.lineOne}
+      highlight={data.headline.highlight}
+      title={data.title}
+      intro={data.heroIntro}
+      {position}
+      {total}
+    />
+    <Glass facts={data.facts} prologue={data.prologue} lead={data.lead!} />
+  </div>
+
+  <Chapter chapter={view} id="website" doopId="p3-anatomy">
+    <Gallery cols={2}>
+      <Screen
+        src={homeHero}
+        alt="Arunika homepage hero with the line Travel beyond the itinerary"
+        label="Home · First screen"
+        caption="A photograph and one line: travel beyond the itinerary."
+        sizes={sizes2}
+      />
+      <Screen
+        src={destinations}
+        alt="Arunika destination slider showing Bromo"
+        label="Destinations · One at a time"
+        caption="Bromo takes the whole width, with Dieng, Yogyakarta and Karimunjawa waiting in line."
+        sizes={sizes2}
+      />
+    </Gallery>
+  </Chapter>
+
+  <Chapter chapter={mood} white>
+    <Gallery cols={2}>
+      <Screen
+        src={ideas}
+        alt="Arunika trip ideas by theme"
+        label="Ideas · Start from a mood"
+        caption="Culture, wildlife, honeymoon or solo, or switch to picking by month."
+        sizes={sizes2}
+      />
+      <Screen
+        src={staysIntro}
+        alt="Arunika dark section introducing the places to stay"
+        label="Stays · The page slows down"
+        caption="It turns dark, lets big type drift past and talks about being a guest."
+        sizes={sizes2}
+      />
+    </Gallery>
+  </Chapter>
+
+  <Chapter chapter={price}>
+    <Gallery cols={2}>
+      <Screen
+        src={openTrips}
+        alt="Arunika open trip listing with filters and trip cards"
+        label="Open trip · The schedule"
+        caption="Price, departure date and seats left are on every card, with filters on the side."
+        sizes={sizes2}
+        crop
+      />
+      <Screen
+        src={tripPrice}
+        alt="Arunika trip detail with date picker and price breakdown"
+        label="Trip detail · The sum before the click"
+        caption="One date and two travellers: Rp2.500.000 in total, Rp750.000 to hold the seats."
+        sizes={sizes2}
+      />
+    </Gallery>
+  </Chapter>
+
+  <Interlude interlude={data.interlude} />
+
+  <Chapter chapter={night} doopId="p3-destinations">
+    <Gallery cols={2}>
+      <Screen
+        src={stays}
+        alt="Arunika list of lodges beside a large photograph"
+        label="Stays · Listed by name"
+        caption="Pick a lodge and its photograph and a few honest lines come up."
+        sizes={sizes2}
+      />
+      <Screen
+        src={people}
+        alt="Arunika portraits of people, crafts and fields along the route"
+        label="People · Closer up"
+        caption="The neighbours along the route, their trades and their fields, before anyone packs."
+        sizes={sizes2}
+      />
+    </Gallery>
+  </Chapter>
+
+  <Chapter chapter={yes} id="booking" white>
+    <Gallery cols={4} carousel={{ unit: 'Step', count: 4, label: 'Booking in four steps' }}>
+      <Screen
+        src={booking1}
+        alt="Arunika booking step one with departure dates and number of travellers"
+        label="01 · Date and seats"
+        caption="Each date shows what is left, and a full one cannot be picked."
+        sizes={sizes4}
+      />
+      <Screen
+        src={booking2}
+        alt="Arunika booking step two with booker and traveller details"
+        label="02 · Who is going"
+        caption="One form for the booker and each traveller, kept while you fill it in."
+        sizes={sizes4}
+        crop
+      />
+      <Screen
+        src={booking3}
+        alt="Arunika booking step three with the deposit and bank transfer"
+        label="03 · Deposit"
+        caption="A 30% deposit by bank transfer, with the seats held for two hours."
+        sizes={sizes4}
+        crop
+      />
+      <Screen
+        src={booking4}
+        alt="Arunika booking confirmation with booking code and next steps"
+        label="04 · Confirmed"
+        caption="A booking code, what is left to pay and what happens next."
+        sizes={sizes4}
+        crop
+      />
+    </Gallery>
+  </Chapter>
+
+  <Chapter chapter={privateTrip}>
+    <Gallery
+      cols={3}
+      carousel={{ unit: 'Screen', count: 3, label: 'Private trip in three screens' }}
+    >
+      <Screen
+        src={quote1}
+        alt="Arunika request a quote form"
+        label="Request a quote · The wish"
+        caption="Where, when, how long and how many. Several answers can stay open."
+        sizes={sizes3}
+        crop
+      />
+      <Screen
+        src={quote2}
+        alt="Arunika proposal with day by day itinerary and final price"
+        label="Proposal · The answer"
+        caption="Day by day, with a final price, to approve or send back."
+        sizes={sizes3}
+        crop
+      />
+      <Screen
+        src={quote3}
+        alt="Arunika status check showing a private trip request"
+        label="Status · The wait"
+        caption="A request number and an email are enough to see where it stands."
+        sizes={sizes3}
+        crop
+      />
+    </Gallery>
+  </Chapter>
+
+  <Chapter
+    chapter={{ ...fullPage, id: 'full-page' }}
+    tabletParagraphs={fullPage.paragraphsTablet}
+    white
+  >
+    <HomeParts />
+  </Chapter>
+
+  <Epilogue
+    epilogue={data.epilogue!}
+    heading={data.epilogueHeading}
+    stats={data.stats}
+    tags={['Open trip', 'Private trip', 'Booking', 'Figma']}
+  />
+
+  <NextProject
+    href={nextHref}
+    label={nextLabel}
+    name={next.data.title}
+    tagline={next.data.heroTitle}
+    image={next.data.cover}
+  />
+</div>

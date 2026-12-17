@@ -1,0 +1,91 @@
+---
+/**
+ * Small section header of the Works page: title, one-line description and a counter on the
+ * right ("1 — 4"). The counter is decoration, so it is hidden from assistive tech.
+ * `as="p"` is for the hero, where the real <h1> sits right below.
+ */
+interface Props {
+  title: string;
+  sub: string;
+  count: string;
+  as?: 'h2' | 'p';
+  id?: string;
+}
+
+const { title, sub, count, as: Tag = 'h2', id } = Astro.props;
+---
+
+<div class="sh">
+  <Tag class="sh-title" id={id}>
+    {title}
+  </Tag>
+  <p class="sh-sub">{sub}</p>
+  <span class="sh-count" aria-hidden="true">
+    {count}
+  </span>
+</div>
+
+<style>
+  .sh {
+    position: relative;
+    display: grid;
+    grid-template-areas:
+      'title count'
+      'sub sub';
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 8px 16px;
+    line-height: 1;
+    letter-spacing: -0.05em;
+  }
+  .sh-title {
+    grid-area: title;
+    font-size: 24px;
+    font-weight: 400;
+  }
+  .sh-count {
+    grid-area: count;
+    font-size: 24px;
+  }
+  .sh-sub {
+    grid-area: sub;
+    font-size: 16px;
+    font-weight: 300;
+    letter-spacing: -0.03em;
+    line-height: 1.3;
+  }
+
+  @media (width >= 768px) {
+    .sh {
+      grid-template-areas: 'title sub count';
+      grid-template-columns: auto 1fr auto;
+      gap: 28px;
+    }
+    .sh-title,
+    .sh-count {
+      font-size: 28px;
+    }
+    .sh-sub {
+      font-size: 18px;
+      letter-spacing: -0.05em;
+      line-height: 1;
+    }
+    .sh-count {
+      justify-self: end;
+    }
+  }
+
+  @media (width >= 1200px) {
+    .sh {
+      gap: 42px;
+      padding-right: 10px;
+    }
+    .sh-title,
+    .sh-count {
+      font-size: 32px;
+    }
+    .sh-sub {
+      font-size: 20px;
+    }
+  }
+</style>

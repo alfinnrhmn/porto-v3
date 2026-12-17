@@ -1,0 +1,93 @@
+---
+/** One story chapter from the JSON: mono eyebrow, h2 and paragraphs (Doop `.mono`, `.h2`, `.body`). */
+interface Props {
+  id: string;
+  eyebrow: string;
+  title: string;
+  paragraphs: string[];
+}
+
+const { id, eyebrow, title, paragraphs } = Astro.props;
+---
+
+<div class="chapter" data-chapter={id}>
+  <p class="eyebrow">{eyebrow}</p>
+  <h2>{title}</h2>
+  {paragraphs.map((text) => (
+    <p class="body">{text}</p>
+  ))}
+</div>
+
+<style>
+  .eyebrow {
+    font-family: var(--font-rv-sans);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    text-transform: uppercase;
+    color: var(--eyebrow-ink);
+  }
+  h2 {
+    margin-top: 24px;
+    font-size: 56px;
+    font-weight: 500;
+    letter-spacing: -0.05em;
+    line-height: 0.98;
+  }
+  .body {
+    margin-top: 18px;
+    font-size: 21px;
+    font-weight: 300;
+    line-height: 1.45;
+    letter-spacing: -0.03em;
+  }
+  h2 + .body {
+    margin-top: 28px;
+  }
+  [data-chapter='prologue'] h2 + .body {
+    margin-top: 32px;
+  }
+  @media (width < 1200px) {
+    h2 {
+      margin-top: 20px;
+      font-size: 44px;
+      line-height: 1;
+    }
+    .body {
+      margin-top: 16px;
+      font-size: 20px;
+    }
+    h2 + .body,
+    [data-chapter='prologue'] h2 + .body {
+      margin-top: 24px;
+    }
+    .eyebrow {
+      font-size: 13px;
+    }
+  }
+  @media (width < 768px) {
+    .eyebrow {
+      font-size: 11px;
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+    }
+    h2 {
+      margin-top: 16px;
+      font-size: 36px;
+    }
+    .body {
+      margin-top: 14px;
+      font-size: 17px;
+      line-height: 1.5;
+      letter-spacing: -0.025em;
+    }
+    h2 + .body,
+    [data-chapter='prologue'] h2 + .body {
+      margin-top: 20px;
+    }
+    [data-chapter='prologue'] h2 + .body {
+      margin-top: 22px;
+    }
+  }
+</style>

@@ -1,0 +1,573 @@
+---
+import { Image } from 'astro:assets';
+import type { DetailProps } from '../../lib/detail';
+import NextBand from '../detail/NextBand.astro';
+import Chapter from './af-consulting/Chapter.astro';
+import Anatomy from './kayra/Anatomy.astro';
+import HomeSheet from './kayra/HomeSheet.astro';
+import ProductSheet from './kayra/ProductSheet.astro';
+import './kayra/layouts.css';
+
+/**
+ * Kayra Furniture case study (Doop frames CbfH_P-nIG desktop, GAf1btJNHG tablet, bmDOBH2TGi mobile).
+ * Story text comes from `src/content/case-studies/kayra.json`; the screens, close-ups, swatches and
+ * the page list are layout and live here and in `./kayra/`.
+ */
+type Props = DetailProps<'caseStudies'>;
+const { entry, next, position, total, nextHref } = Astro.props;
+const data = entry.data;
+
+const chapter = (id: string) => {
+  const found = data.chapters.find((c) => c.id === id);
+  if (!found) throw new Error(`kayra: chapter "${id}" is missing in the JSON`);
+  return found;
+};
+const byline = typeof data.byline === 'string' ? data.byline : '';
+const epilogueTags = Array.isArray(data.epilogueTags) ? (data.epilogueTags as string[]) : data.tags;
+const lookCloser = chapter('look-closer');
+
+const swatches = [
+  { name: 'Paper · page', bg: 'var(--color-kayra-paper)', dark: false },
+  { name: 'Stone · stage', bg: 'var(--color-kayra-stone)', dark: false },
+  { name: 'Walnut · product', bg: 'var(--color-kayra-walnut)', dark: true },
+  { name: 'Ink · type', bg: 'var(--color-rv-ink)', dark: true },
+];
+const stops = [
+  { title: 'Home', text: 'See the chairs. The product scene and the brand strip.' },
+  { title: 'About Us', text: 'Meet who makes the furniture.' },
+  { title: 'Catalog', text: 'Browse every piece.' },
+  { title: 'Jurnal', text: 'Read about care and styling.' },
+  { title: 'Contact', text: 'Ask a question or place an order.' },
+  { title: 'Cart', text: '“Keranjang”, always waiting at the top right.' },
+];
+---
+
+<div class="ky">
+  <section class="hero" data-doop-id="cs2-hero" data-hero data-nav-wide>
+    <div class="top-row">
+      <a class="back" href="/works">
+        ← All works
+      </a>
+      <p class="eyebrow count">
+        <span>{data.title}</span>
+        <span class="sep"> · </span>
+        <span>
+          Case study {position} of {total}
+        </span>
+      </p>
+    </div>
+    <h1>{data.heroTitle}</h1>
+    <div class="author">
+      <div>
+        <p class="name">Alfin Rahman</p>
+        <p class="byline">{byline}</p>
+      </div>
+      <a class="btn eyebrow" href="/contact">
+        Get in touch ↗
+      </a>
+    </div>
+  </section>
+
+  <section class="shot" data-doop-id="cs2-shot" data-hero>
+    <figure>
+      <Image
+        src={data.cover}
+        alt={data.coverAlt}
+        widths={[640, 1056, 1376, 1920]}
+        sizes="(min-width: 1440px) 1376px, (min-width: 768px) calc(100vw - 64px), calc(100vw - 40px)"
+        format="webp"
+        quality={80}
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+      />
+      <figcaption>Fig. 1 — Kayra, at home among the things it sells.</figcaption>
+    </figure>
+  </section>
+
+  <section class="brief" data-doop-id="cs2-brief">
+    <div class="col">
+      {data.lead && <p class="lead">{data.lead}</p>}
+      <Chapter {...chapter('prologue')} />
+      {data.quote && <p class="quote">{data.quote}</p>}
+    </div>
+  </section>
+
+  <HomeSheet />
+
+  <section class="room" data-doop-id="cs2-room">
+    <div class="col">
+      <Chapter {...chapter('one-wide-room')} />
+    </div>
+  </section>
+
+  <Anatomy eyebrow={lookCloser.eyebrow} title={lookCloser.title} />
+
+  <div class="screens-gap">
+    <ProductSheet />
+  </div>
+
+  <section class="style" data-doop-id="cs2-style">
+    <div class="col">
+      <Chapter {...chapter('palette-and-type')} />
+    </div>
+    <ul class="swatches">
+      {swatches.map((s) => (
+        <li class:list={{ dark: s.dark }} style={`background:${s.bg}`}>
+          <p class="eyebrow">{s.name}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="map" data-doop-id="cs2-map">
+    <div class="col">
+      <Chapter {...chapter('site-structure')} />
+      <ol class="stops">
+        {stops.map((stop, i) => (
+          <li>
+            <p class="eyebrow num">{String(i + 1).padStart(2, '0')}</p>
+            <h3>{stop.title}</h3>
+            <p class="text">{stop.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  {data.epilogue && (
+    <section class="takeaway" data-doop-id="cs2-takeaway">
+      <div class="col">
+        <Chapter id="epilogue" {...data.epilogue} />
+        <ul class="tags">
+          {epilogueTags.map((tag) => (
+            <li class="tag">{tag}</li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <NextBand
+    href={nextHref}
+    label={`Next story · ${next.data.order} of ${total} · ${next.data.title}`}
+    title={next.data.heroTitle}
+    image={next.data.cover}
+    imagePosition="50% 56%"
+    tablet="side"
+    mobile="inset"
+    compact
+  />
+</div>
+
+<style>
+  .ky {
+    --pad: 32px;
+    --eyebrow-ink: color-mix(in srgb, var(--color-rv-accent) 66%, var(--color-rv-text));
+    --hairline: rgb(20 67 114 / 16%);
+  }
+  .eyebrow {
+    font-family: var(--font-rv-sans);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    text-transform: uppercase;
+  }
+
+  /* hero */
+  .hero {
+    padding: 134px var(--pad) 0;
+  }
+  .top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .back {
+    font-size: 20px;
+    letter-spacing: -0.04em;
+  }
+  h1 {
+    margin-top: 64px;
+    text-align: center;
+    font-size: clamp(92px, 7.78vw, 112px);
+    font-weight: 500;
+    letter-spacing: -0.055em;
+    line-height: 0.9;
+    text-wrap: balance;
+  }
+  .author {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-top: 48px;
+    padding: 20px 0;
+    border-top: 1px solid var(--hairline);
+  }
+  .name {
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: -0.04em;
+  }
+  .byline {
+    font-size: 18px;
+    font-weight: 300;
+    line-height: 1.45;
+    letter-spacing: -0.03em;
+    opacity: 0.75;
+  }
+  .btn {
+    display: flex;
+    align-items: center;
+    flex: none;
+    height: 48px;
+    padding: 0 26px;
+    border-radius: 999px;
+    background: var(--color-rv-text);
+    color: var(--color-rv-white);
+  }
+  .shot {
+    padding: 8px var(--pad) 0;
+  }
+  .shot img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1376 / 900;
+    object-fit: cover;
+    object-position: 50% 58%;
+    border-radius: 32px;
+  }
+  figcaption {
+    margin-top: 28px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    opacity: 0.8;
+  }
+
+  /* text columns */
+  .col {
+    max-width: calc(760px + 2 * var(--pad));
+    margin: 0 auto;
+    padding: 112px var(--pad);
+  }
+  .lead {
+    font-size: 34px;
+    font-weight: 200;
+    letter-spacing: -0.05em;
+    line-height: 1.15;
+  }
+  .lead + :global(.chapter) {
+    margin-top: 88px;
+  }
+  .quote {
+    margin-top: 72px;
+    font-size: 72px;
+    font-weight: 500;
+    letter-spacing: -0.05em;
+    line-height: 0.98;
+    color: var(--color-rv-accent);
+    text-wrap: balance;
+  }
+  .room .col,
+  .style .col {
+    padding-bottom: 64px;
+  }
+  .screens-gap {
+    margin-top: 24px;
+  }
+
+  /* palette */
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    width: min(1376px, 100% - 64px);
+    margin: 0 auto;
+    border: 1px solid var(--hairline);
+    border-radius: 32px;
+    overflow: hidden;
+  }
+  .swatches li {
+    display: flex;
+    align-items: flex-end;
+    height: 360px;
+    padding: 28px;
+  }
+  .swatches .dark {
+    color: var(--color-rv-white);
+  }
+
+  /* site structure */
+  .map .col {
+    padding-bottom: 0;
+  }
+  .map .col > :global(.chapter h2) {
+    margin-bottom: 48px;
+  }
+  .stops {
+    border-bottom: 1px solid var(--hairline);
+  }
+  .stops li {
+    display: grid;
+    grid-template-columns: 80px 200px 1fr;
+    align-items: baseline;
+    padding: 22px 0;
+    border-top: 1px solid var(--hairline);
+  }
+  .stops h3 {
+    font-size: 36px;
+    font-weight: 500;
+    letter-spacing: -0.05em;
+    line-height: 1;
+  }
+  .stops .text {
+    font-size: 18px;
+    font-weight: 300;
+    line-height: 1.45;
+    letter-spacing: -0.03em;
+  }
+
+  /* epilogue */
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 40px;
+  }
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    height: 36px;
+    padding: 0 18px;
+    border-radius: 999px;
+    background: var(--color-rv-wash);
+    font-size: 14px;
+    letter-spacing: -0.02em;
+  }
+
+  /* tablet */
+  @media (width < 1200px) {
+    .hero {
+      padding-top: 124px;
+    }
+    .back {
+      font-size: 18px;
+    }
+    .eyebrow {
+      font-size: 13px;
+    }
+    h1 {
+      margin-top: 44px;
+      font-size: clamp(92px, 12vw, 112px);
+    }
+    .author {
+      margin-top: 40px;
+      padding: 18px 0;
+    }
+    .name {
+      font-size: 20px;
+    }
+    .byline {
+      font-size: 16px;
+    }
+    .btn {
+      height: 44px;
+      padding: 0 22px;
+    }
+    .shot img {
+      aspect-ratio: 704 / 480;
+      border-radius: 28px;
+    }
+    figcaption {
+      margin-top: 22px;
+      line-height: 1.35;
+    }
+    .col {
+      padding-block: 72px;
+    }
+    .lead {
+      font-size: 30px;
+    }
+    .lead + :global(.chapter) {
+      margin-top: 72px;
+    }
+    .quote {
+      margin-top: 56px;
+      font-size: 60px;
+    }
+    .brief .col {
+      padding-bottom: 64px;
+    }
+    .room .col {
+      padding-bottom: 56px;
+    }
+    .style .col {
+      padding-bottom: 48px;
+    }
+    .swatches {
+      border-radius: 28px;
+    }
+    .swatches li {
+      height: 260px;
+      padding: 20px;
+    }
+    .map .col > :global(.chapter h2) {
+      margin-bottom: 40px;
+    }
+    .stops li {
+      grid-template-columns: 48px 150px 1fr;
+      padding: 20px 0;
+    }
+    .stops h3 {
+      font-size: 32px;
+    }
+    .stops .text {
+      font-size: 17px;
+    }
+    .tags {
+      margin-top: 36px;
+    }
+    .tag {
+      height: 34px;
+      padding: 0 16px;
+    }
+  }
+
+  /* mobile */
+  @media (width < 768px) {
+    .ky {
+      --pad: 20px;
+    }
+    .hero {
+      padding-top: 84px;
+    }
+    .top-row {
+      align-items: center;
+      min-height: 44px;
+    }
+    .back {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      font-size: 16px;
+    }
+    .count {
+      font-size: 10px;
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+      text-align: right;
+    }
+    .count span {
+      display: block;
+    }
+    .count .sep {
+      display: none;
+    }
+    h1 {
+      margin-top: 20px;
+      font-size: clamp(46px, 15.4vw, 92px);
+      line-height: 0.92;
+    }
+    .author {
+      display: block;
+      margin-top: 28px;
+      padding: 18px 0 0;
+    }
+    .byline {
+      margin-top: 4px;
+      font-size: 15px;
+    }
+    .btn {
+      justify-content: center;
+      height: 48px;
+      margin-top: 16px;
+      font-size: 12px;
+    }
+    .shot {
+      padding-top: 20px;
+    }
+    .shot img {
+      aspect-ratio: 350 / 440;
+      border-radius: 22px;
+    }
+    figcaption {
+      margin-top: 18px;
+      font-size: 13px;
+      line-height: 1.4;
+      opacity: 0.85;
+    }
+    .col {
+      padding-block: 52px;
+    }
+    .lead {
+      font-size: 26px;
+    }
+    .lead + :global(.chapter) {
+      margin-top: 56px;
+    }
+    .quote {
+      margin-top: 44px;
+      font-size: clamp(32px, 11.8vw, 60px);
+    }
+    .brief .col {
+      padding-bottom: 52px;
+    }
+    .room .col {
+      padding-bottom: 44px;
+    }
+    .style .col {
+      padding-bottom: 32px;
+    }
+    .map .col {
+      padding-top: 56px;
+    }
+    .swatches {
+      grid-template-columns: 1fr 1fr;
+      width: auto;
+      margin: 0 var(--pad);
+      border-radius: 22px;
+    }
+    .swatches li {
+      height: 170px;
+    }
+    .swatches .eyebrow,
+    .stops .num {
+      font-size: 11px;
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+    }
+    .map .col > :global(.chapter h2) {
+      margin-bottom: 28px;
+    }
+    .stops li {
+      grid-template-columns: 34px 1fr;
+      column-gap: 8px;
+      padding: 18px 0 20px;
+    }
+    .stops .num {
+      padding-top: 8px;
+    }
+    .stops h3 {
+      font-size: 30px;
+    }
+    .stops .text {
+      grid-column: 2;
+      margin-top: 8px;
+      font-size: 16px;
+      line-height: 1.5;
+      letter-spacing: -0.025em;
+    }
+    .takeaway .col {
+      padding-block: 56px;
+    }
+    .tags {
+      margin-top: 28px;
+    }
+    .tag {
+      height: 36px;
+    }
+  }
+</style>

@@ -1,0 +1,250 @@
+---
+import { Image } from 'astro:assets';
+import alfin from '../../../assets/home/alfin.webp';
+
+/**
+ * The frosted sheet that follows the hero: project facts and the Prologue. It overlaps the bottom
+ * 100 px of the hero photo (negative margin) and blurs it, so photo and sheet read as one surface
+ * while the sticky hero stays put underneath.
+ */
+interface Props {
+  facts: { label: string; value: string }[];
+  prologue: { eyebrow: string; paragraphs: string[] };
+  lead: string;
+}
+const { facts, prologue, lead } = Astro.props;
+const [designer, ...others] = facts;
+---
+
+<div class="glass">
+  <div class="inner">
+    <dl class="facts" data-doop-id="p3-facts">
+      <div class="fact designer">
+        <dt class="mono lbl">{designer.label}</dt>
+        <dd>
+          <Image
+            src={alfin}
+            alt="Alfin"
+            width={96}
+            height={96}
+            widths={[96, 192]}
+            sizes="52px"
+            format="webp"
+            loading="eager"
+            decoding="async"
+          />
+          <span class="name">{designer.value}</span>
+        </dd>
+      </div>
+      {others.map((fact) => (
+        <div class="fact">
+          <dt class="mono lbl">{fact.label}</dt>
+          <dd>{fact.value}</dd>
+        </div>
+      ))}
+    </dl>
+    <section class="prologue" data-doop-id="p3-story" aria-labelledby="prologue-label">
+      <p id="prologue-label" class="mono lbl">
+        {prologue.eyebrow}
+      </p>
+      <p class="lead">{lead}</p>
+      {prologue.paragraphs.map((text) => (
+        <p class="body">{text}</p>
+      ))}
+    </section>
+  </div>
+</div>
+
+<style>
+  .glass {
+    position: relative;
+    z-index: 10;
+    margin-top: -100px;
+    padding-top: 12px;
+    border-radius: 32px 32px 0 0;
+    background: linear-gradient(
+      color-mix(in srgb, var(--color-rv-white) 62%, transparent) 0,
+      color-mix(in srgb, var(--bg) 80%, transparent) 160px,
+      var(--bg) 420px
+    );
+    -webkit-backdrop-filter: blur(22px) saturate(1.3);
+    backdrop-filter: blur(22px) saturate(1.3);
+    box-shadow:
+      inset 0 1.5px 0 rgb(255 255 255 / 95%),
+      0 -24px 48px -28px rgb(20 67 114 / 40%);
+  }
+  .inner {
+    max-width: var(--col);
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 1px solid var(--line);
+  }
+  .fact {
+    padding: 22px 0 22px 20px;
+    border-left: 1px solid var(--line);
+  }
+  .fact:nth-child(odd) {
+    padding: 22px 8px 22px 0;
+    border-left: 0;
+  }
+  .fact:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+  .designer {
+    display: grid;
+  }
+  /* label on top of the name, avatar to the left: dt and dd share one cell */
+  .designer dt {
+    grid-area: 1 / 1;
+    z-index: 1;
+    align-self: start;
+    margin-left: 50px;
+  }
+  .designer dd {
+    grid-area: 1 / 1;
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    min-height: 40px;
+    margin-top: 0;
+  }
+  .designer :global(img) {
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  .designer .name {
+    font-size: 19px;
+    white-space: nowrap;
+  }
+  .fact dt {
+    font-size: 11px;
+  }
+  dd {
+    margin-top: 10px;
+    font-size: 22px;
+    font-weight: 300;
+    letter-spacing: -0.05em;
+    line-height: 1.1;
+  }
+
+  .prologue {
+    padding-top: 64px;
+  }
+  .lead {
+    margin-top: 22px;
+    font-size: 32px;
+    letter-spacing: -0.05em;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+  .lead + .body {
+    margin-top: 26px;
+  }
+
+  @media (width >= 768px) {
+    .glass {
+      padding-top: 16px;
+      border-radius: 40px 40px 0 0;
+    }
+    .inner {
+      padding: 0 32px;
+    }
+    .fact {
+      padding: 22px 0 22px 32px;
+    }
+    .fact:nth-child(odd) {
+      padding: 22px 0;
+    }
+    .designer dt {
+      margin-left: 62px;
+    }
+    .designer dd {
+      gap: 14px;
+      min-height: 48px;
+    }
+    .designer :global(img) {
+      width: 48px;
+      height: 48px;
+    }
+    .designer .name {
+      font-size: 24px;
+    }
+    dd {
+      font-size: 24px;
+    }
+    .fact dt {
+      font-size: 11px;
+    }
+    .prologue {
+      padding-top: 88px;
+    }
+    .lead {
+      margin-top: 24px;
+      font-size: 40px;
+    }
+    .lead + .body {
+      margin-top: 28px;
+    }
+  }
+
+  @media (width >= 1200px) {
+    .glass {
+      padding-top: 0;
+      border-radius: 44px 44px 0 0;
+    }
+    .facts {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .fact,
+    .fact:nth-child(odd) {
+      padding: 20px 0 20px 32px;
+      border-left: 1px solid var(--line);
+    }
+    .fact:nth-child(n + 3) {
+      border-top: 0;
+    }
+    .fact:first-child {
+      padding: 20px 0;
+      border-left: 0;
+    }
+    .designer {
+      gap: 16px;
+    }
+    .designer :global(img) {
+      width: 52px;
+      height: 52px;
+    }
+    .designer dd {
+      margin-top: 8px;
+      font-size: 26px;
+    }
+    .fact dt {
+      font-size: 12px;
+    }
+    dd {
+      margin-top: 12px;
+      font-size: 26px;
+    }
+    .prologue {
+      width: 800px;
+      max-width: 100%;
+      margin: 0 auto;
+      padding-top: 120px;
+    }
+    .lead {
+      margin-top: 30px;
+      font-size: 52px;
+    }
+    .lead + .body {
+      margin-top: 34px;
+    }
+  }
+</style>

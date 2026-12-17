@@ -1,0 +1,97 @@
+{
+  "title": "Kopi Sorean",
+  "heroTitle": "One tent, two kinds of customer.",
+  "summary": "Franchise website and identity. A tent brand, ready to copy.",
+  "role": "UI/UX designer",
+  "tags": ["Website", "Identity"],
+  "cover": "../../assets/home/mock-kopi-sorean.png",
+  "coverAlt": "Kopi Sorean website mockup",
+  "next": "af-consulting",
+  "order": 4,
+  "byline": "UI/UX designer · A franchise website and identity",
+  "facts": [
+    { "label": "Role", "value": "UI/UX designer" },
+    { "label": "Scope", "value": "Website" },
+    { "label": "Screens", "value": "Desktop and mobile" }
+  ],
+  "lead": "Kopi Sorean sells iced milk coffee and toast from a roadside stall. Its website has to sell a cup this afternoon, and a partnership for later.",
+  "chapters": [
+    {
+      "id": "prologue",
+      "eyebrow": "Prologue",
+      "title": "Santai dulu, ngopi kemudian.",
+      "paragraphs": [
+        "“Relax first, coffee after.” The line sounds easy. The page behind it has to talk to two very different readers."
+      ],
+      "readers": [
+        {
+          "eyebrow": "Reader one",
+          "title": "The passer-by",
+          "text": "It is mid-afternoon and they want something cold and something toasted. They have a few seconds. They need to know what there is, how much it costs, and whether the tent is open."
+        },
+        {
+          "eyebrow": "Reader two",
+          "title": "The future partner",
+          "text": "They cook, or they have a good spot by the road. They have more time and more doubt. They need to believe this brand is ready to be copied, and to see exactly how to start."
+        }
+      ]
+    },
+    {
+      "id": "voice",
+      "eyebrow": "Chapter one · A loud voice",
+      "title": "A small stall has to be seen from across the road."
+    },
+    {
+      "id": "paths",
+      "eyebrow": "Chapter two · Two ways in",
+      "title": "Then comes the invitation: come and sell with us.",
+      "paragraphs": [
+        "“Mau ikut jualan? Pilih jalan kamu.” Want to sell with us? Pick your path. Each kind of partner gets three short steps."
+      ],
+      "cards": [
+        {
+          "id": "mitra",
+          "eyebrow": "I make food or drinks",
+          "title": "Jadi Mitra",
+          "steps": [
+            "Send your product details",
+            "Taste and packaging check",
+            "Start selling on consignment"
+          ]
+        },
+        {
+          "id": "operator",
+          "eyebrow": "I have a location",
+          "title": "Jadi Operator",
+          "steps": [
+            "Register and talk it through",
+            "Survey the location together",
+            "Set up the tent and open"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page",
+      "eyebrow": "Chapter three · One page",
+      "title": "The page reads in the order people decide.",
+      "paragraphs": [
+        "The design runs down the middle. Each note sits beside the part it explains."
+      ],
+      "paragraphsTablet": [
+        "The design runs down the left. Each note sits beside the part it explains."
+      ],
+      "paragraphsMobile": [
+        "The design runs down the middle. Each note sits beneath the part it explains."
+      ]
+    }
+  ],
+  "epilogue": {
+    "eyebrow": "Epilogue",
+    "title": "A brand is ready when someone else can run it.",
+    "paragraphs": [
+      "The outlet kit is where the website and the street meet. Tent, sign, apron and cap carry the same mascot and the same three colours as the screen.",
+      "Before launch, the sample menu, prices and branches need to be replaced with real ones. The voice is ready for them."
+    ]
+  }
+}

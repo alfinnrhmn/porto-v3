@@ -1,0 +1,88 @@
+---
+import ProjectLabel from '../ProjectLabel.astro';
+import { Image } from 'astro:assets';
+import heroPhoto from '../../../assets/home/cover-stokpa.jpg';
+import avatar from '../../../assets/home/alfin.webp';
+
+interface Props {
+  name: string;
+  eyebrow: string;
+  title: string;
+  accent: string;
+  photoAlt: string;
+  author: { name: string; role: string };
+  position: number;
+  total: number;
+}
+
+const { name, eyebrow, title, accent, photoAlt, author, position, total } = Astro.props;
+
+// "Six in line, one cashier, low on milk." -> two lead lines and the accent phrase in the box
+const lead = title.endsWith(accent) ? title.slice(0, -accent.length).trim() : title;
+const lines = lead.split(/(?<=,)\s+/);
+---
+
+<section class="sk-hero" data-doop-id="p4-hero" data-doop-name="Hero">
+  <div class="sk-hero-inner">
+    <header class="sk-bar" data-doop-name="Project bar">
+      <a class="sk-bar-all" href="/works" data-doop-name="Link · All works">
+        <span aria-hidden="true">←</span>All works
+      </a>
+      <ProjectLabel {name} {position} {total} />
+    </header>
+
+    <div class="sk-copy" data-hero>
+      <p class="sk-mono sk-eyebrow">{eyebrow}</p>
+      <h1 class="sk-h1" data-doop-name="Hero · headline">
+        {lines.map((line) => (
+          <>
+            {line} <br />
+          </>
+        ))}
+        <span class="sk-sel" data-doop-name="Highlighted phrase · low on milk">
+          <span class="sk-sel-box" aria-hidden="true">
+            <i style="left:-5px;top:-5px"></i>
+            <i style="right:-5px;top:-5px"></i>
+            <i style="left:-5px;bottom:-5px"></i>
+            <i style="right:-5px;bottom:-5px"></i>
+          </span>
+          <span class="sk-it">{accent}</span>
+        </span>
+      </h1>
+      <div class="sk-author" data-doop-name="Author bar">
+        <Image
+          src={avatar}
+          alt=""
+          width={44}
+          height={44}
+          widths={[44, 88, 132]}
+          sizes="44px"
+          format="webp"
+          quality={75}
+          loading="eager"
+        />
+        <p>
+          <b>{author.name}</b>
+          <span>{author.role}</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="sk-stage" data-doop-name="Photo stage">
+      <Image
+        src={heroPhoto}
+        alt={photoAlt}
+        widths={[640, 960, 1240, 1600]}
+        sizes="(min-width: 1200px) 1240px, (min-width: 768px) 960px, 520px"
+        format="webp"
+        quality={78}
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+      />
+      <div class="sk-fade-left"></div>
+      <div class="sk-fade-top"></div>
+      <div class="sk-fade-bottom"></div>
+    </div>
+  </div>
+</section>

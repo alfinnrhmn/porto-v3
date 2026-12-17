@@ -1,0 +1,215 @@
+---
+import { Image } from 'astro:assets';
+import Window from './Window.astro';
+import left from '../../../assets/case-studies/af-consulting/home-left.webp';
+import right from '../../../assets/case-studies/af-consulting/home-right.webp';
+import part1 from '../../../assets/case-studies/af-consulting/home-part-1.webp';
+import part2 from '../../../assets/case-studies/af-consulting/home-part-2.webp';
+import part3 from '../../../assets/case-studies/af-consulting/home-part-3.webp';
+
+/**
+ * Fig. 2: the whole homepage (one exported image, final hero) on the dark stage.
+ * Desktop: two windows side by side, read left then right (the left one starts lower).
+ * Tablet: the same two slices stacked inside one window. Mobile: three labelled parts.
+ * Each layout has its own markup and cut, so the hidden one never loads (lazy images in `display:none`).
+ */
+const parts = [
+  {
+    src: part1,
+    n: 1,
+    title: 'Taxwell — Beranda',
+    alt: 'Taxwell homepage, part 1: the headline Pajak tertib, risiko terukur, bisnis tenang with the team and next tax deadline, then approach and services',
+  },
+  {
+    src: part2,
+    n: 2,
+    title: 'Taxwell — Beranda, continued',
+    alt: 'Taxwell homepage, part 2: services, track record and working rhythm',
+  },
+  {
+    src: part3,
+    n: 3,
+    title: 'Taxwell — Beranda, continued',
+    alt: 'Taxwell homepage, part 3: industries, team, insight, questions and footer',
+  },
+];
+---
+
+<figure class="stage" data-doop-id="cs1-fullpage">
+  <div class="wide">
+    <div class="cols">
+      <div class="left">
+        <Window title="Taxwell — Beranda">
+          <Image
+            src={left}
+            alt="Taxwell homepage, top half: the headline Pajak tertib, risiko terukur, bisnis tenang with the team and next tax deadline, then approach, services, track record and working rhythm"
+            widths={[480, 760, 1248]}
+            sizes="(min-width: 1200px) calc((min(100vw, 1440px) - 192px) / 2), (min-width: 768px) min(760px, calc(100vw - 112px)), 100vw"
+            format="webp"
+            quality={80}
+            loading="lazy"
+            decoding="async"
+          />
+        </Window>
+      </div>
+      <div class="right">
+        <Window title="Taxwell — Beranda, continued">
+          <Image
+            src={right}
+            alt="Homepage continued: industries, team, insight, questions and footer"
+            widths={[480, 760, 1248]}
+            sizes="(min-width: 1200px) calc((min(100vw, 1440px) - 192px) / 2), (min-width: 768px) min(760px, calc(100vw - 112px)), 100vw"
+            format="webp"
+            quality={80}
+            loading="lazy"
+            decoding="async"
+          />
+        </Window>
+      </div>
+    </div>
+  </div>
+
+  <div class="parts">
+    <p class="eyebrow dim">Home · full page, 3 parts</p>
+    {parts.map((p) => (
+      <div class="part">
+        <p class="eyebrow label">Part {p.n} / 3</p>
+        <Window title={p.title}>
+          <Image
+            src={p.src}
+            alt={p.alt}
+            widths={[350, 700]}
+            sizes="calc(100vw - 40px)"
+            format="webp"
+            quality={80}
+            loading="lazy"
+            decoding="async"
+          />
+        </Window>
+      </div>
+    ))}
+  </div>
+
+  <figcaption>
+    Fig. 2 — The whole homepage with the final hero, read <span class="lr">left to right</span>
+    <span class="tb">from top to bottom</span>.
+  </figcaption>
+</figure>
+
+<style>
+  .stage {
+    width: min(1376px, 100% - 64px);
+    margin: 0 auto;
+    padding: 64px 52px 48px;
+    border-radius: 32px;
+    background: var(--color-rv-text);
+    color: var(--color-rv-white);
+  }
+  .cols {
+    container-type: inline-size;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 24px;
+    align-items: start;
+  }
+  /* 305 px at the 1272 px design width */
+  .left {
+    margin-top: 23.98cqw;
+  }
+  .stage img,
+  .parts img {
+    width: 100%;
+    height: auto;
+  }
+  .parts {
+    display: none;
+  }
+  .eyebrow {
+    font-family: var(--font-rv-sans);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+  }
+  figcaption {
+    margin-top: 28px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    line-height: 1.35;
+    opacity: 0.8;
+  }
+  .tb {
+    display: none;
+  }
+
+  /* tablet: one column, the two slices read as a single window */
+  @media (width < 1200px) {
+    .stage {
+      padding: 40px 24px 36px;
+      border-radius: 28px;
+    }
+    .cols {
+      display: block;
+      max-width: 760px;
+      margin: 0 auto;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 36px 70px -34px rgb(5 8 14 / 55%);
+    }
+    .left {
+      margin-top: 0;
+    }
+    .cols :global(.win) {
+      border-radius: 0;
+      box-shadow: none;
+    }
+    .right :global(.bar) {
+      display: none;
+    }
+    figcaption {
+      margin-top: 22px;
+    }
+    .lr {
+      display: none;
+    }
+    .tb {
+      display: inline;
+    }
+  }
+
+  /* mobile: three parts, each in its own window */
+  @media (width < 768px) {
+    .stage {
+      width: 100%;
+      padding: 32px 20px 30px;
+    }
+    .wide {
+      display: none;
+    }
+    .parts {
+      display: block;
+    }
+    .dim {
+      opacity: 0.7;
+    }
+    .part {
+      margin-top: 22px;
+    }
+    .dim + .part {
+      margin-top: 16px;
+    }
+    .label {
+      margin-bottom: 10px;
+      color: color-mix(in srgb, var(--color-rv-accent) 50%, white); /* 4.5:1 on the night stage */
+    }
+    figcaption {
+      margin-top: 18px;
+      font-size: 13px;
+      line-height: 1.4;
+      opacity: 0.85;
+    }
+  }
+</style>

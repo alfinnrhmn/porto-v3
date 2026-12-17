@@ -1,0 +1,259 @@
+---
+/**
+ * One numbered note pinned to a Kopi Sorean design.
+ *
+ * Desktop (>= 1200): placed beside the design, level with the part it explains, joined to it by a
+ * short line (the parent `.annot` supplies --w, --gap, --line-w, --line-end, --dot-end; `--y` is the
+ * note's top as a fraction of the row, i.e. of the image slice it belongs to).
+ * Tablet (768-1199): `kind="page"` stays beside the design (one column, `--yt`); the other kinds sit in
+ * the parent's grid under the design. Mobile: a list item with a number badge under its slice.
+ */
+interface Props {
+  kind: 'first' | 'page' | 'phone';
+  /** "1", "01" */
+  n: string;
+  label: string;
+  title: string;
+  text: string;
+  side?: 'left' | 'right';
+  /** Top as a fraction of the row on desktop and (page notes) on tablet. */
+  y?: number;
+  yt?: number;
+}
+
+const { kind, n, label, title, text, side = 'left', y = 0, yt = y } = Astro.props;
+const style = `--y:${y.toFixed(4)};--yt:${yt.toFixed(4)}`;
+---
+
+<li class="note" data-kind={kind} data-side={side} {style}>
+  <span class="badge" aria-hidden="true">
+    {n}
+  </span>
+  <div class="note-text">
+    <p class="mono label">
+      {kind !== 'phone' && (
+        <span class:list={['num', kind === 'first' && 'num-first']}>{n} · </span>
+      )}
+      {label}
+    </p>
+    <h3>{title}</h3>
+    <p class="note-body">{text}</p>
+  </div>
+</li>
+
+<style>
+  .note {
+    display: grid;
+    grid-template-columns: 34px 1fr;
+    column-gap: 10px;
+    padding: 16px 0 18px;
+    border-top: 1px solid var(--note-rule, rgb(20 67 114 / 20%));
+    color: var(--note-ink, var(--color-rv-text));
+  }
+  .badge {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--badge-bg, var(--color-rv-white));
+    color: var(--badge-ink, var(--color-rv-text));
+    box-shadow: 0 6px 14px -6px rgb(5 8 14 / 70%);
+    font-family: var(--font-rv-sans);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .note[data-kind='page'] .badge {
+    --badge-bg: var(--label-ink);
+    --badge-ink: var(--color-rv-white);
+  }
+  .mono {
+    font-family: var(--font-rv-sans);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+  .label {
+    color: var(--label-ink);
+    opacity: var(--label-opacity, 1);
+  }
+  /* "1 · Colour": the number is in the badge on tablet for the first-screen notes */
+  .note h3 {
+    margin-top: 6px;
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: -0.05em;
+    line-height: 1.05;
+  }
+  .note-body {
+    margin-top: 8px;
+    font-size: 15px;
+    font-weight: 300;
+    letter-spacing: -0.025em;
+    line-height: 1.5;
+  }
+  /* the phone notes have no number in their label; the badge carries it */
+  .note[data-kind='phone'] .badge,
+  .note[data-kind='first'] .badge {
+    --badge-bg: var(--color-rv-white);
+  }
+
+  /* tablet */
+  @media (768px <= width <= 1199px) {
+    .note[data-kind='first'],
+    .note[data-kind='phone'] {
+      display: flex;
+      gap: 14px;
+      padding: 0;
+      border-top: 0;
+    }
+    .badge {
+      flex: none;
+      width: 28px;
+      height: 28px;
+      box-shadow: 0 8px 20px -8px rgb(5 8 14 / 60%);
+      font-size: 13px;
+    }
+    .mono {
+      font-size: 13px;
+      letter-spacing: -0.05em;
+      line-height: 1;
+    }
+    .num-first {
+      display: none;
+    }
+    .note[data-kind='first'] .label,
+    .note[data-kind='phone'] .label {
+      --label-opacity: 0.7;
+    }
+    .note[data-kind='first'] h3,
+    .note[data-kind='phone'] h3 {
+      margin-top: 8px;
+      font-size: 22px;
+      line-height: 1.04;
+    }
+    .note[data-kind='first'] .note-body,
+    .note[data-kind='phone'] .note-body {
+      font-size: 14px;
+      line-height: 1.42;
+      letter-spacing: -0.02em;
+    }
+
+    .note[data-kind='page'] {
+      position: absolute;
+      top: calc(var(--yt) * 100%);
+      left: calc(var(--dw) + 24px);
+      right: 0;
+      display: block;
+      max-width: 280px;
+      padding: 0;
+      border-top: 0;
+    }
+    .note[data-kind='page'] .badge {
+      display: none;
+    }
+    .note[data-kind='page'] h3 {
+      margin-top: 10px;
+      font-size: 21px;
+      line-height: 1.04;
+    }
+    .note[data-kind='page'] .note-body {
+      margin-top: 8px;
+      font-size: 14px;
+      line-height: 1.42;
+      letter-spacing: -0.02em;
+    }
+    .note[data-kind='page']::before {
+      content: '';
+      position: absolute;
+      top: 1px;
+      left: -30px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--dot);
+    }
+    .note[data-kind='page']::after {
+      content: '';
+      position: absolute;
+      top: 5px;
+      left: -26px;
+      width: 22px;
+      height: 1px;
+      background: var(--dot);
+    }
+  }
+
+  /* desktop: beside the design */
+  @media (width >= 1200px) {
+    .note {
+      position: absolute;
+      top: calc(var(--y) * 100%);
+      display: block;
+      width: min(280px, calc(50% - var(--w) / 2 - var(--gap) - 16px));
+      padding: 0;
+      border-top: 0;
+    }
+    .note[data-side='left'] {
+      right: calc(50% + var(--w) / 2 + var(--gap));
+      text-align: right;
+    }
+    .note[data-side='right'] {
+      left: calc(50% + var(--w) / 2 + var(--gap));
+    }
+    .badge {
+      display: none;
+    }
+    .mono {
+      font-size: 14px;
+      letter-spacing: -0.05em;
+      line-height: 1;
+    }
+    .note h3 {
+      margin-top: 14px;
+      font-size: 28px;
+      line-height: 1.02;
+    }
+    .note-body {
+      margin-top: 12px;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+      line-height: 1.45;
+    }
+    .note::before {
+      content: '';
+      position: absolute;
+      top: 1px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--dot);
+    }
+    .note::after {
+      content: '';
+      position: absolute;
+      top: 6px;
+      width: var(--line-w);
+      height: 1px;
+      background: var(--dot);
+    }
+    .note[data-side='left']::before {
+      right: calc(var(--dot-end) * -1);
+    }
+    .note[data-side='left']::after {
+      right: calc(var(--line-end) * -1);
+    }
+    .note[data-side='right']::before {
+      left: calc(var(--dot-end) * -1);
+    }
+    .note[data-side='right']::after {
+      left: calc(var(--line-end) * -1);
+    }
+    .note[data-kind='phone'] .num {
+      display: none;
+    }
+  }
+</style>

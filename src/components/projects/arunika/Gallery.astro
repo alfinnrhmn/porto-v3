@@ -1,0 +1,221 @@
+---
+/**
+ * A row of screens. Desktop: 2, 3 or 4 columns with the even ones pushed down. Tablet: one column.
+ * Mobile: one column, or a swipeable strip with dots when `carousel` is set (the next card peeks
+ * 24 px). The strip is plain `overflow-x` + scroll snap, so it works without JavaScript; the dots and
+ * the "Step 1 of 4" line only follow the scroll position.
+ */
+interface Props {
+  cols: 2 | 3 | 4 | 'parts' | 'quad';
+  /** Only on tablet (`tablet`) or on every size but tablet (`not-tablet`). */
+  show?: 'tablet' | 'not-tablet';
+  /** Mobile swipe strip; the noun for the status line ("Step", "Screen", "Part"). */
+  carousel?: { unit: string; count: number; label: string };
+  class?: string;
+}
+const { cols, carousel, show, class: className } = Astro.props;
+---
+
+<div
+  class:list={['gallery', `cols-${cols}`, className]}
+  data-carousel-root={carousel ? '' : undefined}
+  data-show={show}
+>
+  <div
+    class="strip"
+    data-strip
+    tabindex={carousel ? 0 : undefined}
+    role={carousel ? 'group' : undefined}
+    aria-label={carousel?.label}
+  >
+    <slot />
+  </div>
+  {carousel && (
+    <>
+      <div class="dots" aria-hidden="true">
+        {Array.from({ length: carousel.count }, (_, i) => (
+          <i class:list={{ on: i === 0 }} />
+        ))}
+      </div>
+      <p class="mono lbl swipe" data-swipe data-unit={carousel.unit} data-count={carousel.count}>
+        Swipe · {carousel.unit} 1 of {carousel.count}
+      </p>
+    </>
+  )}
+</div>
+
+<script>
+  const roots = document.querySelectorAll<HTMLElement>('[data-carousel-root]');
+  roots.forEach((root) => {
+    const strip = root.querySelector<HTMLElement>('[data-strip]');
+    const dots = [...root.querySelectorAll<HTMLElement>('.dots i')];
+    const status = root.querySelector<HTMLElement>('[data-swipe]');
+    if (!strip || !status) return;
+    const cards = [...strip.children] as HTMLElement[];
+    const unit = status.dataset.unit ?? 'Step';
+    const update = () => {
+      const mid = strip.scrollLeft + strip.clientWidth / 2;
+      let best = 0;
+      let bestDistance = Infinity;
+      cards.forEach((card, i) => {
+        const distance = Math.abs(card.offsetLeft + card.offsetWidth / 2 - mid);
+        if (distance < bestDistance) {
+          best = i;
+          bestDistance = distance;
+        }
+      });
+      dots.forEach((dot, i) => dot.classList.toggle('on', i === best));
+      status.textContent = `Swipe · ${unit} ${best + 1} of ${cards.length}`;
+    };
+    strip.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+    update();
+  });
+</script>
+
+<style>
+  [data-show='tablet'] {
+    display: none;
+  }
+  .gallery {
+    --cap: 16px;
+    margin-top: 32px;
+  }
+  .strip {
+    display: flex;
+    flex-direction: column;
+    gap: 44px;
+    padding: 0 20px;
+  }
+  .strip > :global(figure) {
+    min-width: 0;
+  }
+  .dots,
+  .swipe {
+    display: none;
+  }
+
+  /* mobile swipe strip */
+  @media (width < 768px) {
+    [data-carousel-root] .strip {
+      --card: min(77vw, 420px);
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 21px;
+      padding: 0 calc((100% - var(--card)) / 2);
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+    [data-carousel-root] .strip::-webkit-scrollbar {
+      display: none;
+    }
+    [data-carousel-root] .strip > :global(figure) {
+      flex: none;
+      width: var(--card);
+      scroll-snap-align: center;
+    }
+    [data-carousel-root] .dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 24px;
+    }
+    .dots :global(i) {
+      display: block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--line);
+      transition: width 0.25s;
+    }
+    .dots :global(i.on) {
+      width: 22px;
+      border-radius: 999px;
+      background: var(--color-rv-accent);
+    }
+    [data-carousel-root] .swipe {
+      display: block;
+      margin-top: 14px;
+      text-align: center;
+    }
+  }
+
+  @media (768px <= width < 1200px) {
+    [data-show='tablet'] {
+      display: block;
+    }
+    [data-show='not-tablet'] {
+      display: none;
+    }
+    .gallery.cols-quad {
+      margin-top: 48px;
+    }
+    .cols-quad .strip {
+      display: grid;
+      grid-template-columns: repeat(2, 352px);
+      gap: 40px 16px;
+      justify-content: center;
+      align-items: start;
+      padding: 0;
+    }
+  }
+
+  @media (width >= 768px) {
+    .gallery {
+      --cap: 17px;
+      max-width: var(--col);
+      margin: 44px auto 0;
+    }
+    .strip {
+      gap: 56px;
+      padding: 0 32px;
+    }
+  }
+
+  @media (width >= 1200px) {
+    .gallery {
+      --cap: 19px;
+      margin-top: 72px;
+    }
+    .strip {
+      display: grid;
+      justify-content: center;
+      align-items: start;
+      padding: 0 32px;
+    }
+    .cols-2 .strip {
+      grid-template-columns: repeat(2, minmax(0, 660px));
+      gap: 56px 40px;
+    }
+    .cols-2 .strip > :global(figure:nth-child(even)) {
+      margin-top: 72px;
+    }
+    .cols-3 .strip {
+      grid-template-columns: repeat(3, minmax(0, 440px));
+      gap: 0 24px;
+    }
+    .cols-4 .strip {
+      grid-template-columns: repeat(4, minmax(0, 330px));
+      gap: 0 24px;
+    }
+    .cols-parts .strip {
+      grid-template-columns: repeat(3, 400px);
+      gap: 0 48px;
+    }
+    .cols-parts {
+      --cap: 19px;
+    }
+    .cols-parts .strip > :global(figure:nth-child(2)) {
+      margin-top: 64px;
+    }
+    .cols-3,
+    .cols-4 {
+      --cap: 17px;
+      margin-top: 64px;
+    }
+    .cols-3 .strip > :global(figure:nth-child(2)),
+    .cols-4 .strip > :global(figure:nth-child(even)) {
+      margin-top: 56px;
+    }
+  }
+</style>

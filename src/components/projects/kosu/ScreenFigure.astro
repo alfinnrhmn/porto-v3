@@ -1,0 +1,58 @@
+---
+import Phone from './Phone.astro';
+import { screens } from './assets';
+
+interface Props {
+  image: string;
+  alt: string;
+  label: string;
+  text: string;
+  sizes: string;
+}
+
+const { image, alt, label, text, sizes } = Astro.props;
+const src = screens[image];
+if (!src) throw new Error(`kosu: unknown screen "${image}"`);
+---
+
+<figure>
+  <Phone {src} {alt} {sizes} />
+  <figcaption>
+    <p class="mono lbl">{label}</p>
+    <p class="text">{text}</p>
+  </figcaption>
+</figure>
+
+<style>
+  figcaption {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+  .text {
+    margin-top: 8px;
+    font-size: 14px;
+    letter-spacing: -0.025em;
+    line-height: 1.4;
+  }
+  @media (width >= 768px) {
+    figcaption {
+      margin-top: 18px;
+      padding-top: 14px;
+    }
+    .text {
+      font-size: 16px;
+      letter-spacing: -0.035em;
+    }
+  }
+  @media (width >= 1200px) {
+    figcaption {
+      margin-top: 26px;
+      padding-top: 16px;
+    }
+    .text {
+      margin-top: 10px;
+      font-size: 18px;
+    }
+  }
+</style>

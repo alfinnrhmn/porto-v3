@@ -1,0 +1,156 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+/**
+ * Two design screens side by side on a tinted stage (stacked, with "Part x of 2" labels, below 1024),
+ * and the "Fig." caption under it. The first screen starts lower on desktop, so the two columns
+ * read left then right and end on the same line (Doop 5ULpkgNMIH, n__vEwWkUg, RIFZo5ZzHV).
+ */
+interface Screen {
+  src: ImageMetadata;
+  alt: string;
+  /** "Part 1 of 2 · Hero and order steps": shown above the screen on mobile only. */
+  part: string;
+}
+interface Props {
+  screens: [Screen, Screen];
+  caption: string;
+  /** Distance the first screen is pushed down on desktop, in px at the 624 px screen width. */
+  offset: number;
+  dark?: boolean;
+}
+
+const { screens, caption, offset, dark = false } = Astro.props;
+---
+
+<figure class:list={['fig', { dark }]} style={`--offset: ${((offset / 1272) * 100).toFixed(2)}%`}>
+  <div class="stage">
+    {screens.map((screen) => (
+      <div class="screen">
+        <p class="part">{screen.part}</p>
+        <Image
+          src={screen.src}
+          alt={screen.alt}
+          widths={[350, 624, 680, 1248]}
+          sizes="(min-width: 1440px) 624px, (min-width: 1024px) 44vw, (min-width: 768px) 680px, 350px"
+          format="webp"
+          quality={80}
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+    ))}
+  </div>
+  <figcaption>{caption}</figcaption>
+</figure>
+
+<style>
+  /* Mobile: stacked screens on a tinted card (Doop RIFZo5ZzHV) */
+  .fig {
+    margin-top: 44px;
+  }
+  .stage {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 20px 20px 24px;
+    border-radius: 28px;
+    /* a step deeper than the wash: the screenshots' own hero is that same wash and vanished on it */
+    background: color-mix(in srgb, var(--color-rv-accent) 12%, var(--color-outsole-wash));
+  }
+  .part {
+    margin-bottom: 8px;
+    font-family: var(--font-rv-mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    text-transform: uppercase;
+    color: var(--color-outsole-ink);
+    opacity: 0.75;
+  }
+  .screen + .screen {
+    margin-top: 0;
+  }
+  .screen img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    background: var(--color-rv-white);
+    box-shadow: 0 24px 40px -24px rgb(20 67 114 / 50%);
+  }
+  .dark .stage {
+    background: var(--color-outsole-ink);
+  }
+  .dark .part {
+    color: var(--color-rv-white);
+    opacity: 0.8;
+  }
+  .dark .screen img {
+    background: var(--color-outsole-wash);
+    box-shadow: 0 24px 40px -24px rgb(0 0 0 / 60%);
+  }
+  figcaption {
+    margin: 14px 20px 0;
+    font-family: var(--font-rv-mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    text-transform: uppercase;
+    opacity: 0.8;
+  }
+
+  /* Tablet: one screen per row on a 704 px stage, no labels */
+  @media (width >= 768px) {
+    .fig {
+      margin-top: 48px;
+    }
+    .stage {
+      gap: 16px;
+      margin: 0 16px;
+      padding: 32px 28px;
+    }
+    .screen img {
+      border-radius: 12px;
+      box-shadow: 0 30px 60px -30px rgb(20 67 114 / 50%);
+    }
+    .dark .screen img {
+      box-shadow: 0 30px 60px -30px rgb(0 0 0 / 60%);
+    }
+    .part {
+      display: none;
+    }
+    figcaption {
+      margin: 14px 32px 0;
+      line-height: 1;
+    }
+  }
+
+  /* Desktop: the two screens side by side, the first one pushed down */
+  @media (width >= 1024px) {
+    .fig {
+      margin-top: 72px;
+    }
+    .stage {
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 24px;
+      margin: 0 32px;
+      padding: min(56px, 3.9vw) min(52px, 3.61vw);
+      border-radius: 31px;
+    }
+    .screen {
+      flex: 1 1 0;
+      min-width: 0;
+      max-width: 624px;
+    }
+    .screen:first-child {
+      margin-top: var(--offset);
+    }
+    .screen img {
+      border-radius: 14px;
+    }
+  }
+</style>

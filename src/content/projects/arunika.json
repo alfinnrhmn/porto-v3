@@ -1,0 +1,135 @@
+{
+  "title": "Arunika",
+  "heroTitle": "“One photo, shall we go?”",
+  "headline": { "lineOne": "One photo,", "highlight": "“shall we go?”" },
+  "heroIntro": "is an open trip and private trip website, built to answer everything that one photo of Bromo drags behind it.",
+  "summary": "Organised trips, transparent pricing and visible quotas for Bromo, Dieng, Yogyakarta and Karimunjawa.",
+  "lead": "A photo of Bromo lands in the chat, with three words under it: shall we go?",
+  "role": "Trip website",
+  "year": 2026,
+  "tags": ["Trip website"],
+  "cover": "../../assets/home/cover-arunika.jpg",
+  "coverAlt": "Arunika trip website mockup",
+  "facts": [
+    { "label": "UI/UX designer", "value": "Alfin Rahman" },
+    { "label": "Year", "value": "2026" },
+    { "label": "Platform", "value": "Website & Mobile" },
+    { "label": "Tools", "value": "Figma" }
+  ],
+  "prologue": {
+    "eyebrow": "Prologue — an ordinary afternoon",
+    "paragraphs": [
+      "The answer is never just yes. Which weekend? How much? Is there still a seat? Where do we sleep? A list of dates and small print answers none of it in a way anyone enjoys.",
+      "Arunika runs open trips and private trips, and its website had to answer in the order a person actually wonders. My job was to give each question its own scene."
+    ]
+  },
+  "chapters": [
+    {
+      "id": "the-view",
+      "eyebrow": "Chapter one · The view",
+      "title": "The place comes first.",
+      "breakAfter": "The place",
+      "emphasis": "first.",
+      "paragraphs": [
+        "The page opens on a place, not on a form. A promise sits under the headline: organised trips, clear prices, seats you can see."
+      ]
+    },
+    {
+      "id": "the-mood",
+      "eyebrow": "Chapter two · The mood",
+      "title": "A feeling, before a date.",
+      "breakAfter": "A feeling,",
+      "emphasis": "date.",
+      "paragraphs": [
+        "Not everyone arrives with a destination. They can start from the kind of trip they are craving, or from the month they have free."
+      ]
+    },
+    {
+      "id": "the-price",
+      "eyebrow": "Chapter three · The price",
+      "title": "Now the numbers, nothing hidden.",
+      "breakAfter": "Now the numbers,",
+      "emphasis": "hidden.",
+      "paragraphs": [
+        "“How much, and is there room?” The card answers first, then the trip page does the maths. Borobudur is already full, and its card says so."
+      ]
+    },
+    {
+      "id": "the-night",
+      "eyebrow": "Chapter four · The night",
+      "title": "A bed, and the neighbours.",
+      "breakAfter": "A bed, and",
+      "emphasis": "neighbours.",
+      "paragraphs": [
+        "“And where do we sleep?” Lodges, a colonial house, a beach camp, each by name. Then come the people who live along the way."
+      ]
+    },
+    {
+      "id": "the-yes",
+      "eyebrow": "Chapter five · The yes",
+      "title": "Four steps to a seat.",
+      "breakAfter": "Four steps",
+      "emphasis": "seat.",
+      "paragraphs": [
+        "No chat thread, no waiting for a reply. Pick a date, say who is going, pay the deposit and keep the code."
+      ]
+    },
+    {
+      "id": "the-private-trip",
+      "eyebrow": "Chapter six · The private trip",
+      "title": "Or a trip nobody else joins.",
+      "breakAfter": "Or a trip nobody",
+      "emphasis": "joins.",
+      "paragraphs": [
+        "Families and groups ask for a quote instead. The team sends back a proposal, and nothing is paid until it is approved."
+      ]
+    }
+  ],
+  "interlude": {
+    "eyebrow": "Between the chapters",
+    "title": "What a traveller can count on.",
+    "breakAfter": "What a traveller",
+    "promises": [
+      {
+        "label": "Seats",
+        "title": "No secrets about what is left",
+        "text": "Every departure shows its remaining seats, and a full one says so."
+      },
+      {
+        "label": "Place",
+        "title": "Let the place speak first",
+        "text": "Photographs lead, and the fine print waits until it is asked for."
+      },
+      {
+        "label": "Return",
+        "title": "Come back any time",
+        "text": "A code and an email show where a booking stands, with no account."
+      }
+    ]
+  },
+  "fullPage": {
+    "eyebrow": "The long scroll · Homepage",
+    "title": "The whole page, top to bottom.",
+    "breakAfter": "The whole page,",
+    "emphasis": "bottom.",
+    "paragraphs": ["All the scenes in the order a visitor meets them, shown here in three parts."],
+    "paragraphsTablet": [
+      "All the scenes in the order a visitor meets them, cut into four consecutive slices and read two by two, left to right, top to bottom."
+    ]
+  },
+  "epilogue": {
+    "eyebrow": "Epilogue — before the bag is packed",
+    "title": "Close the tab, and you are already halfway.",
+    "paragraphs": [
+      "The reply to the photo is easy to write now. It has a date, a price, a seat and a bed in it."
+    ]
+  },
+  "epilogueHeading": { "breakAfter": "Close the tab, and you", "emphasis": "halfway." },
+  "stats": [
+    { "value": "4", "label": "destinations named on the first screen" },
+    { "value": "4", "label": "steps from a date to a booking code" },
+    { "value": "40+", "label": "desktop screens, empty and error states included" }
+  ],
+  "next": "kosu",
+  "order": 3
+}

@@ -1,0 +1,91 @@
+---
+/**
+ * Browser window chrome used by the AF Consulting screens (Doop `.win` + `.bar`): rounded frame,
+ * soft shadow, a bar with three traffic-light dots and a title. The bar is decoration only.
+ */
+interface Props {
+  title: string;
+  /** Show the window bar (the home screens do, the four other pages are bare). */
+  bar?: boolean;
+  class?: string;
+}
+
+const { title, bar = true, class: className } = Astro.props;
+---
+
+<div class:list={['win', className]}>
+  {bar && (
+    <div class="bar" aria-hidden="true">
+      <i style="background-color:#ff5e58"></i>
+      <i style="background-color:#ffbf30"></i>
+      <i style="background-color:#27c840"></i>
+      <span>{title}</span>
+    </div>
+  )}
+  <slot />
+</div>
+
+<style>
+  .win {
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--color-rv-white);
+    box-shadow: 0 40px 80px -36px rgb(5 8 14 / 55%);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 40px;
+    padding: 0 16px;
+    background: var(--color-rv-wash);
+    color: var(--color-rv-text);
+  }
+  .bar i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+  .bar span {
+    margin-left: 12px;
+    font-size: 13px;
+    letter-spacing: -0.02em;
+    opacity: 0.75;
+  }
+  @media (width < 1200px) {
+    .win {
+      border-radius: 12px;
+      box-shadow: 0 36px 70px -34px rgb(5 8 14 / 55%);
+    }
+    .bar {
+      gap: 7px;
+      height: 34px;
+      padding: 0 14px;
+    }
+    .bar i {
+      width: 9px;
+      height: 9px;
+    }
+    .bar span {
+      margin-left: 10px;
+      font-size: 12px;
+    }
+  }
+  @media (width < 768px) {
+    .win {
+      box-shadow: 0 30px 60px -30px rgb(5 8 14 / 55%);
+    }
+    .bar {
+      gap: 6px;
+      height: 32px;
+      padding: 0 12px;
+    }
+    .bar i {
+      width: 8px;
+      height: 8px;
+    }
+    .bar span {
+      margin-left: 8px;
+    }
+  }
+</style>

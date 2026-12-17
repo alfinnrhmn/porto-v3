@@ -1,0 +1,493 @@
+---
+import { Image } from 'astro:assets';
+import alfin from '../../assets/home/alfin.webp';
+
+/**
+ * About hero (Doop frames fmN-G3K6Qo desktop / xrXZc4mvbT tablet / L3fFAtVb7B mobile). The only <h1>.
+ * Desktop (>= 1200) is the 1440 canvas scaled with container units (`--u` = 1 design px at 1440, capped
+ * there); tablet and mobile are normal flow.
+ */
+const stats = [
+  { value: '6th', label: 'semester of Informatics at UTDI' },
+  { value: '5', label: 'projects and 4 case studies in my portfolio' },
+  { value: '2', label: 'civic-tech apps from my internship' },
+  { value: '28', label: 'design iterations on Eye-Sky' },
+];
+---
+
+<section class="hero" data-doop-id="about-hero" data-hero aria-labelledby="about-title">
+  <div class="dot-grid" aria-hidden="true"></div>
+  <div class="in">
+    <h1 id="about-title" class="title">
+      About
+    </h1>
+
+    <div class="head">
+      <p class="label">About me</p>
+      <a class="dl" href="/cv.pdf" download="Muhammad Alfi Syahrir Rahman - CV.pdf">
+        Download CV <span aria-hidden="true">↓</span>
+      </a>
+      <p class="disc">
+        Informatics
+        <span class="dot" aria-hidden="true">
+          ·
+        </span>
+        UI/UX
+      </p>
+    </div>
+
+    <p class="lead">
+      I’m Alfin, blending logic and creativity to design interfaces that make sense.
+    </p>
+
+    <figure class="portrait" data-no-motion>
+      <Image
+        src={alfin}
+        alt="Portrait of Alfin Rahman"
+        widths={[290, 360, 544, 720]}
+        sizes="(min-width: 1200px) 360px, (min-width: 768px) 290px, 272px"
+        format="webp"
+        quality={78}
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+      />
+    </figure>
+
+    <p class="bio">
+      I’m a 6th-semester Informatics student who loves crafting user-centered digital experiences.
+      With experience in both UI/UX design and front-end development, I turn ideas into intuitive
+      interfaces.
+    </p>
+
+    <div class="actions">
+      <a class="btn btn--solid" href="/contact">
+        LET’S WORK
+      </a>
+      <a class="btn btn--ghost" href="/cv.pdf" download="Muhammad Alfi Syahrir Rahman - CV.pdf">
+        DOWNLOAD CV
+      </a>
+    </div>
+
+    <ul class="stats">
+      {stats.map((s) => (
+        <li>
+          <span class="stat">{s.value}</span>
+          <p class="cap">{s.label}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  /* ---------- Mobile (390) ---------- */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding: 88px 0 44px;
+    background: var(--color-rv-white);
+    color: var(--color-rv-text);
+  }
+  .in {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    max-width: var(--page-max);
+    margin: 0 auto;
+    padding-inline: 20px;
+  }
+  /* Document order is h1 first; flow layouts put the label row above it. */
+  .head {
+    order: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 16px;
+    line-height: 1;
+    letter-spacing: -0.05em;
+  }
+  .label {
+    font-size: 24px;
+    font-weight: 400;
+  }
+  .disc {
+    font-size: 18px;
+  }
+  .dot {
+    margin: 0 4px;
+  }
+  .dl {
+    order: 3;
+    display: inline-flex;
+    align-items: center;
+    flex-basis: 100%;
+    min-height: 44px;
+    margin-top: 2px;
+    font-size: 16px;
+    font-weight: 300;
+    letter-spacing: -0.03em;
+  }
+  .dl span {
+    margin-left: 6px;
+  }
+  .title {
+    order: 2;
+    margin: 14px 0 0 -4px;
+    font-size: min(31.8vw, 124px);
+    font-weight: 500;
+    letter-spacing: -0.05em;
+    line-height: 0.8;
+    white-space: nowrap;
+    color: var(--color-rv-text);
+  }
+  .lead {
+    order: 3;
+    margin-top: 30px;
+    font-size: 36px;
+    font-weight: 250;
+    letter-spacing: -0.05em;
+    line-height: 1.05;
+  }
+  .portrait {
+    order: 4;
+    position: relative;
+    z-index: 3;
+    width: 272px;
+    height: 336px;
+    margin: 36px auto 0;
+    overflow: hidden;
+    border-radius: 26px;
+    box-shadow: 0 30px 60px -20px rgb(20 67 114 / 40%);
+    transform: rotate(3deg);
+    animation: about-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s both;
+  }
+  .portrait :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 20%;
+  }
+  .bio {
+    order: 5;
+    margin-top: 40px;
+    font-size: 17px;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1.35;
+  }
+  .actions {
+    order: 6;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 24px;
+  }
+  .btn {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 52px;
+    overflow: hidden;
+    border-radius: 8px;
+    font-size: 17px;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    white-space: nowrap;
+    transition:
+      translate 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+      background 0.25s,
+      color 0.25s;
+  }
+  .btn--solid {
+    background: var(--color-rv-text);
+    color: var(--color-rv-white);
+  }
+  .btn--ghost {
+    border: 1px solid rgb(20 67 114 / 30%);
+    color: var(--color-rv-text);
+  }
+  .stats {
+    order: 7;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 20px;
+    margin-top: 36px;
+    padding-top: 26px;
+    border-top: 1px solid rgb(20 67 114 / 12%);
+  }
+  .stats li {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .stat {
+    font-family: var(--font-rv-sans);
+    font-size: 40px;
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    line-height: 1;
+    /* Slightly deeper than the accent so large numerals keep 4.5:1 on white */
+    color: color-mix(in srgb, var(--color-rv-accent) 85%, var(--color-rv-text));
+  }
+  .cap {
+    font-size: 15px;
+    font-weight: 300;
+    letter-spacing: -0.03em;
+    line-height: 1.25;
+  }
+
+  @media (hover: hover) {
+    .btn--solid:hover {
+      background: var(--color-rv-accent);
+    }
+    .btn--ghost:hover {
+      background: var(--color-rv-text);
+      color: var(--color-rv-white);
+    }
+    .dl:hover {
+      color: var(--color-rv-accent);
+    }
+  }
+
+  /* ---------- Tablet (768) ---------- */
+  @media (768px <= width < 1200px) {
+    .hero {
+      padding: 116px 0 93px;
+    }
+    .in {
+      display: grid;
+      grid-template-columns: minmax(0, 380px) 1fr;
+      column-gap: 24px;
+      padding-inline: 32px;
+    }
+    .head {
+      grid-column: 1 / -1;
+      grid-row: 1;
+      justify-content: flex-start;
+      flex-wrap: nowrap;
+      gap: 28px;
+    }
+    .label {
+      font-size: 28px;
+    }
+    .dl {
+      order: 0;
+      flex-basis: auto;
+      min-height: 0;
+      margin: 0;
+      font-size: 18px;
+    }
+    .disc {
+      margin-left: auto;
+      font-size: 24px;
+    }
+    .dot {
+      margin: 0 8px;
+    }
+    .title {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      margin: 26px 0 0 -8px;
+      font-size: min(32.3vw, 300px);
+    }
+    .lead {
+      grid-column: 1;
+      grid-row: 3;
+      margin-top: 72px;
+      font-size: 44px;
+      font-weight: 200;
+      line-height: 1;
+    }
+    .portrait {
+      grid-column: 2;
+      grid-row: 3;
+      width: 290px;
+      height: 360px;
+      margin: 32px 0 0 auto;
+      border-radius: 26px;
+      /* 3deg tilt pushes the corners out by ~10px: keep clear of the page edge */
+      margin-right: 12px;
+    }
+    .bio {
+      grid-column: 1 / -1;
+      max-width: 600px;
+      margin-top: 50px;
+      font-size: 20px;
+      letter-spacing: -0.04em;
+      line-height: 1.3;
+    }
+    .actions {
+      grid-column: 1 / -1;
+      flex-direction: row;
+      margin-top: 32px;
+      gap: 10px;
+    }
+    .btn {
+      height: auto;
+      padding: 12px 14px;
+      border-radius: 5px;
+      font-size: 18px;
+      letter-spacing: -0.05em;
+    }
+    .stats {
+      grid-column: 1 / -1;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-top: 55px;
+    }
+    .stats li {
+      gap: 12px;
+    }
+    .stat {
+      font-size: 44px;
+    }
+    .cap {
+      font-size: 15px;
+      font-weight: 200;
+      letter-spacing: -0.05em;
+      line-height: 1.15;
+    }
+  }
+
+  /* ---------- Desktop (1440 canvas, scaled below 1440) ---------- */
+  @media (width >= 1200px) {
+    .hero {
+      padding: 0;
+    }
+    .in {
+      --u: calc(100cqw / 1440);
+      display: block;
+      container-type: inline-size;
+      aspect-ratio: 1440 / 970;
+      padding: 0;
+    }
+    .in > * {
+      position: absolute;
+    }
+    .head {
+      left: calc(var(--u) * 22);
+      right: calc(var(--u) * 32);
+      top: calc(var(--u) * 132);
+      z-index: 6;
+      flex-wrap: nowrap;
+      justify-content: flex-start;
+      gap: calc(var(--u) * 42);
+    }
+    .label {
+      font-size: calc(var(--u) * 32);
+    }
+    /* the desktop frame keeps only the DOWNLOAD CV button below */
+    .dl {
+      display: none;
+    }
+    .disc {
+      margin-left: auto;
+      font-size: calc(var(--u) * 32);
+    }
+    .dot {
+      margin: 0 calc(var(--u) * 10);
+    }
+    .title {
+      left: calc(var(--u) * 14);
+      top: calc(var(--u) * 196);
+      margin: 0;
+      font-size: calc(var(--u) * 330);
+      line-height: 0.77;
+    }
+    .lead {
+      left: calc(var(--u) * 22);
+      top: calc(var(--u) * 490);
+      width: calc(var(--u) * 820);
+      margin: 0;
+      font-size: calc(var(--u) * 56);
+      font-weight: 200;
+      line-height: 1;
+    }
+    .portrait {
+      transform: none;
+      left: auto;
+      right: calc(var(--u) * 80);
+      top: calc(var(--u) * 200);
+      width: calc(var(--u) * 360);
+      height: calc(var(--u) * 490);
+      margin: 0;
+      border-radius: calc(var(--u) * 31);
+    }
+    .bio {
+      left: calc(var(--u) * 22);
+      top: calc(var(--u) * 702);
+      width: calc(var(--u) * 560);
+      margin: 0;
+      font-size: calc(var(--u) * 20);
+      letter-spacing: -0.04em;
+      line-height: 1.3;
+    }
+    .actions {
+      left: calc(var(--u) * 640);
+      top: calc(var(--u) * 706);
+      flex-direction: row;
+      gap: calc(var(--u) * 10);
+      margin: 0;
+    }
+    .btn {
+      height: auto;
+      padding: calc(var(--u) * 10);
+      border-radius: 5px;
+      font-size: calc(var(--u) * 20);
+      letter-spacing: -0.05em;
+    }
+    .btn--solid::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: conic-gradient(
+          var(--color-rv-accent) 25%,
+          transparent 0 50%,
+          var(--color-rv-accent) 0 75%,
+          transparent 0
+        )
+        0 0 / 4px 4px;
+      opacity: 0.35;
+      mask-image: linear-gradient(90deg, #000, transparent 70%);
+    }
+    .stats {
+      left: calc(var(--u) * 22);
+      right: calc(var(--u) * 22);
+      top: calc(var(--u) * 830);
+      display: flex;
+      gap: calc(var(--u) * 56);
+      margin: 0;
+      padding-top: calc(var(--u) * 26);
+    }
+    .stats li {
+      width: calc(var(--u) * 180);
+      gap: calc(var(--u) * 12);
+    }
+    .stat {
+      font-size: calc(var(--u) * 52);
+    }
+    .cap {
+      font-size: calc(var(--u) * 16);
+      font-weight: 200;
+      letter-spacing: -0.05em;
+      line-height: 1.1;
+    }
+  }
+
+  @keyframes about-rise {
+    from {
+      opacity: 0;
+      translate: 0 22px;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+</style>

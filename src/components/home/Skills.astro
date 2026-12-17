@@ -1,0 +1,385 @@
+---
+import { Image } from 'astro:assets';
+import pixelArt from '../../assets/home/pixel-art.png';
+import eyeSkyHome from '../../assets/home/eye-sky-home.webp';
+import eyeSkyMap from '../../assets/home/eye-sky-map.webp';
+
+/**
+ * Home "Skills" section (Doop frames rfX5pCtYvX / 5dLGCLW_Pl / IK9Yctz83V).
+ * The "Skill preview" card is drawn on a 375x290 artboard whose every size is a multiple of
+ * `--u` (= card width / 375, via container query units), so it scales with no duplicated markup.
+ */
+const skills = [
+  {
+    name: 'UI/UX Design',
+    detail: 'Research · Wireframes · Prototypes · Design systems',
+    on: true,
+  },
+  { name: 'Front-end Development', detail: 'Next.js · React · Tailwind CSS · TypeScript' },
+  {
+    name: 'Research & Testing',
+    detail: 'User interviews · Personas · Competitor review · Usability testing',
+  },
+  { name: 'Mentoring', detail: 'Figma workflows · Prototyping · Study club' },
+];
+---
+
+<section class="skills" data-doop-id="skills" aria-labelledby="skills-title">
+  <div class="dot-grid" aria-hidden="true"></div>
+  <div class="sk-inner">
+    <div class="sk-intro">
+      <Image
+        class="sk-art"
+        src={pixelArt}
+        alt=""
+        widths={[370, 580, 785]}
+        sizes="(min-width: 1200px) 370px, (min-width: 768px) 290px, 170px"
+        format="webp"
+        quality={90}
+        loading="lazy"
+        decoding="async"
+      />
+      <h2 id="skills-title" class="sk-lead">
+        I work across design and code, with a broad range of skills.
+      </h2>
+    </div>
+
+    <ul class="sk-list" aria-label="Skills">
+      {skills.map((skill) => (
+        <li class:list={['sk-row', { 'is-on': skill.on }]} tabindex="0">
+          {skill.name}
+          <small>{skill.detail}</small>
+        </li>
+      ))}
+    </ul>
+
+    <figure class="sk-preview" aria-label="Skill preview">
+      <div class="sk-board">
+        <p class="sk-wm">
+          Eye-<span>Sky</span>
+        </p>
+        <Image
+          class="sk-phone sk-phone--home"
+          src={eyeSkyHome}
+          alt="Eye-Sky app home screen on a phone"
+          widths={[300, 450, 600]}
+          sizes="(min-width: 1200px) 150px, (min-width: 768px) 282px, 140px"
+          format="webp"
+          quality={82}
+          loading="lazy"
+          decoding="async"
+        />
+        <Image
+          class="sk-phone sk-phone--map"
+          src={eyeSkyMap}
+          alt="Eye-Sky air quality map on a phone"
+          widths={[300, 450, 600]}
+          sizes="(min-width: 1200px) 152px, (min-width: 768px) 285px, 142px"
+          format="webp"
+          quality={82}
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .skills {
+    position: relative;
+    overflow: hidden;
+    padding: 44px 20px 56px;
+  }
+
+  .sk-inner {
+    position: relative;
+  }
+
+  /* ---- intro row (art + statement) ---- */
+  .sk-intro {
+    position: relative;
+    height: 180px;
+  }
+  .sk-art {
+    position: absolute;
+    right: -44px;
+    top: 0;
+    width: 170px;
+    height: auto;
+    image-rendering: pixelated;
+    pointer-events: none;
+  }
+  .sk-lead {
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: min(200px, calc(100% - 96px));
+    font-size: clamp(24px, 7.2vw, 28px);
+    font-weight: 250;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    color: var(--color-rv-text);
+  }
+
+  /* ---- skill list ---- */
+  .sk-list {
+    position: relative;
+    margin-top: 24px;
+    border-top: 1px solid rgb(20 67 114 / 12%);
+  }
+  .sk-row {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+    min-height: 76px;
+    padding: 16px 2px;
+    border-bottom: 1px solid rgb(20 67 114 / 12%);
+    font-size: 30px;
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.05em;
+    color: var(--color-rv-accent);
+    transition: font-weight 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .sk-row.is-on {
+    font-weight: 700;
+  }
+  .sk-row small {
+    font-family: var(--font-rv-mono);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    color: var(--color-rv-text);
+    opacity: 0.8;
+  }
+  .sk-row:is(:hover, :focus-visible) {
+    font-weight: 700;
+  }
+  /* While another row is hovered or focused, the default row relaxes. */
+  .sk-list:is(:hover, :has(:focus-visible)) .sk-row.is-on:not(:hover, :focus-visible) {
+    font-weight: 400;
+  }
+
+  /*
+   * With a pointer, a description shows only for the row under the cursor (or keyboard focus),
+   * fading in together with the bold name. The default row shows its description until another
+   * row takes over. Touch screens have no hover, so every description stays visible there.
+   */
+  @media (hover: hover) {
+    .sk-row small {
+      opacity: 0;
+      transform: translateX(-10px);
+      transition:
+        opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .sk-row.is-on small,
+    .sk-row:is(:hover, :focus-visible) small {
+      opacity: 0.8;
+      transform: none;
+    }
+    .sk-list:is(:hover, :has(:focus-visible)) .sk-row.is-on:not(:hover, :focus-visible) small {
+      opacity: 0;
+      transform: translateX(-10px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sk-row,
+    .sk-row small {
+      transition: none;
+    }
+  }
+
+  /* ---- skill preview card ---- */
+  .sk-preview {
+    container-type: inline-size;
+    position: relative;
+    width: 100%;
+    max-width: 704px;
+    aspect-ratio: 375 / 290;
+    margin-top: 32px;
+    border-radius: 14px;
+    overflow: hidden;
+    color: #fff;
+    background:
+      radial-gradient(
+        70% 62% at 0% 100%,
+        color-mix(in srgb, var(--color-rv-accent) 62%, #fff) 0%,
+        transparent 70%
+      ),
+      linear-gradient(
+        118deg,
+        var(--color-rv-accent) 0%,
+        color-mix(in srgb, var(--color-rv-accent) 45%, var(--color-rv-text)) 26%,
+        var(--color-rv-text) 52%,
+        var(--color-rv-night) 100%
+      );
+  }
+  .sk-board {
+    --u: calc(100cqw / 375);
+    --wm: 94;
+    --ph: 22;
+    position: absolute;
+    inset: 0;
+  }
+  .sk-wm {
+    position: absolute;
+    left: 0;
+    top: calc(16 * var(--u));
+    width: 100%;
+    padding-bottom: calc(22 * var(--u));
+    font-family: 'Inter Tight Variable', 'Inter Tight', sans-serif;
+    font-size: calc(var(--wm) * var(--u));
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    text-align: center;
+    white-space: nowrap;
+    color: transparent;
+    background: linear-gradient(180deg, #fff 10%, #b9d9fb 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+  }
+  .sk-wm span {
+    font-family: var(--font-serif);
+    font-size: 1.12em;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: 0;
+    background: linear-gradient(180deg, #cfe7ff 0%, #4f9fee 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+  }
+  .sk-phone {
+    position: absolute;
+    height: auto;
+  }
+  .sk-phone--home {
+    left: calc(70 * var(--u));
+    top: calc((96 + var(--ph)) * var(--u));
+    width: calc(150 * var(--u));
+    filter: drop-shadow(-4px 8px 10px rgb(5 8 14 / 45%));
+  }
+  .sk-phone--map {
+    left: calc(148 * var(--u));
+    top: calc((112 + var(--ph)) * var(--u));
+    width: calc(152 * var(--u));
+  }
+
+  /* ---- tablet 768-1199 ---- */
+  @media (width >= 768px) {
+    .skills {
+      min-height: 1380px;
+      padding: 0 0 56px;
+    }
+    .sk-intro {
+      height: 340px;
+    }
+    .sk-art {
+      left: -96px;
+      right: auto;
+      top: 56px;
+      width: 290px;
+    }
+    .sk-lead {
+      left: 39.6%;
+      right: var(--gutter);
+      top: 92px;
+      width: auto;
+      font-size: clamp(34px, 4.43vw, 48px);
+      font-weight: 200;
+    }
+    .sk-list {
+      margin: 0 var(--gutter);
+      border-top: 0;
+    }
+    .sk-row {
+      flex-direction: row;
+      justify-content: flex-start;
+      align-items: center;
+      gap: 28px;
+      min-height: 96px;
+      padding: 0 4px;
+      font-size: 40px;
+      line-height: 1;
+      /* the name keeps one line; a long description wraps beside it */
+      white-space: nowrap;
+    }
+    .sk-row small {
+      font-size: 10px;
+      line-height: 1.4;
+      white-space: normal;
+    }
+    .sk-preview {
+      margin: 56px var(--gutter) 0;
+      width: auto;
+      border-radius: 12px;
+    }
+    .sk-board {
+      --wm: 108;
+      --ph: 0;
+    }
+  }
+
+  /* ---- desktop >= 1200 ---- */
+  @media (width >= 1200px) {
+    .skills {
+      min-height: 880px;
+      padding: 0;
+    }
+    .sk-inner {
+      max-width: var(--page-max);
+      min-height: 880px;
+      margin-inline: auto;
+    }
+    .sk-intro {
+      display: contents;
+    }
+    .sk-art {
+      left: -160px;
+      top: 60px;
+      width: 370px;
+    }
+    .sk-lead {
+      left: 53.33%;
+      right: auto;
+      top: 92px;
+      width: min(640px, 46%);
+      font-size: clamp(32px, 2.78vw, 40px);
+    }
+    .sk-list {
+      position: absolute;
+      top: 380px;
+      left: 50%;
+      width: 100vw;
+      margin: 0 0 0 -50vw;
+      border-top: 0;
+    }
+    .sk-row {
+      min-height: 122px;
+      gap: 36px;
+      /* the right padding keeps descriptions clear of the preview card */
+      padding: 0 calc((100vw - min(100vw, var(--page-max))) / 2 + 474px) 0
+        calc((100vw - min(100vw, var(--page-max))) / 2 + 22px);
+      font-size: clamp(40px, 3.334vw, 48px);
+    }
+    .sk-row small {
+      font-size: 11px;
+    }
+    .sk-preview {
+      position: absolute;
+      top: 380px;
+      right: 75px;
+      width: 375px;
+      margin: 0;
+      border-radius: 6px;
+    }
+    .sk-board {
+      --wm: 108;
+    }
+  }
+</style>

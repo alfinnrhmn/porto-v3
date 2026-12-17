@@ -1,0 +1,66 @@
+---
+/**
+ * The grey paper-textured stage the Kayra screens sit on (no browser chrome). `id` keeps the SVG
+ * filter unique when two sheets are on the page. The grain is decoration (aria-hidden, no pointer events).
+ */
+interface Props {
+  id: string;
+  /** Desktop aspect ratio of the stage (width / height), e.g. 1376 / 1560. */
+  ratio: number;
+}
+
+const { id, ratio } = Astro.props;
+---
+
+<div class="sheet" style={`--ratio:${ratio}`}>
+  <svg class="grain" aria-hidden="true" focusable="false">
+    <filter id={id} x="0" y="0" width="100%" height="100%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency=".035"
+        numOctaves="5"
+        result="noise"
+      ></feTurbulence>
+      <feDiffuseLighting in="noise" lighting-color="white" surfaceScale="2.2">
+        <feDistantLight azimuth="45" elevation="62"></feDistantLight>
+      </feDiffuseLighting>
+    </filter>
+    <rect width="100%" height="100%" filter={`url(#${id})`}></rect>
+  </svg>
+  <slot />
+</div>
+
+<style>
+  .sheet {
+    position: relative;
+    width: min(1376px, 100% - 64px);
+    margin: 0 auto;
+    border-radius: 32px;
+    overflow: hidden;
+    background: var(--color-kayra-stone);
+    aspect-ratio: var(--ratio);
+  }
+  .grain {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.35;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+  }
+  @media (width < 1200px) {
+    .sheet {
+      aspect-ratio: auto;
+      padding: 36px 32px;
+      border-radius: 28px;
+    }
+  }
+  @media (width < 768px) {
+    .sheet {
+      width: 100%;
+      padding: 28px 20px 26px;
+    }
+  }
+</style>

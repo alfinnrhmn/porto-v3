@@ -1,0 +1,283 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import draftsPhone from '../../../assets/projects/eye-sky/drafts-phone.webp';
+import { readStory } from './story';
+
+/**
+ * "The Drafts": night section with the giant 28, a tilted phone and the rounds summary.
+ * Doop frames fpMI8JrsAi (1440 x 900), PDxSIz3R04 (768 x 1140), _IyUQbonXK (flow).
+ */
+interface Props {
+  entry: CollectionEntry<'projects'>;
+}
+
+const { entry } = Astro.props;
+const { draftsTitle, draftsFigure, draftsLabel, draftsSummary, draftsStages } = readStory(entry);
+---
+
+<section class="drafts" data-doop-id="eye-process" aria-labelledby="eye-drafts-title">
+  <div class="dot-grid" aria-hidden="true"></div>
+  <div class="stage">
+    <div class="fade" aria-hidden="true"></div>
+    <h2 id="eye-drafts-title">{draftsTitle}</h2>
+    <div class="numeral">
+      <p class="figure" data-no-motion>
+        {draftsFigure}
+      </p>
+      <Image
+        class="phone"
+        src={draftsPhone}
+        alt="Eye-Sky home screen on a tilted phone: weather, air index, noise, traffic and a neighbor's road report"
+        widths={[200, 400, 504, 800, 1008]}
+        sizes="(min-width: 1440px) 504px, (min-width: 1024px) 35vw, (min-width: 768px) 53vw, 196px"
+        format="webp"
+        quality={80}
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+    <span class="rule short" aria-hidden="true"></span>
+    <span class="rule full" aria-hidden="true"></span>
+    <p class="label">{draftsLabel}</p>
+    <div class="summary">
+      <p>{draftsSummary}</p>
+      <ul>
+        {draftsStages.map((stage) => (
+          <li>{stage}</li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Mobile: a column (Doop _IyUQbonXK) */
+  .drafts {
+    position: relative;
+    margin-top: 72px;
+    padding: 48px 20px 52px;
+    overflow: hidden;
+    border-radius: 0 0 44px 44px;
+    background: var(--color-rv-night);
+    color: var(--color-rv-white);
+  }
+  .drafts .dot-grid {
+    background-image: radial-gradient(circle, rgb(255 255 255 / 26%) 1.1px, transparent 1.4px);
+  }
+  .stage {
+    position: relative;
+  }
+  .fade {
+    display: none;
+  }
+  h2 {
+    position: relative;
+    font-size: min(66px, 16.9vw);
+    font-weight: 500;
+    letter-spacing: -0.05em;
+    line-height: 0.8;
+    white-space: nowrap;
+  }
+  .numeral {
+    position: relative;
+    height: 320px;
+    margin-top: 28px;
+  }
+  .figure {
+    position: absolute;
+    left: 0;
+    top: 48px;
+    font-family: var(--font-rv-sans);
+    font-size: 132px;
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    line-height: 1;
+    color: var(--color-rv-accent);
+  }
+  .phone {
+    position: absolute;
+    right: -6px;
+    top: 0;
+    width: 196px;
+    height: auto;
+    filter: drop-shadow(0 20px 40px rgb(0 0 0 / 60%));
+  }
+  .rule {
+    position: relative;
+    display: block;
+    height: 1px;
+  }
+  .rule.short {
+    width: 110px;
+    margin-top: 24px;
+    background: rgb(255 255 255 / 40%);
+  }
+  .rule.full {
+    background: rgb(255 255 255 / 14%);
+  }
+  .label {
+    position: relative;
+    margin-top: 22px;
+    font-family: var(--font-rv-sans);
+    font-size: 20px;
+    letter-spacing: -0.05em;
+    line-height: 1;
+  }
+  .summary {
+    position: relative;
+    margin-top: 18px;
+  }
+  .summary p {
+    font-size: 17px;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1.4;
+  }
+  .summary ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    margin-top: 22px;
+    font-size: 20px;
+    font-weight: 200;
+    letter-spacing: -0.04em;
+    color: rgb(255 255 255 / 70%);
+  }
+
+  /* Tablet portrait: 768 x 1140, scaled with the stage */
+  @media (width >= 768px) {
+    .drafts {
+      margin-top: 96px;
+      padding: 0;
+      border-radius: 0;
+    }
+    .stage {
+      max-width: 880px;
+      margin: 0 auto;
+      aspect-ratio: 768 / 1140;
+      container-type: inline-size;
+    }
+    .fade {
+      display: block;
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, #05080e 30%, rgb(5 8 14 / 0%) 100%);
+    }
+    h2 {
+      position: absolute;
+      left: 3.646%;
+      top: 4.21%;
+      font-size: 16.146cqw;
+    }
+    .numeral {
+      position: static;
+      height: auto;
+      margin: 0;
+    }
+    .figure {
+      left: 3.646%;
+      top: 26.3%;
+      font-size: 27.34cqw;
+    }
+    .phone {
+      left: 39.06%;
+      right: auto;
+      top: 16.67%;
+      width: 53.39%;
+      filter: drop-shadow(0 30px 60px rgb(0 0 0 / 60%));
+    }
+    .rule {
+      position: absolute;
+    }
+    .rule.short {
+      left: 4.167%;
+      width: 20.83%;
+      top: 76.14%;
+      margin: 0;
+    }
+    .rule.full {
+      left: 4.167%;
+      right: 4.167%;
+      top: 76.23%;
+    }
+    .label {
+      position: absolute;
+      left: 4.167%;
+      top: 78.25%;
+      margin: 0;
+      font-size: max(16px, 2.604cqw);
+    }
+    .summary {
+      position: absolute;
+      left: 4.167%;
+      top: 82.8%;
+      width: 78.125%;
+      margin: 0;
+    }
+    .summary p {
+      font-size: max(15px, 2.344cqw);
+      letter-spacing: -0.04em;
+      line-height: 1.35;
+    }
+    .summary ul {
+      font-size: max(16px, 2.604cqw);
+    }
+  }
+
+  /* Desktop: 1440 x 900 */
+  @media (width >= 1024px) {
+    .drafts {
+      margin-top: 140px;
+    }
+    .stage {
+      max-width: 1440px;
+      aspect-ratio: 1440 / 900;
+    }
+    .fade {
+      background: linear-gradient(90deg, #05080e 38.9%, rgb(5 8 14 / 0%) 69.4%);
+    }
+    h2 {
+      left: 2.222%;
+      top: 5.78%;
+      font-size: 15.556cqw;
+    }
+    .figure {
+      left: 2.222%;
+      top: 36.67%;
+      font-size: 16.667cqw;
+    }
+    .phone {
+      left: 25.69%;
+      top: 27.78%;
+      width: 35%;
+    }
+    .rule.short {
+      left: 1.389%;
+      width: 15.97%;
+      top: 66.67%;
+    }
+    .rule.full {
+      left: 1.389%;
+      right: 1.389%;
+      top: 66.78%;
+    }
+    .label {
+      left: 2.222%;
+      top: 68.44%;
+      font-size: max(16px, 1.667cqw);
+    }
+    .summary {
+      left: 61.46%;
+      top: 68.44%;
+      width: 37.5%;
+    }
+    .summary p {
+      font-size: max(14px, 1.111cqw);
+      line-height: 1.3;
+    }
+    .summary ul {
+      font-size: max(16px, 1.389cqw);
+    }
+  }
+</style>

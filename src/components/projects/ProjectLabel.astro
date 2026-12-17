@@ -1,0 +1,27 @@
+---
+/** Right side of a project hero's top bar, like the case studies: "Eye-Sky · Project 1 of 5". */
+interface Props {
+  name: string;
+  position: number;
+  total: number;
+}
+
+const { name, position, total } = Astro.props;
+---
+
+<p class="project-label" data-doop-name="Project label">
+  {name} · Project {position} of {total}
+</p>
+
+<style>
+  .project-label {
+    margin-left: auto;
+    font-family: var(--font-rv-sans);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    line-height: 1;
+    text-align: right;
+    text-transform: uppercase;
+  }
+</style>

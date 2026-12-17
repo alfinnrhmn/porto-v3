@@ -1,0 +1,71 @@
+/* Design tokens exported from Doop canvas aOQX_ZqO4C (default theme). Source of truth: Doop. */
+:root {
+  /* Portfolio palette */
+  --color-rv-text: #144372;
+  --color-rv-accent: #2d87e4;
+  --color-rv-wash: #ecf6ff;
+  --color-rv-white: #ffffff;
+  --color-rv-lime: #d6f500;
+  --color-rv-ink: #080808;
+  --color-rv-deep: #0c2a4d;
+  --color-rv-glow: #bfe3ff;
+  --color-rv-night: #05080e;
+
+  /* Per-project palettes */
+  --color-kosu-yellow: #ffd600;
+  --color-kosu-ink: #2b2b2b;
+  --color-kosu-pink: #ff1f86;
+  --color-outsole-ink: #0f172a;
+  --color-outsole-wash: #f0f4fa;
+  --color-outsole-purple: #a21fe0;
+  --color-arunika-bark: #2b2522;
+  --color-arunika-sand: #e9e0d3;
+  --color-stokpa-deep: #06312b;
+  --color-stokpa-teal: #14a08a;
+  --color-stokpa-mint: #dff3ee;
+  --color-taxwell-navy: #050e30;
+  --color-taxwell-blue: #132a7a;
+  --color-taxwell-wash: #f2f4f9;
+  --color-sorean-red: #c8282f;
+  --color-sorean-blue: #1d3fd6;
+  --color-sorean-cream: #fbeaea;
+  --color-kayra-paper: #faf7f4;
+  --color-kayra-walnut: #4a3a34;
+  --color-kayra-stone: #dedcd9;
+  --color-tripova-lake: #1f8a80;
+  --color-tripova-deep: #0e2f33;
+  --color-tripova-sand: #f1ece3;
+
+  /* Shape and spacing */
+  --radius-chip: 8px;
+  --radius-card: 24px;
+  --radius-pill: 999px;
+  --spacing-xs: 8px;
+  --spacing-sm: 16px;
+  --spacing-md: 24px;
+  --spacing-lg: 48px;
+  --spacing-xl: 96px;
+
+  /* Type */
+  --font-sans: 'Inter Tight Variable', 'Inter Tight', sans-serif;
+  --font-serif: 'Instrument Serif', serif;
+  --font-rv-grotesk:
+    'Bricolage Grotesque Variable', 'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif;
+  --font-rv-sans: '42dot Sans Variable', '42dot Sans', 'Helvetica Neue', Arial, sans-serif;
+  --font-rv-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  /* Layout (PRD section 6): desktop >= 1200, tablet 768-1199, mobile < 768 */
+  --page-max: 1440px;
+  --gutter: 20px;
+}
+
+@media (width >= 768px) {
+  :root {
+    --gutter: 32px;
+  }
+}
+@media (width >= 1200px) {
+  :root {
+    --gutter: 80px;
+  }
+}

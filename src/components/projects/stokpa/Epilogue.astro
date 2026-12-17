@@ -1,0 +1,47 @@
+---
+interface Props {
+  epilogue: { eyebrow: string; title: string; paragraphs: string[] };
+  stats: { value: string; label: string }[];
+  tags: string[];
+}
+
+const { epilogue, stats, tags } = Astro.props;
+---
+
+<section
+  class="sk-outcome"
+  data-doop-id="p4-outcome"
+  data-doop-name="Epilogue"
+  aria-labelledby="sk-epilogue"
+>
+  <div class="sk-outcome-inner">
+    <div class="sk-queue sk-queue-done" aria-hidden="true">
+      <i></i>
+      <i></i>
+      <i></i>
+      <i></i>
+      <i></i>
+      <i></i>
+    </div>
+    <p class="sk-mono sk-lbl">{epilogue.eyebrow}</p>
+    <h2 id="sk-epilogue" data-doop-name="Epilogue · headline">
+      {epilogue.title}
+    </h2>
+    {epilogue.paragraphs.map((p) => (
+      <p class="sk-body sk-outcome-text">{p}</p>
+    ))}
+    <ul class="sk-stats" data-doop-name="Stats">
+      {stats.map((stat) => (
+        <li>
+          <p class="sk-num">{stat.value}</p>
+          <p class="sk-stat-label">{stat.label}</p>
+        </li>
+      ))}
+    </ul>
+    <ul class="sk-tags" data-doop-name="Project tags">
+      {tags.map((tag) => (
+        <li class="sk-chip">{tag}</li>
+      ))}
+    </ul>
+  </div>
+</section>

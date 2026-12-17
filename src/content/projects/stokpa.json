@@ -1,0 +1,276 @@
+{
+  "title": "Stokpa",
+  "heroTitle": "Six in line, one cashier, low on milk.",
+  "summary": "A cashier screen for small outlets: browse the catalog, build an order and take payment on one screen.",
+  "role": "Cashier app",
+  "year": 2026,
+  "tags": ["Cashier app"],
+  "cover": "../../assets/home/cover-stokpa.jpg",
+  "coverAlt": "Stokpa cashier app mockup",
+  "next": "eye-sky",
+  "order": 5,
+  "eyebrow": "Stokpa · POS and mini ERP · 2026",
+  "heroPhotoAlt": "Stokpa cashier app on a laptop",
+  "headlineAccent": "low on milk.",
+  "author": { "name": "Alfin Rahman", "role": "UI/UX Designer" },
+  "facts": [
+    { "label": "Role", "value": "UI/UX designer" },
+    { "label": "Year", "value": "2026" },
+    { "label": "Products", "value": "POS app + web ERP" },
+    { "label": "Tools", "value": "Figma" }
+  ],
+  "lead": "The shift has just opened, and the line at the small coffee shop is already six people deep.",
+  "prologue": {
+    "eyebrow": "Prologue — Monday, 14 December, 15.55",
+    "paragraphs": [
+      "There is one cashier. Somebody wants to know if there is still enough milk for a latte, and somebody behind them is checking the time. And later, somebody who was never at the counter will want to know what that latte cost to make.",
+      "Stokpa answers both. The **POS** serves the line. The **ERP** runs the back office. The screens below come from the running build, filled with demo coffee shop data."
+    ]
+  },
+  "chapters": [
+    {
+      "id": "before-the-first-order",
+      "part": "pos",
+      "eyebrow": "At the counter · Chapter one",
+      "title": "Before the first\n“hello”.",
+      "paragraphs": [
+        "The worst moment to find out the register is offline is with someone already ordering. So the screen reports on itself first, and only then asks what to sell."
+      ],
+      "queue": { "label": "6 waiting", "first": "waiting" },
+      "screens": [
+        {
+          "image": "posCatalog",
+          "alt": "Stokpa POS cashier screen with the product catalog and an empty order",
+          "caption": "Fig. 01 — The cashier screen as the shift opens",
+          "notes": [
+            {
+              "label": "At the top · Ready first",
+              "text": "Outlet, date, shift time and connection sit in plain sight."
+            },
+            {
+              "label": "In the middle · Two ways in",
+              "text": "Type a name or SKU, or tap one of the categories."
+            },
+            {
+              "label": "Above the cards · Said up front",
+              "text": "The estimate is not a reservation, and the screen says so."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "one-latte",
+      "part": "pos",
+      "eyebrow": "At the counter · Chapter two",
+      "title": "“One latte,\nplease.”",
+      "paragraphs": [
+        "Then a cappuccino, then a croissant. Each tap lands in the order on the right, while the catalog stays where it was."
+      ],
+      "queue": { "label": "1 at the counter", "first": "now" },
+      "screens": [
+        {
+          "image": "posOrder",
+          "alt": "Stokpa POS cashier screen with a latte, a cappuccino and a croissant in the order, total Rp 87.000",
+          "caption": "Fig. 02 — Three items in the order, Rp 87.000",
+          "notes": [
+            {
+              "label": "Cafe Latte card · About 9 left",
+              "text": "Photo, price and what is left, in one place. Matcha Latte says 9 too. Hold that thought."
+            },
+            {
+              "label": "Chocolate Latte card · Habis",
+              "text": "Sold out dims and says so. The reason waits in the back office."
+            },
+            {
+              "label": "Right panel · The order",
+              "text": "Dine in, take away or delivery, a customer name, and a note on each item."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-same-milk",
+      "part": "pos",
+      "eyebrow": "Chapter three — the twist",
+      "title": "Every latte drinks\nfrom the same milk.",
+      "paragraphs": [
+        "Where does “9” come from? Not from a count of lattes. The ERP keeps a recipe for each drink and a balance for each ingredient, and the counter shows what the two allow."
+      ],
+      "calculation": [
+        { "value": "1.620 ml", "label": "Fresh milk on the shelf" },
+        { "value": "180 ml", "label": "In one Cafe Latte" },
+        { "value": "9", "label": "Estimasi 9 unit" }
+      ],
+      "screens": [
+        {
+          "image": "erpRecipe",
+          "alt": "Stokpa ERP recipe screen for Cafe Latte with its three ingredients, cost and margin",
+          "caption": "Fig. 03 — The Cafe Latte recipe in the ERP",
+          "notes": [
+            {
+              "label": "Top left · One drink",
+              "text": "Pick the menu item the recipe belongs to: Cafe Latte, sold at Rp 32.000."
+            },
+            {
+              "label": "Bottom left · What goes in",
+              "text": "18 g of coffee beans, one cup and lid, 180 ml of fresh milk."
+            },
+            {
+              "label": "Right · What it earns",
+              "text": "Rp 8.200 of ingredients, Rp 23.800 gross profit, a 74.4% margin."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "here-or-to-go",
+      "part": "pos",
+      "eyebrow": "At the counter · Chapter four",
+      "title": "“Here or to go?”\nThen, pay.",
+      "paragraphs": [
+        "To go. One button carries the order to its own screen, where nothing competes with the total."
+      ],
+      "queue": { "label": "Paying · 5 waiting", "first": "now" },
+      "screens": [
+        {
+          "image": "posPayment",
+          "alt": "Stokpa POS payment screen with the order summary, cash, QRIS and transfer, quick amounts and a keypad",
+          "caption": "Fig. 04 — Payment for the same order",
+          "notes": [
+            {
+              "label": "Left · Read it back",
+              "text": "Every item and the total, so the cashier can repeat the order to the customer."
+            },
+            {
+              "label": "Top right · Three ways to pay",
+              "text": "Cash, QRIS or bank transfer."
+            },
+            {
+              "label": "Right · Change in view",
+              "text": "Quick amounts and a large keypad, with the change beside what was received."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-cup-leaves-a-trace",
+      "part": "erp",
+      "eyebrow": "Behind the counter · Chapter five",
+      "title": "The cup leaves\na trace.",
+      "paragraphs": [
+        "Nobody types in what was used. A paid sale takes its ingredients off the shelf by recipe: 18 g of beans, one cup, 5 g of matcha, each line logged as a POS sale with its time and balance."
+      ],
+      "screens": [
+        {
+          "image": "erpMovements",
+          "alt": "Stokpa ERP stock movement table with ten ingredient deductions from POS sales",
+          "caption": "Fig. 05 — Stock movements, newest first",
+          "notes": [
+            {
+              "label": "Jenis Mutasi · Why it moved",
+              "text": "“POS Sale” marks what left because something was sold."
+            },
+            {
+              "label": "Perubahan · How much left",
+              "text": "The quantity taken, in red, in grams, millilitres or pieces."
+            },
+            {
+              "label": "Saldo Akhir · What remains",
+              "text": "The balance after that movement, with who made the sale."
+            }
+          ]
+        },
+        {
+          "image": "erpSaleDetail",
+          "alt": "Stokpa ERP sales screen with the detail of one paid sale, total Rp 58.000 in cash",
+          "caption": "Fig. 06 — One sale, opened from the sales list",
+          "notes": [
+            {
+              "label": "Top · When and who",
+              "text": "Time, outlet, cashier, shift and order type."
+            },
+            {
+              "label": "Middle · What was sold",
+              "text": "A cappuccino and a Kopi Susu Aren with less sugar, Rp 58.000."
+            },
+            {
+              "label": "Bottom · How it was paid",
+              "text": "Rp 60.000 received in cash, Rp 2.000 change."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-owner-reads-the-day",
+      "part": "erp",
+      "eyebrow": "Behind the counter · Chapter six",
+      "title": "The office\nknows why.",
+      "paragraphs": [
+        "And here is why the chocolate latte said “Habis”. One item is in red: chocolate powder, 0 g. The counter showed the result, the office shows the cause."
+      ],
+      "screens": [
+        {
+          "image": "erpStockBalance",
+          "alt": "Stokpa ERP stock balance with all eight ingredients, seven safe and chocolate powder critical",
+          "caption": "Fig. 07 — All eight ingredients and their balance",
+          "notes": [
+            {
+              "label": "Top cards · At a glance",
+              "text": "Eight items: seven safe, none running low, one empty."
+            },
+            {
+              "label": "Susu Segar row · The 9",
+              "text": "1.620 ml of fresh milk, the number behind the latte estimate."
+            },
+            {
+              "label": "Last row · The “Habis”",
+              "text": "Chocolate powder at 0 g against a minimum of 100 g."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "interlude": {
+    "eyebrow": "Meanwhile, behind the counter",
+    "title": "The register is only\nhalf of Stokpa.",
+    "paragraph": "Stokpa ERP is the web app where the owner and manager run the business. It and the POS talk to one shared service, so a sale at the counter and a stock balance in the office are the same record seen from two sides.",
+    "systems": [
+      {
+        "eyebrow": "For the cashier",
+        "title": "Stokpa POS",
+        "text": "Catalog with stock estimates, orders, payment, sales history and shifts. Runs on Android and the web."
+      },
+      {
+        "eyebrow": "One source of truth",
+        "title": "Shared service",
+        "text": "One Go backend and PostgreSQL database behind both apps: products, recipes, stock, sales and users."
+      },
+      {
+        "eyebrow": "For the owner and manager",
+        "title": "Stokpa ERP",
+        "text": "Products, inventory and recipes, sales, accounting, staff attendance and outlets, in the browser."
+      }
+    ]
+  },
+  "epilogue": {
+    "eyebrow": "Epilogue",
+    "title": "And the queue moves.",
+    "paragraphs": [
+      "The sixth cup is called and the counter goes quiet. The cashier never guessed at the milk, and the owner can see what is left without asking the cashier a thing."
+    ]
+  },
+  "outcomeStats": [
+    { "value": "2", "label": "apps: one for the counter, one for the back office" },
+    { "value": "1", "label": "shared record of every sale and every gram" },
+    { "value": "3", "label": "ways to pay: cash, QRIS, transfer" }
+  ],
+  "outcomeTags": ["Point of sale", "Mini ERP", "Recipes and stock", "Figma"],
+  "nextLabel": "Back to the start · 01 — 05",
+  "nextTeaser": "Shoes on, door open: is it okay to walk today?"
+}

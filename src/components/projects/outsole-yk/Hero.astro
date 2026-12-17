@@ -1,0 +1,468 @@
+---
+import ProjectLabel from '../ProjectLabel.astro';
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import alfin from '../../../assets/home/alfin.webp';
+import laptop from '../../../assets/home/cover-outsole-yk.jpg';
+import { readStory } from './story';
+
+/**
+ * Outsole.yk hero: the headline is one block at the top left and the laptop photo sits at the right
+ * (never around the text). Doop frames 5ULpkgNMIH (1440), n__vEwWkUg (768), RIFZo5ZzHV (390).
+ * From 768 the hero is a poster drawn in a stage with a fixed aspect ratio, sized in shares of the
+ * stage width; on mobile it is a column.
+ */
+interface Props {
+  entry: CollectionEntry<'projects'>;
+  position: number;
+  total: number;
+}
+
+const { entry, position, total } = Astro.props;
+const { heroTitleLines, heroHighlight, heroEyebrow, heroSubtitle } = readStory(entry);
+---
+
+<section class="hero oy-hero" data-doop-id="p1-hero" data-hero>
+  <div class="photo">
+    <Image
+      src={laptop}
+      alt="Outsole.yk website on a laptop"
+      widths={[560, 900, 1160, 1600, 2000]}
+      sizes="(min-width: 1440px) 1160px, (min-width: 1024px) 80vw, (min-width: 768px) 117vw, 144vw"
+      format="webp"
+      quality={80}
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+    />
+    <div class="fade-top" aria-hidden="true"></div>
+  </div>
+  <div class="fade-bottom" aria-hidden="true"></div>
+
+  <div class="stage">
+    <div class="fade-left" aria-hidden="true"></div>
+    <header class="bar">
+      <a class="all" href="/works">
+        <span aria-hidden="true">←</span> All works
+      </a>
+      <ProjectLabel name={entry.data.title} {position} {total} />
+    </header>
+
+    <p class="eyebrow">{heroEyebrow}</p>
+    <h1>
+      {heroTitleLines.map((line) => (
+        <>
+          {line} <br />
+        </>
+      ))}
+      <span class="sel">
+        <span class="box" aria-hidden="true">
+          <i class="handle tl"></i>
+          <i class="handle tr"></i>
+          <i class="handle bl"></i>
+          <i class="handle br"></i>
+        </span>
+        <span class="italic">{heroHighlight}</span>
+      </span>
+    </h1>
+
+    <p class="subtitle">{heroSubtitle}</p>
+
+    <div class="author">
+      <Image
+        src={alfin}
+        alt=""
+        width={88}
+        height={88}
+        densities={[1, 2]}
+        format="webp"
+        quality={75}
+        loading="eager"
+        decoding="async"
+      />
+      <p>
+        <b>Alfin Rahman</b>
+        <span>UI/UX Designer</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* the shared nav sits above the white fade and the photo */
+  :global(body:has(.oy-hero) header.top) {
+    z-index: 5;
+  }
+  /* ---- Mobile (< 768): a column, the photo cropped under the text (Doop RIFZo5ZzHV) ---- */
+  .hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--color-rv-white);
+  }
+  .stage {
+    display: contents;
+  }
+  .sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .bar,
+  .eyebrow,
+  h1,
+  .subtitle {
+    margin-inline: 20px;
+  }
+  .bar {
+    order: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 96px;
+    line-height: 1;
+    letter-spacing: -0.05em;
+  }
+  .all {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-block: -14px;
+    font-size: 16px;
+  }
+  .all span {
+    margin-right: 6px;
+  }
+  .eyebrow {
+    order: 2;
+    margin-top: 40px;
+    font-family: var(--font-rv-mono);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--color-rv-accent) 78%, var(--color-rv-text));
+  }
+  h1 {
+    order: 3;
+    margin-top: 18px;
+    font-family: var(--font-sans);
+    font-size: min(76px, 19.49vw);
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.04em;
+    white-space: nowrap;
+  }
+  .sel {
+    position: relative;
+    display: inline-block;
+    margin-top: 0.105em;
+    padding: 0 0.158em 0 0.079em;
+  }
+  .box {
+    position: absolute;
+    inset: 0;
+    border: 1.5px solid var(--color-rv-accent);
+    border-radius: 2px;
+    background: color-mix(in srgb, var(--color-rv-accent) 12%, transparent);
+  }
+  .handle {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: var(--color-rv-white);
+    border: 1.5px solid var(--color-rv-accent);
+    border-radius: 2px;
+  }
+  .tl {
+    left: -5px;
+    top: -5px;
+  }
+  .tr {
+    right: -5px;
+    top: -5px;
+  }
+  .bl {
+    left: -5px;
+    bottom: -5px;
+  }
+  .br {
+    right: -5px;
+    bottom: -5px;
+  }
+  .italic {
+    position: relative;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.12em;
+    letter-spacing: 0;
+    color: var(--color-rv-accent);
+  }
+  .subtitle {
+    order: 4;
+    max-width: 340px;
+    margin-top: 28px;
+    font-size: 17px;
+    font-weight: 300;
+    letter-spacing: -0.03em;
+    line-height: 1.5;
+    text-wrap: balance;
+  }
+
+  .photo {
+    order: 5;
+    position: relative;
+    aspect-ratio: 390 / 316;
+    margin-top: 16px;
+    overflow: hidden;
+  }
+  .photo img {
+    position: absolute;
+    left: -22.31%;
+    top: -18.99%;
+    width: 143.59%;
+    max-width: none;
+    height: auto;
+  }
+  .fade-top {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 28.5%;
+    background: linear-gradient(180deg, var(--color-rv-white) 0%, rgb(255 255 255 / 0%) 100%);
+  }
+  .fade-bottom {
+    display: none;
+  }
+  .photo::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 41.1%;
+    background: linear-gradient(
+      0deg,
+      var(--color-rv-white) 0%,
+      var(--color-rv-white) 18%,
+      rgb(255 255 255 / 0%) 100%
+    );
+  }
+  .fade-left {
+    display: none;
+  }
+  .author {
+    order: 6;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: -30px 20px 0;
+    padding-bottom: 40px;
+    line-height: 1.2;
+  }
+  .author img {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  .author b {
+    display: block;
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: -0.04em;
+  }
+  .author span {
+    display: block;
+    font-size: 14px;
+    font-weight: 300;
+    letter-spacing: -0.04em;
+  }
+
+  /* entrance of the hero text, as in the frame (switched off by the global reduced-motion rule) */
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(22px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .eyebrow,
+  h1 {
+    animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .eyebrow {
+    animation-delay: 0.05s;
+  }
+  h1 {
+    animation-delay: 0.1s;
+  }
+
+  /* ---- Tablet portrait (768-1023): poster 768 x 1200 (Doop n__vEwWkUg) ---- */
+  @media (width >= 768px) {
+    .hero {
+      display: block;
+    }
+    .stage {
+      display: block;
+      position: relative;
+      width: 100%;
+      aspect-ratio: 768 / 1200;
+      container-type: inline-size;
+    }
+    .photo {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 57.5%;
+      bottom: 0;
+      aspect-ratio: auto;
+      margin: 0;
+    }
+    .photo img {
+      left: -9.11%;
+      top: -19.6%;
+      width: 117.19%;
+    }
+    .fade-top {
+      height: 27.45%;
+    }
+    .photo::after {
+      height: 39.2%;
+    }
+    .stage > * {
+      position: absolute;
+      margin: 0;
+    }
+    .bar {
+      left: 32px;
+      right: 32px;
+      top: 9.33%;
+      gap: 3.65cqw;
+      z-index: 2;
+    }
+    .all {
+      min-height: 0;
+      margin-block: 0;
+      font-size: max(15px, 2.344cqw);
+    }
+    .eyebrow {
+      left: 4.167%;
+      top: 16.33%;
+      font-size: max(11px, 1.563cqw);
+    }
+    h1 {
+      left: 3.646%;
+      top: 19.33%;
+      font-size: 13.02cqw;
+    }
+    .sel {
+      margin-top: 0.08em;
+      padding: 0 0.14em 0 0.06em;
+    }
+    .subtitle {
+      left: 4.167%;
+      top: 49.17%;
+      width: 59.9%;
+      max-width: none;
+      font-size: max(16px, 2.474cqw);
+    }
+    .author {
+      left: 4.167%;
+      bottom: 2.33%;
+      padding: 0;
+    }
+  }
+
+  /* ---- Desktop poster (>= 1024): 1440 x 900 (Doop 5ULpkgNMIH), scaled with the stage ---- */
+  @media (width >= 1024px) {
+    .stage {
+      max-width: 1440px;
+      margin: 0 auto;
+      aspect-ratio: 1440 / 900;
+    }
+    /* the laptop photo runs to the page edge, whatever the width */
+    .photo {
+      left: max(28.33%, calc(50% - 312px));
+      top: 0;
+      right: 0;
+      bottom: 0;
+    }
+    .photo img {
+      left: 0;
+      top: 0;
+      width: min(112.4%, max(1160px, 100%));
+    }
+    .fade-top,
+    .photo::after {
+      display: none;
+    }
+    .fade-bottom {
+      display: block;
+      position: absolute;
+      inset: auto 0 0;
+      height: 26.67%;
+      background: linear-gradient(
+        0deg,
+        var(--color-rv-white) 0%,
+        var(--color-rv-white) 14%,
+        rgb(255 255 255 / 0%) 100%
+      );
+    }
+    .fade-left {
+      display: block;
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 48.61%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        var(--color-rv-white) 0,
+        var(--color-rv-white) 59.3%,
+        rgb(255 255 255 / 0%) 84.3%
+      );
+    }
+    .bar {
+      left: 32px;
+      right: 32px;
+      top: max(100px, 14.67%);
+      gap: 2.92cqw;
+    }
+    .all {
+      font-size: max(15px, 1.389cqw);
+    }
+    .eyebrow {
+      left: 2.222%;
+      top: 25.33%;
+      font-size: max(11px, 0.833cqw);
+    }
+    h1 {
+      left: 1.806%;
+      top: 29.33%;
+      font-size: 7.5cqw;
+    }
+    .sel {
+      margin-top: 0.074em;
+      padding: 0 0.167em 0 0.074em;
+    }
+    .subtitle {
+      left: 2.222%;
+      top: 74.22%;
+      width: 30.56%;
+      font-size: max(15px, 1.389cqw);
+    }
+    .author {
+      left: 2.222%;
+      bottom: 4.89%;
+    }
+  }
+</style>

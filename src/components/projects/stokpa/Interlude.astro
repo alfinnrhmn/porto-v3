@@ -1,0 +1,46 @@
+---
+interface Props {
+  interlude: {
+    eyebrow: string;
+    title: string;
+    paragraph: string;
+    systems: { eyebrow: string; title: string; text: string }[];
+  };
+}
+
+const { interlude } = Astro.props;
+const lines = interlude.title.split('\n');
+---
+
+<section
+  class="sk-interlude"
+  data-doop-name="Interlude · one system two apps"
+  aria-labelledby="sk-interlude"
+>
+  <div class="sk-interlude-inner">
+    <p class="sk-mono sk-interlude-eyebrow">{interlude.eyebrow}</p>
+    <h2 id="sk-interlude" data-doop-name="Interlude · headline">
+      {lines.map((line, i) => (
+        <>
+          {i > 0 && <br />}
+          {i < lines.length - 1 ? `${line} ` : line}
+        </>
+      ))}
+    </h2>
+    <p class="sk-interlude-text" data-doop-name="Interlude · explanation">
+      {interlude.paragraph}
+    </p>
+    <ul class="sk-systems" data-doop-name="Ecosystem diagram">
+      {interlude.systems.map((system, i) => (
+        <>
+          {i > 0 && <li class="sk-link" aria-hidden="true"></li>}
+          <li class:list={['sk-sys', { 'sk-sys-core': i === 1 }]}>
+            <p class="sk-mono">{system.eyebrow}</p>
+            <h3>{system.title}</h3>
+            <p>{system.text}</p>
+          </li>
+        </>
+      ))}
+    </ul>
+  </div>
+</section>

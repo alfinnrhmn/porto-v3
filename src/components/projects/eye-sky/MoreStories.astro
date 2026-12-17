@@ -1,0 +1,220 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import { detailHref } from '../../../lib/detail';
+
+/**
+ * "More stories": the other four projects as cards, starting with the one that follows the current
+ * page in the chain (Doop frames fpMI8JrsAi, PDxSIz3R04, _IyUQbonXK). Reusable by the other project pages.
+ */
+interface Props {
+  /** Slug of the page this sits on; it is left out of the list. */
+  current: string;
+  /** Prefix for the section id and heading id when a page needs unique ones. */
+  id?: string;
+}
+
+const { current, id = 'eye-more' } = Astro.props;
+
+/** Card sub-lines as the frames print them (the card's own caption, not the page summary). */
+const captions: Record<string, string> = {
+  'eye-sky': 'Smart city app',
+  'outsole-yk': 'Shoe care & repair website',
+  arunika: 'Open trip & private trip website',
+  kosu: 'Boarding-house management app',
+  stokpa: 'Point-of-sale cashier app',
+};
+
+const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const start = all.findIndex((entry) => entry.id === current);
+const others = [...all.slice(start + 1), ...all.slice(0, start)];
+---
+
+<section class="more" data-doop-id={id} aria-labelledby={`${id}-title`}>
+  <div class="head">
+    <h2 id={`${id}-title`}>[ More stories ]</h2>
+    <a class="all" href="/works">
+      View all works ↗
+    </a>
+  </div>
+  <div class="rule" aria-hidden="true">
+    <i></i>
+  </div>
+  <ul class="cards">
+    {others.map((entry) => (
+      <li>
+        <a class="card" href={detailHref('projects', entry.id)}>
+          <span class="thumb">
+            <Image
+              src={entry.data.cover}
+              alt={entry.data.coverAlt}
+              widths={[240, 360, 480, 640]}
+              sizes="(min-width: 1200px) 320px, (min-width: 768px) 350px, 175px"
+              format="webp"
+              quality={75}
+              loading="lazy"
+              decoding="async"
+            />
+          </span>
+          <span class="name">{entry.data.title}</span>
+          <span class="caption">{captions[entry.id]}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .more {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 72px 20px 0;
+  }
+  .head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+  h2 {
+    font-family: var(--font-rv-sans);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+  .all {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-block: -14px;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: -0.05em;
+    text-decoration: underline;
+  }
+  .rule {
+    position: relative;
+    height: 1px;
+    margin-top: 16px;
+    background: rgb(20 67 114 / 14%);
+  }
+  .rule i {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 110px;
+    height: 1px;
+    background: rgb(20 67 114 / 50%);
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 16px;
+    margin-top: 28px;
+  }
+  .card {
+    display: block;
+    transition: translate 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .card:hover {
+    translate: 0 -6px;
+  }
+  .thumb {
+    display: block;
+    height: 130px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: var(--color-rv-night);
+    box-shadow: 0 10px 30px rgb(20 67 114 / 15%);
+  }
+  .thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: scale 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .card:hover img {
+    scale: 1.05;
+  }
+  .name {
+    display: block;
+    margin-top: 14px;
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: -0.05em;
+    line-height: 1;
+  }
+  .caption {
+    display: block;
+    margin-top: 8px;
+    font-size: 14px;
+    font-weight: 300;
+    letter-spacing: -0.03em;
+    line-height: 1.25;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card:hover,
+    .card:hover img {
+      translate: none;
+      scale: 1;
+    }
+  }
+
+  @media (width >= 768px) {
+    .more {
+      padding: 96px 32px 0;
+    }
+    .all {
+      margin-block: -13px;
+      font-size: 18px;
+    }
+    .rule {
+      margin-top: 18px;
+    }
+    .rule i {
+      width: 160px;
+    }
+    .cards {
+      gap: 32px 20px;
+      margin-top: 36px;
+    }
+    .thumb {
+      height: 200px;
+    }
+    .name {
+      margin-top: 16px;
+      font-size: 26px;
+    }
+    .caption {
+      font-size: 16px;
+      font-weight: 200;
+      line-height: 1;
+    }
+  }
+
+  @media (width >= 1200px) {
+    .more {
+      padding-top: 140px;
+    }
+    .all {
+      min-height: 0;
+      margin-block: 0;
+      font-size: 20px;
+    }
+    .rule i {
+      width: 230px;
+    }
+    .cards {
+      grid-template-columns: repeat(4, 1fr);
+      margin-top: 40px;
+    }
+    .thumb {
+      height: 300px;
+    }
+    .name {
+      font-size: 28px;
+    }
+  }
+</style>

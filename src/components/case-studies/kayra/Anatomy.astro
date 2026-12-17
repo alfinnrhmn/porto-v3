@@ -1,0 +1,314 @@
+---
+import Chapter from '../af-consulting/Chapter.astro';
+import Crop from './Crop.astro';
+import dNav from '../../../assets/case-studies/kayra/d-nav.webp';
+import dHeadline from '../../../assets/case-studies/kayra/d-headline.webp';
+import dFinishes from '../../../assets/case-studies/kayra/d-finishes.webp';
+import dLogos from '../../../assets/case-studies/kayra/d-logos.webp';
+import tNav from '../../../assets/case-studies/kayra/t-nav.webp';
+import tCart from '../../../assets/case-studies/kayra/t-cart.webp';
+import tHeadline from '../../../assets/case-studies/kayra/t-headline.webp';
+import tFinishes from '../../../assets/case-studies/kayra/t-finishes.webp';
+import tLogos from '../../../assets/case-studies/kayra/t-logos.webp';
+import mNavLeft from '../../../assets/case-studies/kayra/m-nav-left.webp';
+import mNavRight from '../../../assets/case-studies/kayra/m-nav-right.webp';
+import mHeadline from '../../../assets/case-studies/kayra/m-headline.webp';
+import mFinishes from '../../../assets/case-studies/kayra/m-finishes.webp';
+import mLogos1 from '../../../assets/case-studies/kayra/m-logos-1.webp';
+import mLogos2 from '../../../assets/case-studies/kayra/m-logos-2.webp';
+
+/**
+ * Chapter two, "Look closer": four close-ups of the home screen, each with a centred note.
+ * Crops are cut per layout (the tablet and mobile frames crop differently from desktop); the
+ * chapter heading comes from the story JSON.
+ */
+interface Props {
+  eyebrow: string;
+  title: string;
+}
+const { eyebrow, title } = Astro.props;
+
+const details = [
+  {
+    key: 'nav',
+    title: 'A calm entrance',
+    text: 'The wordmark sits left, five links hold the middle, and the cart is the only outlined control. One thing asks for attention, and it can wait.',
+  },
+  {
+    key: 'headline',
+    title: 'A headline cut into the photograph',
+    text: 'The type sits in notches carved out of the image, so it stays sharp without a dark overlay dulling the chairs.',
+  },
+  {
+    key: 'finishes',
+    title: 'A colour picker made of real chairs',
+    text: 'Stone, walnut and graphite stand side by side. You compare finishes the way you would on a shop floor, by looking from one to the next.',
+  },
+  {
+    key: 'logos',
+    title: 'A closing line',
+    text: 'A plain row of retailer logos between two hairlines ends the first screen, like the credits under a photograph.',
+  },
+];
+const sizeWide = '(min-width: 1200px) 1280px, (min-width: 768px) 664px, 350px';
+---
+
+<section class="anatomy" data-doop-id="cs2-anatomy">
+  <div class="inner">
+    <div class="head">
+      <Chapter id="look-closer" {eyebrow} {title} paragraphs={[]} />
+    </div>
+
+    <div class="detail nav">
+      <p class="eyebrow label ky-m">Close-up 1 / 4</p>
+      <div class="shots">
+        <Crop class="ky-d wide" src={dNav} alt="Navigation bar" sizes={sizeWide} />
+        <Crop
+          class="ky-t bleed"
+          src={tNav}
+          alt="Navigation bar: wordmark and five links"
+          sizes={sizeWide}
+        />
+        <Crop
+          class="ky-t cart"
+          src={tCart}
+          alt="Cart button, the only outlined control in the navigation"
+          sizes="240px"
+        />
+        <Crop
+          class="ky-m"
+          src={mNavLeft}
+          alt="Navigation bar, left half: wordmark, Home, About Us, Catalog"
+          sizes={sizeWide}
+        />
+        <Crop
+          class="ky-m second"
+          src={mNavRight}
+          alt="Navigation bar, right half: Jurnal, Contact and the Keranjang cart button"
+          sizes={sizeWide}
+        />
+      </div>
+      <div class="note">
+        <h3>{details[0].title}</h3>
+        <p>{details[0].text}</p>
+      </div>
+    </div>
+
+    <div class="detail headline">
+      <p class="eyebrow label ky-m">Close-up 2 / 4</p>
+      <div class="shots">
+        <Crop
+          class="ky-d narrow"
+          src={dHeadline}
+          alt="Headline cut into the hero photograph"
+          sizes="(min-width: 1200px) 975px"
+        />
+        <Crop
+          class="ky-t"
+          src={tHeadline}
+          alt="Headline cut into the hero photograph"
+          sizes="640px"
+        />
+        <Crop
+          class="ky-m"
+          src={mHeadline}
+          alt="Headline cut into the hero photograph"
+          sizes="350px"
+        />
+      </div>
+      <div class="note">
+        <h3>{details[1].title}</h3>
+        <p>{details[1].text}</p>
+      </div>
+    </div>
+
+    <div class="detail finishes">
+      <p class="eyebrow label ky-m">Close-up 3 / 4</p>
+      <div class="shots">
+        <Crop class="ky-d wide" src={dFinishes} alt="Chairs in three finishes" sizes={sizeWide} />
+        <Crop class="ky-t" src={tFinishes} alt="Chairs in three finishes" sizes="640px" />
+        <Crop class="ky-m" src={mFinishes} alt="Chairs in three finishes" sizes="350px" />
+      </div>
+      <div class="note">
+        <h3>{details[2].title}</h3>
+        <p>{details[2].text}</p>
+      </div>
+    </div>
+
+    <div class="detail logos">
+      <p class="eyebrow label ky-m">Close-up 4 / 4</p>
+      <div class="shots">
+        <Crop class="ky-d wide" src={dLogos} alt="Row of retailer logos" sizes={sizeWide} />
+        <Crop class="ky-t bleed" src={tLogos} alt="Row of retailer logos" sizes={sizeWide} />
+        <Crop class="ky-m" src={mLogos1} alt="Row of retailer logos, first three" sizes="350px" />
+        <Crop
+          class="ky-m second"
+          src={mLogos2}
+          alt="Row of retailer logos, last two"
+          sizes="350px"
+        />
+      </div>
+      <div class="note">
+        <h3>{details[3].title}</h3>
+        <p>{details[3].text}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .anatomy {
+    width: min(1376px, 100% - 64px);
+    margin: 0 auto;
+    padding: 64px 0 88px;
+    border-radius: 32px;
+    overflow: hidden;
+    background: var(--color-rv-wash);
+  }
+  .head {
+    text-align: center;
+  }
+  .head :global(.chapter h2) {
+    max-width: 760px;
+    margin-inline: auto;
+  }
+  .label {
+    display: none;
+  }
+  .shots {
+    margin-top: 88px;
+  }
+  .nav .shots {
+    margin-top: 64px;
+  }
+  .shots :global(.wide) {
+    width: min(1280px, 93.02%);
+    margin-inline: auto;
+  }
+  .shots :global(.narrow) {
+    width: min(975px, 70.86%);
+    margin-inline: auto;
+  }
+  .note {
+    width: min(760px, 100% - 64px);
+    margin: 40px auto 0;
+    text-align: center;
+  }
+  .nav .note {
+    margin-top: 88px;
+  }
+  .note h3 {
+    font-size: 40px;
+    font-weight: 500;
+    letter-spacing: -0.05em;
+    line-height: 1;
+  }
+  .note p {
+    margin-top: 16px;
+    font-size: 18px;
+    font-weight: 300;
+    line-height: 1.45;
+    letter-spacing: -0.03em;
+  }
+
+  @media (width < 1200px) {
+    .anatomy {
+      padding: 56px 32px 72px;
+      border-radius: 28px;
+    }
+    .inner {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    .head :global(.chapter h2) {
+      max-width: 560px;
+    }
+    .shots,
+    .nav .shots {
+      margin-top: 64px;
+    }
+    .nav .shots {
+      margin-top: 48px;
+    }
+    .shots :global(.bleed) {
+      width: calc(100% + 24px);
+      max-width: none;
+      margin-inline: -12px;
+    }
+    .shots :global(.cart) {
+      width: 240px;
+      margin: 16px auto 0;
+    }
+    .note,
+    .nav .note {
+      width: min(560px, 100%);
+      margin-top: 32px;
+    }
+    .note h3 {
+      font-size: 34px;
+    }
+    .note p {
+      margin-top: 14px;
+      font-size: 19px;
+    }
+  }
+
+  @media (width < 768px) {
+    .anatomy {
+      width: 100%;
+      padding: 40px 20px 44px;
+    }
+    .inner {
+      max-width: none;
+    }
+    .head {
+      text-align: left;
+    }
+    .head :global(.chapter h2) {
+      max-width: none;
+      margin-inline: 0;
+    }
+    .detail {
+      margin-top: 44px;
+    }
+    .head + .detail {
+      margin-top: 36px;
+    }
+    .label {
+      display: block;
+      margin-bottom: 10px;
+      opacity: 0.8;
+    }
+    .shots,
+    .nav .shots {
+      margin-top: 0;
+    }
+    .shots :global(.second) {
+      margin-top: 8px;
+    }
+    .note,
+    .nav .note {
+      width: auto;
+      margin: 20px 0 0;
+      text-align: left;
+    }
+    .note h3 {
+      font-size: 26px;
+      line-height: 1.05;
+    }
+    .note p {
+      margin-top: 8px;
+      font-size: 16px;
+      line-height: 1.5;
+      letter-spacing: -0.025em;
+    }
+  }
+  .eyebrow {
+    font-family: var(--font-rv-sans);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+  }
+</style>

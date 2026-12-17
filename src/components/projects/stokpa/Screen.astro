@@ -1,0 +1,64 @@
+---
+import { Image } from 'astro:assets';
+import type { StokpaScreen } from './schema';
+import { details, screens } from './images';
+
+interface Props {
+  screen: StokpaScreen;
+  /** Extra space above, for a second screen inside the same chapter. */
+  spaced?: boolean;
+}
+
+const { screen, spaced = false } = Astro.props;
+const groups = details[screen.image];
+---
+
+<figure class:list={['sk-screen', { 'sk-screen-spaced': spaced }]}>
+  <Image
+    src={screens[screen.image]}
+    alt={screen.alt}
+    widths={[480, 700, 1000, 1248, 1664]}
+    sizes="(min-width: 1344px) 1248px, (min-width: 768px) calc(100vw - 64px), calc(100vw - 40px)"
+    format="webp"
+    quality={80}
+    loading="lazy"
+    decoding="async"
+  />
+  <figcaption class="sk-mono">{screen.caption}</figcaption>
+</figure>
+
+<div class="sk-detail">
+  {groups.map((group) => (
+    <div class="sk-detail-group">
+      <p class="sk-dl sk-mono">{group.label}</p>
+      {group.windows.map((win) => (
+        <div class="sk-det" style={`--ar:350/${win.height}`}>
+          <Image
+            src={win.src}
+            alt={win.alt}
+            widths={[350, 700, 800]}
+            sizes="calc(100vw - 40px)"
+            format="webp"
+            quality={80}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      ))}
+    </div>
+  ))}
+</div>
+
+<ol class="sk-notes">
+  {screen.notes.map((note, i) => (
+    <li>
+      <b class="sk-note-n" aria-hidden="true">
+        {i + 1}
+      </b>
+      <div>
+        <p class="sk-mono">{note.label}</p>
+        <p>{note.text}</p>
+      </div>
+    </li>
+  ))}
+</ol>

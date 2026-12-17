@@ -1,0 +1,130 @@
+---
+/**
+ * A browser-style window around a design screen (Tripova case study).
+ * `bar="plain"`: wash bar with grey dots (Fig. 2 on desktop/tablet); `bar="color"`: grey bar with
+ * traffic-light dots (full pages; also Fig. 2 on mobile when `bar="plain-mobile-color"`).
+ * `join="first" | "last"`: from 768 px up two parts of one page sit in one window (the wrapper
+ * draws the shadow and corners), so the second part hides its bar and the corners are square.
+ */
+interface Props {
+  title: string;
+  bar?: 'plain' | 'color' | 'plain-mobile-color';
+  join?: 'first' | 'last';
+}
+
+const { title, bar = 'plain', join } = Astro.props;
+---
+
+<div class:list={['win', join && 'join', join === 'last' && 'join-last']}>
+  <div class:list={['bar', `bar-${bar}`]}>
+    <i></i>
+    <i></i>
+    <i></i>
+    <span>{title}</span>
+  </div>
+  <slot />
+</div>
+
+<style>
+  .win {
+    overflow: hidden;
+    border-radius: 12px;
+    background: var(--color-rv-white);
+    box-shadow: 0 36px 70px -34px rgb(5 8 14 / 45%);
+    color: var(--color-rv-text);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    height: 34px;
+    padding: 0 14px;
+    background: var(--color-rv-wash);
+  }
+  .bar i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: rgb(20 67 114 / 28%);
+  }
+  .bar span {
+    margin-left: 10px;
+    font-size: 12px;
+    letter-spacing: -0.02em;
+    opacity: 0.8;
+  }
+  .bar-color {
+    background: #f2f2f2;
+  }
+  .bar-color i:nth-child(1) {
+    background: rgb(255 94 88);
+  }
+  .bar-color i:nth-child(2) {
+    background: rgb(255 191 48);
+  }
+  .bar-color i:nth-child(3) {
+    background: rgb(39 200 64);
+  }
+
+  @media (width < 768px) {
+    .win {
+      box-shadow: 0 30px 60px -30px rgb(5 8 14 / 55%);
+    }
+    .bar {
+      height: 32px;
+      gap: 6px;
+      padding: 0 12px;
+    }
+    .bar i {
+      width: 8px;
+      height: 8px;
+    }
+    .bar span {
+      margin-left: 8px;
+    }
+    .bar-plain-mobile-color {
+      background: #f2f2f2;
+    }
+    .bar-plain-mobile-color i:nth-child(1) {
+      background: rgb(255 94 88);
+    }
+    .bar-plain-mobile-color i:nth-child(2) {
+      background: rgb(255 191 48);
+    }
+    .bar-plain-mobile-color i:nth-child(3) {
+      background: rgb(39 200 64);
+    }
+  }
+  @media (width >= 768px) {
+    .join {
+      border-radius: 0;
+      box-shadow: none;
+    }
+    .join-last .bar {
+      display: none;
+    }
+  }
+  @media (width >= 1200px) {
+    .win {
+      border-radius: 14px;
+      box-shadow: 0 40px 80px -36px rgb(5 8 14 / 45%);
+    }
+    .bar {
+      height: 40px;
+      gap: 8px;
+      padding: 0 16px;
+    }
+    .bar i {
+      width: 10px;
+      height: 10px;
+    }
+    .bar span {
+      margin-left: 12px;
+      font-size: 13px;
+    }
+    .join {
+      border-radius: 0;
+      box-shadow: none;
+    }
+  }
+</style>

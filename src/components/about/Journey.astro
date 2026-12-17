@@ -1,0 +1,185 @@
+---
+import { getCollection } from 'astro:content';
+import SectionHeader from './SectionHeader.astro';
+
+/**
+ * Journey (Doop frames fmN-G3K6Qo / xrXZc4mvbT / L3fFAtVb7B), rendered from the `journey` content
+ * collection (src/content/journey/*.json, validated in src/content.config.ts), newest first.
+ */
+const entries = (await getCollection('journey')).sort((a, b) => a.data.order - b.data.order);
+
+/** "Feb 2026" + "Jun 2026" -> "Feb — Jun 2026"; "2025" + "2026" -> "2025 — 2026"; no `to` -> "Sep 2025". */
+function dates(from: string, to?: string): string {
+  if (!to) return from;
+  const [fromMonth, fromYear] = from.split(' ');
+  const sameYear = fromYear !== undefined && to.endsWith(fromYear);
+  return `${sameYear ? fromMonth : from} — ${to}`;
+}
+---
+
+<section class="journey" data-doop-id="journey" aria-labelledby="journey-title">
+  <div class="dot-grid" aria-hidden="true"></div>
+  <div class="in">
+    <SectionHeader
+      id="journey-title"
+      title="Journey"
+      sub="Where I’ve learned, built and shared"
+      aside={['2023', 'now']}
+    />
+    <ol class="list">
+      {entries.map(({ data: e }) => (
+        <li
+          class:list={['row', { 'is-current': e.current }]}
+          aria-current={e.current ? 'true' : undefined}
+        >
+          <span class="mono date">{dates(e.from, e.to)}</span>
+          <h3>{e.title}</h3>
+          <p class="org">{e.org}</p>
+          <span class="mono tag">{e.tag}</span>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .journey {
+    position: relative;
+    overflow: hidden;
+    border-top: 1px solid rgb(20 67 114 / 10%);
+    background: var(--color-rv-white);
+  }
+  .in {
+    position: relative;
+    max-width: var(--page-max);
+    margin: 0 auto;
+    padding: 32px 20px 28px;
+  }
+  .list {
+    margin-top: 20px;
+    border-top: 1px solid rgb(20 67 114 / 12%);
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: start;
+    padding: 20px 2px 22px;
+    border-bottom: 1px solid rgb(20 67 114 / 12%);
+    color: var(--color-rv-accent);
+  }
+  .mono {
+    font-family: var(--font-rv-mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+    text-transform: uppercase;
+    color: var(--color-rv-text);
+    opacity: 0.78;
+  }
+  .tag {
+    grid-column: 2;
+    grid-row: 1;
+    text-align: right;
+  }
+  h3 {
+    grid-column: 1 / -1;
+    margin-top: 14px;
+    font-size: 27px;
+    font-weight: 400;
+    letter-spacing: -0.05em;
+    line-height: 1.05;
+  }
+  .is-current h3 {
+    font-weight: 700;
+  }
+  .org {
+    grid-column: 1 / -1;
+    margin-top: 8px;
+    font-size: 16px;
+    font-weight: 300;
+    letter-spacing: -0.03em;
+    color: var(--color-rv-text);
+  }
+
+  @media (hover: hover) {
+    .row {
+      transition: background 0.25s;
+    }
+    .row:hover {
+      background: rgb(45 135 228 / 5%);
+    }
+  }
+
+  @media (768px <= width < 1200px) {
+    .in {
+      padding: 36px 32px 32px;
+    }
+    .list {
+      margin-top: 40px;
+      margin-inline: -4px;
+      border-top: 0;
+    }
+    .row {
+      height: 120px;
+      padding: 22px 4px 0;
+    }
+    .mono {
+      font-size: 11px;
+    }
+    h3 {
+      margin-top: 9px;
+      font-size: 38px;
+      line-height: 1;
+    }
+    .org {
+      margin-top: 10px;
+    }
+  }
+
+  @media (width >= 1200px) {
+    .in {
+      --u: calc(100cqw / 1440);
+      container-type: inline-size;
+      aspect-ratio: 1440 / 812;
+      padding: 40px 0 32px;
+    }
+    .in > :global(.sh) {
+      padding-inline: calc(var(--u) * 22) calc(var(--u) * 32);
+    }
+    .list {
+      margin: calc(var(--u) * 48) 0 0;
+      border-top: 0;
+    }
+    .row {
+      grid-template-columns: calc(var(--u) * 210) calc(var(--u) * 620) calc(var(--u) * 260) 1fr;
+      align-items: center;
+      height: calc(var(--u) * 132);
+      padding: 0 calc(var(--u) * 32) 0 calc(var(--u) * 22);
+    }
+    .mono {
+      font-size: calc(var(--u) * 13);
+    }
+    .date {
+      grid-column: 1;
+      grid-row: 1;
+    }
+    h3 {
+      grid-column: 2;
+      grid-row: 1;
+      margin: 0;
+      font-size: calc(var(--u) * 48);
+    }
+    .org {
+      grid-column: 3;
+      grid-row: 1;
+      margin: 0;
+      font-size: calc(var(--u) * 18);
+      letter-spacing: -0.04em;
+    }
+    .tag {
+      grid-column: 4;
+      grid-row: 1;
+    }
+  }
+</style>

@@ -1,0 +1,33 @@
+---
+/** Headline lines from the content file; text between asterisks is the italic serif phrase. */
+interface Props {
+  lines: string[];
+}
+
+const { lines } = Astro.props;
+const parts = lines.map((line) =>
+  line.split('*').map((text, i) => ({ text, italic: i % 2 === 1 })),
+);
+---
+
+{parts.map((line, i) => (
+  <>
+    {i > 0 && (
+      <>
+        {' '}
+        <br />
+      </>
+    )}
+    {line.map((p) => (p.italic ? <span class="it">{p.text}</span> : p.text))}
+  </>
+))}
+
+<style>
+  .it {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: var(--color-rv-accent);
+  }
+</style>

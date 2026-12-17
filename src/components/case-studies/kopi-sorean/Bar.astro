@@ -1,0 +1,79 @@
+---
+/** Title bar of a browser-style window (traffic-light dots + title). `tone` is the bar colour. */
+interface Props {
+  title: string;
+  tone?: 'wash' | 'white';
+}
+const { title, tone = 'wash' } = Astro.props;
+---
+
+<div class:list={['bar', tone]}>
+  <i></i>
+  <i></i>
+  <i></i>
+  <span>{title}</span>
+</div>
+
+<style>
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 32px;
+    padding: 0 12px;
+    background: var(--color-rv-wash);
+    color: var(--color-rv-text);
+  }
+  .bar.white {
+    background: var(--color-rv-white);
+  }
+  .bar i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+  .bar i:nth-child(1) {
+    background: rgb(255 94 88);
+  }
+  .bar i:nth-child(2) {
+    background: rgb(255 191 48);
+  }
+  .bar i:nth-child(3) {
+    background: rgb(39 200 64);
+  }
+  .bar span {
+    margin-left: 8px;
+    font-size: 12px;
+    letter-spacing: -0.02em;
+    opacity: 0.8;
+  }
+  @media (width >= 768px) {
+    .bar {
+      gap: 7px;
+      height: 36px;
+      padding: 0 14px;
+    }
+    .bar i {
+      width: 9px;
+      height: 9px;
+    }
+    .bar span {
+      margin-left: 10px;
+    }
+  }
+  @media (width >= 1200px) {
+    .bar {
+      gap: 8px;
+      height: 40px;
+      padding: 0 16px;
+    }
+    .bar i {
+      width: 10px;
+      height: 10px;
+    }
+    .bar span {
+      margin-left: 12px;
+      font-size: 13px;
+    }
+  }
+</style>

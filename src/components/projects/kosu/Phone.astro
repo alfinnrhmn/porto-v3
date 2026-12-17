@@ -1,0 +1,75 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+/** An app screen in a phone frame (night bezel). Sizes can be overridden with --ph-* variables. */
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  sizes: string;
+  island?: boolean;
+  priority?: boolean;
+}
+
+const { src, alt, sizes, island = false, priority = false } = Astro.props;
+---
+
+<div class="ph">
+  <Image
+    {src}
+    {alt}
+    {sizes}
+    widths={[270, 420, 660, 804]}
+    format="webp"
+    quality={82}
+    loading={priority ? 'eager' : 'lazy'}
+    fetchpriority={priority ? 'high' : 'auto'}
+    decoding="async"
+  />
+  {island && <span class="island" aria-hidden="true" />}
+</div>
+
+<style>
+  .ph {
+    position: relative;
+    padding: var(--ph-pad, 5px);
+    border-radius: var(--ph-radius, 30px);
+    background: var(--color-rv-night);
+    box-shadow: 0 28px 44px -26px rgb(20 67 114 / 55%);
+  }
+  .ph img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--ph-img-radius, 25px);
+  }
+  .island {
+    position: absolute;
+    left: 50%;
+    top: var(--isl-top, 12px);
+    width: var(--isl-w, 64px);
+    height: var(--isl-h, 19px);
+    border-radius: 999px;
+    background: var(--color-rv-night);
+    translate: -50% 0;
+  }
+  @media (width >= 768px) {
+    .ph {
+      padding: var(--ph-pad, 6px);
+      border-radius: var(--ph-radius, 36px);
+      box-shadow: 0 36px 60px -30px rgb(20 67 114 / 55%);
+    }
+    .ph img {
+      border-radius: var(--ph-img-radius, 30px);
+    }
+  }
+  @media (width >= 1200px) {
+    .ph {
+      padding: var(--ph-pad, 7px);
+      border-radius: var(--ph-radius, 40px);
+      box-shadow: 0 40px 70px -32px rgb(20 67 114 / 55%);
+    }
+    .ph img {
+      border-radius: var(--ph-img-radius, 33px);
+    }
+  }
+</style>

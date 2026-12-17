@@ -1,0 +1,166 @@
+---
+import { headingParts } from './heading';
+
+/** "What a traveller can count on": three promise cards on a navy band between chapters III and IV. */
+interface Props {
+  interlude: {
+    eyebrow: string;
+    title: string;
+    breakAfter: string;
+    promises: { label: string; title: string; text: string }[];
+  };
+}
+const { interlude } = Astro.props;
+const heading = headingParts(interlude.title, interlude.breakAfter, '');
+---
+
+<section class="interlude" data-doop-id="p3-decisions" aria-labelledby="interlude-title">
+  <div class="dots" aria-hidden="true"></div>
+  <div class="inner">
+    <p class="mono eyebrow">{interlude.eyebrow}</p>
+    <h2 id="interlude-title">
+      {heading.before} <br />
+      {heading.middle}
+    </h2>
+    <ul class="promises">
+      {interlude.promises.map((promise, i) => (
+        <li class:list={['promise', { accent: i === 1 }]}>
+          <p class:list={['mono', { lbl: i !== 1 }]}>{promise.label}</p>
+          <h3>{promise.title}</h3>
+          <p class="text">{promise.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .interlude {
+    position: relative;
+    margin-top: 72px;
+    padding: 64px 0;
+    overflow: hidden;
+    border-radius: 0 0 40px 40px;
+    background: var(--color-rv-text);
+    color: var(--color-rv-white);
+  }
+  .dots {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: radial-gradient(circle, rgb(255 255 255 / 26%) 1.1px, transparent 1.4px);
+    background-size: 24px 24px;
+    background-position: 12px 12px;
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, #000 30%, transparent 100%);
+    animation: interlude-dots 6s linear infinite;
+  }
+  @keyframes interlude-dots {
+    to {
+      background-position: 36px 36px;
+    }
+  }
+  .inner {
+    position: relative;
+    max-width: var(--col);
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+  .eyebrow {
+    text-align: center;
+    opacity: 0.75;
+  }
+  h2 {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 44px;
+    font-weight: 500;
+    letter-spacing: -0.055em;
+    line-height: 0.98;
+  }
+  .promises {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 40px;
+  }
+  .promise {
+    padding: 26px;
+    border-radius: 22px;
+    background: var(--color-rv-white);
+    color: var(--color-rv-text);
+  }
+  .promise.accent {
+    background: var(--accent-fill);
+    color: var(--color-rv-white);
+  }
+  h3 {
+    margin-top: 14px;
+    font-size: 30px;
+    font-weight: 500;
+    letter-spacing: -0.05em;
+    line-height: 1.05;
+  }
+  .text {
+    margin-top: 12px;
+    font-size: 16px;
+    line-height: 1.45;
+    letter-spacing: -0.02em;
+  }
+
+  @media (width >= 768px) {
+    .interlude {
+      margin-top: 88px;
+      padding: 76px 0 84px;
+      border-radius: 0;
+    }
+    .inner {
+      padding: 0 32px;
+    }
+    h2 {
+      margin-top: 20px;
+      font-size: 56px;
+    }
+    .promises {
+      gap: 16px;
+      margin-top: 48px;
+    }
+    .promise {
+      padding: 28px;
+    }
+    h3 {
+      font-size: 28px;
+    }
+  }
+
+  @media (width >= 1200px) {
+    .interlude {
+      margin-top: 120px;
+      padding: 100px 0 110px;
+    }
+    .inner {
+      padding: 0 clamp(32px, 6.67vw, 96px);
+    }
+    h2 {
+      margin-top: 24px;
+      font-size: clamp(56px, 5.83vw, 84px);
+    }
+    .promises {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      margin-top: 64px;
+    }
+    .promise {
+      padding: 32px;
+      border-radius: 24px;
+    }
+    h3 {
+      margin-top: 16px;
+      font-size: 32px;
+    }
+    .text {
+      margin-top: 14px;
+      font-size: 17px;
+    }
+  }
+</style>

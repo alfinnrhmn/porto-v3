@@ -1,0 +1,103 @@
+---
+/**
+ * Start-up screen of the Home design (Doop frame rfX5pCtYvX): "Finn." rises, then the panel wipes
+ * upwards after 1.3 s. It is server-rendered and driven by CSS so it is there from the first paint.
+ * Not shown with reduced motion; `motion.ts` removes it under browser automation.
+ * The hero waits for it through `--pre`.
+ */
+---
+
+<div class="preloader" aria-hidden="true" data-preloader data-no-motion>
+  <span class="preloader__mark">
+    <b>Finn</b>
+    <i>.</i>
+  </span>
+  <span class="preloader__meta">Portfolio · 2026</span>
+</div>
+
+<style>
+  .preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    background: var(--color-rv-white);
+    pointer-events: none;
+    clip-path: inset(0 0 0 0);
+    animation: preloader-out 1s cubic-bezier(0.76, 0, 0.24, 1) 1.3s forwards;
+  }
+  .preloader__mark {
+    display: flex; /* no word space between "Finn" and the dot */
+    align-items: baseline;
+    overflow: hidden;
+    font-family: var(--font-sans);
+    font-size: 72px;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    color: var(--color-rv-text);
+  }
+  .preloader__mark b,
+  .preloader__mark i {
+    display: inline-block;
+    animation: preloader-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .preloader__mark b {
+    font-weight: 700;
+  }
+  .preloader__mark i {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    color: var(--color-rv-accent);
+    animation-delay: 0.08s;
+  }
+  .preloader__meta {
+    font-family: var(--font-rv-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #5f7894;
+    animation: preloader-fade 0.8s 0.3s both;
+  }
+
+  :global(.preloader ~ .hero) {
+    --pre: 1.55s;
+  }
+  /* The headline rises letter by letter (motion.ts). No fade on top of that: it is painted under the
+     panel from the start, so it does not count as late content. */
+  :global(.preloader ~ .hero [data-split-hero]) {
+    animation: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .preloader {
+      display: none;
+    }
+  }
+
+  @keyframes preloader-out {
+    to {
+      clip-path: inset(0 0 100% 0);
+      visibility: hidden;
+    }
+  }
+  @keyframes preloader-rise {
+    from {
+      transform: translateY(150%);
+    }
+    to {
+      transform: none;
+    }
+  }
+  @keyframes preloader-fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+</style>

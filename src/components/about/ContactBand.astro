@@ -1,0 +1,211 @@
+---
+import { gmailCompose, site } from '../../lib/site';
+
+/** Dark "Let’s collab." band (Doop frames fmN-G3K6Qo / xrXZc4mvbT / L3fFAtVb7B). */
+---
+
+<section class="band" data-doop-id="contact-band" aria-labelledby="band-title">
+  <div class="dot-grid" aria-hidden="true"></div>
+  <div class="in">
+    <p class="mono">Contact</p>
+    <h2 id="band-title">
+      Let’s <br class="br" />
+      <span>collab.</span>
+    </h2>
+    <p class="text">
+      Have a product, a study project or an idea that needs clearer screens? Tell me about it and
+      let’s shape it together.
+    </p>
+    <div class="actions">
+      <a class="go" href="/contact">
+        Start a Project <span aria-hidden="true">→</span>
+      </a>
+      <a class="mail" href={gmailCompose(site.email)} target="_blank" rel="noopener noreferrer">
+        {site.email}
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .band {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0 0 44px 44px;
+    background: var(--color-rv-night);
+    color: var(--color-rv-white);
+  }
+  .band .dot-grid {
+    background-image: radial-gradient(circle, rgb(255 255 255 / 26%) 1.1px, transparent 1.4px);
+  }
+  .in {
+    position: relative;
+    max-width: var(--page-max);
+    margin: 0 auto;
+    padding: 48px 20px 52px;
+  }
+  .mono {
+    font-family: var(--font-rv-mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+    text-transform: uppercase;
+    opacity: 0.8;
+  }
+  h2 {
+    margin-top: 28px;
+    font-size: min(25.6vw, 100px);
+    font-weight: 500;
+    letter-spacing: -0.05em;
+    line-height: 0.82;
+    white-space: nowrap;
+  }
+  h2 span {
+    color: var(--color-rv-accent);
+  }
+  .text {
+    margin-top: 32px;
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1.3;
+  }
+  .actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 28px;
+  }
+  .go,
+  .mail {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 56px;
+    border-radius: 8px;
+    line-height: 1;
+    transition:
+      translate 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+      background 0.25s;
+  }
+  .go {
+    gap: 12px;
+    /* Accent mixed toward the navy so white text keeps 4.5:1 (plain accent is 3.9:1) */
+    background: color-mix(in srgb, var(--color-rv-accent) 74%, var(--color-rv-text));
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: -0.04em;
+  }
+  .go span {
+    font-size: 22px;
+  }
+  .mail {
+    border: 1px solid rgb(255 255 255 / 35%);
+    font-size: 17px;
+    font-weight: 300;
+    letter-spacing: -0.03em;
+  }
+  @media (hover: hover) {
+    .go:hover {
+      translate: 0 -2px;
+      background: var(--color-rv-accent);
+    }
+    .mail:hover {
+      translate: 0 -2px;
+      background: rgb(255 255 255 / 8%);
+    }
+  }
+
+  @media (768px <= width < 1200px) {
+    .band {
+      border-radius: 0 0 64px 64px;
+    }
+    .in {
+      min-height: 580px;
+      padding: 44px 32px 36px;
+    }
+    h2 {
+      margin-top: 28px;
+      margin-left: -4px;
+      font-size: min(21.4vw, 230px);
+      line-height: 0.8;
+    }
+    .text {
+      max-width: 480px;
+      margin-top: 36px;
+      font-size: 20px;
+      letter-spacing: -0.04em;
+    }
+    .actions {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 34px;
+      gap: 10px;
+    }
+    .go,
+    .mail {
+      height: auto;
+      padding: 14px 22px;
+      border-radius: 6px;
+    }
+    .go {
+      font-size: 22px;
+      letter-spacing: -0.05em;
+    }
+    .mail {
+      font-size: 18px;
+      letter-spacing: -0.04em;
+    }
+  }
+
+  @media (width >= 1200px) {
+    .band {
+      border-radius: 0 0 100px 100px;
+    }
+    .in {
+      --u: calc(100cqw / 1440);
+      container-type: inline-size;
+      aspect-ratio: 1440 / 620;
+      padding: calc(var(--u) * 44) calc(var(--u) * 28) 0;
+    }
+    .mono {
+      font-size: calc(var(--u) * 11);
+    }
+    h2 {
+      margin: calc(var(--u) * 29) 0 0;
+      font-size: calc(var(--u) * 230);
+      line-height: 0.77;
+    }
+    .br {
+      display: none;
+    }
+    .text {
+      width: calc(var(--u) * 520);
+      margin-top: calc(var(--u) * 79);
+      font-size: calc(var(--u) * 20);
+      letter-spacing: -0.04em;
+    }
+    .actions {
+      flex-direction: row;
+      align-items: center;
+      margin-top: calc(var(--u) * 58);
+      gap: calc(var(--u) * 10);
+    }
+    .go,
+    .mail {
+      height: auto;
+      padding: calc(var(--u) * 14) calc(var(--u) * 22);
+      border-radius: 6px;
+    }
+    .go {
+      gap: calc(var(--u) * 14);
+      font-size: calc(var(--u) * 24);
+      letter-spacing: -0.05em;
+    }
+    .mail {
+      font-size: calc(var(--u) * 20);
+    }
+  }
+</style>

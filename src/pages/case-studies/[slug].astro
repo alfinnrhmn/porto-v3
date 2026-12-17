@@ -1,0 +1,46 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import type { GetStaticPaths } from 'astro';
+import Base from '../../layouts/Base.astro';
+import { detailHref } from '../../lib/detail';
+import AfConsulting from '../../components/case-studies/AfConsulting.astro';
+import Kayra from '../../components/case-studies/Kayra.astro';
+import Tripova from '../../components/case-studies/Tripova.astro';
+import KopiSorean from '../../components/case-studies/KopiSorean.astro';
+
+const views = {
+  'af-consulting': AfConsulting,
+  kayra: Kayra,
+  tripova: Tripova,
+  'kopi-sorean': KopiSorean,
+} as const;
+
+export const getStaticPaths = (async () => {
+  const entries = (await getCollection('caseStudies')).sort((a, b) => a.data.order - b.data.order);
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry, total: entries.length },
+  }));
+}) satisfies GetStaticPaths;
+
+const { entry, total } = Astro.props;
+const next = await getEntry('caseStudies', entry.data.next.id);
+if (!next) throw new Error(`case study "${entry.id}": next "${entry.data.next.id}" does not exist`);
+const View = views[entry.id as keyof typeof views];
+if (!View) throw new Error(`case study "${entry.id}" has no view component`);
+---
+
+<Base
+  footer="detail"
+  title={`${entry.data.title} — Case study — Alfin Rahman`}
+  description={entry.data.summary}
+>
+  <View
+    {entry}
+    {next}
+    position={entry.data.order}
+    {total}
+    href={detailHref('caseStudies', entry.id)}
+    nextHref={detailHref('caseStudies', next.id)}
+  />
+</Base>

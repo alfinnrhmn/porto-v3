@@ -1,0 +1,647 @@
+---
+import { Image } from 'astro:assets';
+import { works } from '../../data/works';
+
+/**
+ * Home "Works" section (Doop frames rfX5pCtYvX / 5dLGCLW_Pl / IK9Yctz83V, PRD FE-04).
+ * Server-rendered: first project visible, others hidden until src/scripts/home/works-carousel.ts
+ * runs; without JS a plain list of the five project links is shown instead (<noscript>).
+ */
+const total = works.length;
+---
+
+<section class="works" data-doop-id="works" aria-labelledby="works-title">
+  <div class="dot-grid" aria-hidden="true"></div>
+  <div class="wk-inner">
+    <header class="wk-top">
+      <h2 id="works-title">Works</h2>
+      <a class="wk-all" href="/works">
+        View all works <span aria-hidden="true">→</span>
+      </a>
+      <p class="wk-count" aria-hidden="true">
+        <span data-wk-n>1</span>
+        <span class="wk-dash">—</span>
+        {total}
+      </p>
+    </header>
+
+    <p class="wk-word" aria-hidden="true">
+      Project
+    </p>
+
+    <div
+      class="wk-carousel"
+      data-works-carousel
+      data-no-motion
+      role="group"
+      aria-roledescription="carousel"
+      aria-label="Featured projects"
+    >
+      <div class="wk-stage-wrap">
+        <div class="wk-stage" data-wk-stage>
+          {works.map((work, i) => (
+            <div
+              class:list={['wk-slide', { 'is-current': i === 0 }]}
+              data-wk-slide
+              data-title={`${work.title}, ${work.subtitle}`}
+              role="group"
+              aria-roledescription="slide"
+              aria-label={`${i + 1} of ${total}`}
+            >
+              <a href={work.href}>
+                <Image
+                  src={work.cover}
+                  alt={work.alt}
+                  widths={[480, 768, 1100]}
+                  sizes="(min-width: 1200px) 640px, (min-width: 768px) 62vw, 80vw"
+                  format="webp"
+                  quality={78}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+            </div>
+          ))}
+        </div>
+        <div class="wk-controls">
+          <div class="wk-dots" role="group" aria-label="Choose a project">
+            {works.map((work, i) => (
+              <button
+                type="button"
+                class:list={['wk-dot', { 'is-active': i === 0 }]}
+                data-wk-dot
+                aria-label={`Show project ${i + 1} of ${total}: ${work.title}`}
+                aria-current={i === 0 ? 'true' : 'false'}
+              >
+                <span aria-hidden="true"></span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div class="wk-panels">
+        {works.map((work, i) => (
+          <div class:list={['wk-panel', { 'is-active': i === 0 }]} data-wk-panel>
+            <div class="wk-cap">
+              <p class="wk-sub">
+                <span class="sr-only">{work.title}: </span>
+                {work.subtitle}
+              </p>
+              <p class="wk-desc">{work.description}</p>
+              <a class="btn wk-btn" href={work.href}>
+                VIEW PROJECT<span class="sr-only">: {work.title}</span>
+              </a>
+            </div>
+            <ul class="wk-stats">
+              {work.stats.map((stat) => (
+                <li>
+                  <span class="wk-stat">{stat.value}</span>
+                  <p class="wk-statcap">{stat.label}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+
+      <p class="sr-only" aria-live="polite" data-wk-live></p>
+    </div>
+
+    <noscript>
+      <nav class="wk-fallback" aria-label="All projects">
+        <ul>
+          {works.map((work) => (
+            <li>
+              <a href={work.href}>
+                {work.title}
+                <span>{work.subtitle}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </noscript>
+  </div>
+</section>
+
+<script>
+  import { initWorksCarousel } from '../../scripts/home/works-carousel';
+
+  document.querySelectorAll<HTMLElement>('[data-works-carousel]').forEach(initWorksCarousel);
+</script>
+
+<style>
+  .works {
+    --wk-px: 20px;
+    --wk-f: clamp(72px, 25.6vw, 164px); /* "Project" word size */
+    --wk-w: calc(100vw - 80px); /* centre slide width */
+    --wk-ar: 1.6;
+    --wk-h: calc(var(--wk-w) / var(--wk-ar));
+    --wk-gap: calc(var(--wk-w) * 1.019); /* distance between slide centres */
+    --wk-rot: 0deg;
+    --wk-ss: 0.935; /* scale of the side slides */
+    --wk-sy: calc(var(--wk-w) * 0.02);
+    --wk-persp: 1100px;
+    --wk-top: calc(var(--wk-h) * 0.02);
+    --wk-vh: calc(var(--wk-h) * 1.05);
+    --wk-radius: 16px;
+    position: relative;
+    overflow: hidden;
+    border-top: 1px solid rgb(20 67 114 / 10%);
+    padding: 28px 0 52px;
+  }
+
+  .wk-inner {
+    position: relative;
+    max-width: var(--page-max);
+    margin-inline: auto;
+    padding-inline: var(--wk-px);
+  }
+
+  /* ---- top bar ---- */
+  .wk-top {
+    position: relative;
+    z-index: 6;
+    display: flex;
+    align-items: center;
+    gap: clamp(8px, 4.6vw, 18px);
+    line-height: 1;
+    letter-spacing: -0.05em;
+  }
+  .wk-top h2 {
+    font-size: clamp(22px, 6.7vw, 26px);
+    font-weight: 400;
+  }
+  .wk-all {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    gap: 9px;
+    font-size: clamp(14px, 4.1vw, 16px);
+    white-space: nowrap;
+  }
+  .wk-all span {
+    display: inline-block;
+    transition: translate 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .wk-all:hover span {
+    translate: 4px 0;
+  }
+  .wk-count {
+    margin-left: auto;
+    font-size: clamp(20px, 6.2vw, 24px);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .wk-dash {
+    margin: 0 6px;
+  }
+
+  /* ---- giant word ---- */
+  .wk-word {
+    position: relative;
+    z-index: 1;
+    margin-top: 12px;
+    font-size: var(--wk-f);
+    font-weight: 500;
+    line-height: 0.8;
+    letter-spacing: -0.05em;
+    text-align: center;
+    white-space: nowrap;
+    color: var(--color-rv-accent);
+    pointer-events: none;
+  }
+
+  /* ---- carousel ---- */
+  .wk-carousel {
+    position: relative;
+    z-index: 3;
+    margin-top: 28px;
+  }
+  .wk-stage-wrap {
+    position: relative;
+  }
+  .wk-stage {
+    position: relative;
+    width: 100vw;
+    margin-left: calc(50% - 50vw); /* full-bleed, like the design */
+    height: var(--wk-vh);
+    overflow: hidden;
+    touch-action: pan-y;
+  }
+  .wk-slide {
+    position: absolute;
+    left: 50%;
+    top: var(--wk-top);
+    width: var(--wk-w);
+    aspect-ratio: var(--wk-ar);
+    margin-left: calc(var(--wk-w) / -2);
+    --x: 0;
+    --cl: 0;
+    --a1: 0;
+    transform: translateX(calc(var(--x) * var(--wk-gap))) translateY(calc(var(--a1) * var(--wk-sy)))
+      perspective(var(--wk-persp)) rotateY(calc(var(--cl) * var(--wk-rot) * -1))
+      scale(calc(1 + (var(--wk-ss) - 1) * var(--a1)));
+    will-change: transform;
+  }
+  .wk-carousel:not([data-ready]) .wk-slide:not(.is-current) {
+    visibility: hidden;
+  }
+  .wk-slide a {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: var(--wk-radius);
+    background: var(--color-rv-night);
+    box-shadow: 0 14px 44px rgb(20 67 114 / 22%);
+    transition: box-shadow 0.6s ease;
+  }
+  .wk-slide.is-current a {
+    box-shadow: 0 20px 56px rgb(20 67 114 / 30%);
+  }
+  .wk-slide a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    box-shadow:
+      inset 0 0 0 3px #fff,
+      inset 0 0 0 6px var(--color-rv-accent);
+  }
+  .wk-slide a:focus-visible {
+    outline: none;
+  }
+  .wk-slide a:focus-visible::after {
+    opacity: 1;
+  }
+  .wk-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: scale 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .wk-slide a:hover img {
+    scale: 1.05;
+  }
+
+  /* ---- dots ---- */
+  .wk-controls {
+    position: static;
+    display: flex;
+    justify-content: center;
+    margin-top: 1px;
+    visibility: hidden;
+  }
+  .wk-carousel[data-ready] .wk-controls {
+    visibility: visible;
+  }
+  .wk-dots {
+    display: flex;
+    align-items: center;
+  }
+  .wk-dot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 44px;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  .wk-dot span {
+    display: block;
+    width: 6px;
+    height: 6px;
+    border-radius: 3px;
+    background: rgb(20 67 114 / 25%);
+    transition:
+      width 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 0.35s;
+  }
+  .wk-dot:hover span {
+    background: rgb(20 67 114 / 50%);
+  }
+  .wk-dot.is-active {
+    width: 36px;
+  }
+  .wk-dot.is-active span {
+    width: 22px;
+    background: var(--color-rv-text);
+  }
+  /* ---- caption panels (stacked so the section height never jumps) ---- */
+  .wk-panels {
+    display: grid;
+    margin-top: 9px;
+  }
+  .wk-panel {
+    grid-area: 1 / 1;
+    display: grid;
+    align-content: start;
+    gap: 32px;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.35s ease,
+      visibility 0s 0.35s;
+  }
+  .wk-panel.is-active {
+    opacity: 1;
+    visibility: visible;
+    transition:
+      opacity 0.6s ease,
+      visibility 0s;
+  }
+  .wk-sub {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: -0.04em;
+  }
+  .wk-desc {
+    margin-top: 10px;
+    font-size: 24px;
+    font-weight: 250;
+    line-height: 1.1;
+    letter-spacing: -0.05em;
+  }
+  .wk-btn {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 52px;
+    margin-top: 24px;
+    border-radius: 8px;
+    background: var(--color-rv-text);
+    color: var(--color-rv-white);
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    white-space: nowrap;
+    isolation: isolate;
+    overflow: hidden;
+    transition:
+      background-color 0.25s,
+      translate 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .wk-btn:hover {
+    background: var(--color-rv-accent);
+  }
+  .wk-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 20px;
+    border-top: 1px solid rgb(20 67 114 / 12%);
+    padding-top: 24px;
+  }
+  .wk-stats li {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .wk-stat {
+    font-family: var(--font-rv-sans);
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    color: var(--color-rv-accent);
+  }
+  .wk-statcap {
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.25;
+    letter-spacing: -0.03em;
+  }
+
+  .wk-fallback {
+    margin-top: 32px;
+  }
+  .wk-fallback ul {
+    display: grid;
+    gap: 8px;
+  }
+  .wk-fallback a {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    align-items: baseline;
+    min-height: 44px;
+    padding: 8px 0;
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: -0.05em;
+    border-bottom: 1px solid rgb(20 67 114 / 12%);
+  }
+  .wk-fallback a span {
+    font-size: 15px;
+    font-weight: 300;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* ---- tablet 768-1199 ---- */
+  @media (width >= 768px) {
+    .works {
+      --wk-px: 32px;
+      --wk-f: clamp(164px, 21.35vw, 200px);
+      --wk-w: clamp(440px, 62vw, 760px);
+      --wk-gap: calc(var(--wk-w) * 0.82);
+      --wk-rot: 24deg;
+      --wk-ss: 0.8;
+      --wk-sy: calc(var(--wk-w) * 0.022);
+      --wk-top: calc(var(--wk-h) * 0.16);
+      --wk-vh: calc(var(--wk-h) * 1.4);
+      --wk-radius: 10px;
+      min-height: 940px;
+      padding: 32px 0 0;
+    }
+    .wk-top {
+      gap: 28px;
+    }
+    .wk-top h2 {
+      font-size: 28px;
+    }
+    .wk-all {
+      min-height: 0;
+      font-size: 18px;
+    }
+    .wk-count {
+      font-size: 28px;
+    }
+    .wk-dash {
+      margin: 0 8px;
+    }
+    .wk-word {
+      margin-top: 24px;
+      line-height: 0.8;
+    }
+    .wk-carousel {
+      margin-top: calc(92px - 0.8 * var(--wk-f));
+    }
+    .wk-controls {
+      position: absolute;
+      inset: auto 0 0;
+      margin: 0;
+      z-index: 4;
+      transform: translateY(-12px);
+    }
+    .wk-panels {
+      margin-top: 16px;
+    }
+    .wk-panel {
+      gap: 45px;
+    }
+    .wk-sub {
+      font-size: 20px;
+    }
+    .wk-desc {
+      max-width: 600px;
+      margin-top: 12px;
+      font-size: 28px;
+      font-weight: 200;
+    }
+    .wk-btn {
+      width: auto;
+      justify-self: start;
+      height: auto;
+      margin-top: 28px;
+      padding: 10px 12px;
+      border-radius: 5px;
+      font-size: 18px;
+    }
+    .wk-stats {
+      width: min(568px, 100%);
+      grid-template-columns: 300fr 220fr;
+      column-gap: 48px;
+      border-top: 0;
+      padding-top: 0;
+    }
+    .wk-stats li {
+      gap: 12px;
+    }
+    .wk-stat {
+      font-size: 44px;
+    }
+    .wk-statcap {
+      font-weight: 200;
+      letter-spacing: -0.05em;
+    }
+  }
+
+  /* ---- desktop >= 1200 ---- */
+  @media (width >= 1200px) {
+    .works {
+      --wk-px: 22px;
+      --wk-f: min(13.89vw, 200px);
+      --wk-w: clamp(480px, 37.84vw, 600px);
+      --wk-gap: calc(var(--wk-w) * 1.1743);
+      --wk-ss: 1.22;
+      --wk-sy: 0px;
+      --wk-top: calc(var(--wk-h) * 0.1765);
+      --wk-vh: calc(var(--wk-h) * 1.353);
+      min-height: 960px;
+    }
+    .works::after {
+      content: '';
+      position: absolute;
+      left: max(22px, calc((100% - var(--page-max)) / 2 + 22px));
+      right: max(22px, calc((100% - var(--page-max)) / 2 + 22px));
+      bottom: 42px;
+      height: 1px;
+      background: rgb(20 67 114 / 10%);
+    }
+    .wk-top {
+      gap: 42px;
+      padding-right: 10px;
+    }
+    .wk-top h2 {
+      font-size: 32px;
+    }
+    /* the desktop frame has no counter: the link takes its place on the right */
+    .wk-all {
+      margin-left: auto;
+      font-size: 20px;
+    }
+    .wk-count {
+      display: none;
+    }
+    .wk-word {
+      margin-top: 26px;
+      line-height: 0.77;
+    }
+    .wk-carousel {
+      margin-top: calc(38px - 0.77 * var(--wk-f));
+    }
+    .wk-controls {
+      transform: translateY(-9px);
+    }
+    .wk-panels {
+      margin-top: 10px;
+    }
+    .wk-panel {
+      grid-template-columns: minmax(0, 1fr) min(464px, 38%);
+      gap: 0;
+      align-items: start;
+    }
+    .wk-cap {
+      width: 560px;
+      max-width: 100%;
+      padding-left: 2px;
+    }
+    .wk-sub {
+      line-height: 1.4;
+    }
+    .wk-desc {
+      margin-top: 14px;
+    }
+    .wk-btn {
+      margin-top: 34px;
+      font-size: 20px;
+    }
+    .wk-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: conic-gradient(
+          var(--color-rv-accent) 25%,
+          transparent 0 50%,
+          var(--color-rv-accent) 0 75%,
+          transparent 0
+        )
+        0 0 / 4px 4px;
+      opacity: 0.35;
+      mask-image: linear-gradient(90deg, #000, transparent 70%);
+    }
+    .wk-stats {
+      width: calc(100% + 12px);
+      margin-right: -12px;
+      grid-template-columns: 240fr 190fr;
+      column-gap: 56px;
+      margin-top: 4px;
+    }
+    .wk-stat {
+      font-size: 52px;
+    }
+    .wk-statcap {
+      font-size: 16px;
+      letter-spacing: -0.05em;
+    }
+  }
+</style>

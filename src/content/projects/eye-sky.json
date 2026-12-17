@@ -1,0 +1,77 @@
+{
+  "title": "Eye-Sky",
+  "heroTitle": "Is it okay to walk today?",
+  "heroTitleLines": ["Is it okay", "to walk"],
+  "heroHighlight": "today?",
+  "heroSubtitle": "Shoes on, door open, and one small question. Eye-Sky is built to answer it before you leave.",
+  "summary": "Air quality, noise and traffic in one picture, so people can pick healthier, safer and faster routes.",
+  "lead": "We choose our routes out of habit, and learn what was on them only once we are already there.",
+  "leadEmphasis": "what was on them",
+  "role": "Smart city app",
+  "year": 2024,
+  "tags": ["Smart city app"],
+  "topics": ["Mobile app", "UI/UX", "Smart city", "Civic tech", "Figma"],
+  "cover": "../../assets/home/cover-eye-sky.jpg",
+  "coverAlt": "Eye-Sky, Smart city app",
+  "facts": [
+    { "label": "Role", "value": "UI/UX Designer" },
+    { "label": "Timeline", "value": "2024" },
+    { "label": "Context", "value": "University project, UTDI" },
+    { "label": "Tools", "value": "Figma" }
+  ],
+  "chapters": [
+    {
+      "id": "doorstep",
+      "eyebrow": "[ 01 — The doorstep ]",
+      "title": "The doorstep",
+      "paragraphs": [
+        "Picture an ordinary morning. Your shoes are on, your bag is packed, and campus is a short walk away. Then you stop at the door. Is the air okay today? Will that road be loud and jammed again?",
+        "The answers exist, but they live far apart. Air quality sits in one app and traffic in another, while a broken road or a dark corner only surfaces in a group chat, often after someone has already walked into it."
+      ]
+    },
+    {
+      "id": "turn",
+      "eyebrow": "[ 02 — The turn ]",
+      "title": "The turn",
+      "paragraphs": [
+        "So the design did not begin with data. It began at that door, with someone who has a few seconds and one thumb free. What do they need to know before the first step? The story turns on three choices."
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "number": "01",
+      "title": "See the day at a glance",
+      "text": "Air, noise and traffic sit side by side on the home screen, so the morning question is answered before the first scroll."
+    },
+    {
+      "number": "02",
+      "title": "Turn numbers into advice",
+      "text": "Colored zones on a simple scale, from moderate to hazardous, say what a raw reading never does: go this way, not that way."
+    },
+    {
+      "number": "03",
+      "title": "Ask the neighbors",
+      "text": "No sensor notices a pothole or a dead streetlight. A community feed and a one-tap report let the people who pass it say so."
+    }
+  ],
+  "draftsTitle": "The Drafts",
+  "draftsFigure": "28",
+  "draftsLabel": "[ AGAIN, AND AGAIN ]",
+  "draftsSummary": "28 rounds separate the first rough sketch from the final prototype. Each one faced the same test: can someone read their city in the time it takes to tie a shoe?",
+  "draftsStages": ["Sketches", "Wireframes", "UI kit", "Prototype"],
+  "epilogue": {
+    "eyebrow": "[ Epilogue ]",
+    "title": "Epilogue",
+    "paragraphs": [
+      "Back at the door, the question now has somewhere to go. The prototype walks from sign-in to a live home feed, an air quality map and community reports, with five tabs (Beranda, Peta, Lapor, Komunitas and Akun) a single tap apart."
+    ]
+  },
+  "outcomeStats": [
+    { "value": "3", "label": "signals read at once: air, noise and traffic" },
+    { "value": "5", "label": "tabs, none more than a tap from home" },
+    { "value": "28", "label": "rounds of redrawing to get there" }
+  ],
+  "next": "outsole-yk",
+  "order": 1
+}

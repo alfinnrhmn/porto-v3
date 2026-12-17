@@ -1,0 +1,69 @@
+/*
+ * Primitives shared by the Arunika page components (Doop frames foKDyL78oC / 1sLibllvp- / AzOiydLSFp /
+ * rcW9o1TCCQ). Everything is scoped under `.arunika`, the wrapper of the view, so nothing leaks.
+ * Chrome follows Home (white-blue, navy, accent blue); the screens inside the windows keep the
+ * brown of the real Arunika site.
+ */
+.arunika {
+  --bg: color-mix(in srgb, var(--color-rv-accent) 8%, var(--color-rv-white));
+  --line: color-mix(in srgb, var(--color-rv-text) 16%, transparent);
+  /* accent label colour mixed with navy so 11-12 px labels reach 4.5:1 (the pure accent is 3.6:1) */
+  --label: color-mix(in srgb, var(--color-rv-accent) 62%, var(--color-rv-text));
+  /* accent fill that still gives white text 4.5:1 */
+  --accent-fill: color-mix(in srgb, var(--color-rv-accent) 74%, var(--color-rv-text));
+  --col: 768px;
+  overflow-x: clip;
+  background: var(--bg);
+  color: var(--color-rv-text);
+}
+
+.arunika .mono {
+  font-family: var(--font-rv-mono);
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+.arunika .lbl {
+  color: var(--label);
+}
+.arunika .body {
+  font-size: 17px;
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  line-height: 1.5;
+}
+.arunika .body + .body {
+  margin-top: 16px;
+}
+.arunika .it {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--color-rv-accent);
+}
+
+@media (width >= 768px) {
+  .arunika .mono {
+    font-size: 11px;
+  }
+  .arunika .body {
+    font-size: 18px;
+  }
+}
+@media (width >= 1200px) {
+  .arunika {
+    --col: 1440px;
+  }
+  .arunika .mono {
+    font-size: 12px;
+  }
+  .arunika .body {
+    font-size: 21px;
+  }
+  .arunika .body + .body {
+    margin-top: 18px;
+  }
+}

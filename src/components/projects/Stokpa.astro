@@ -1,0 +1,72 @@
+---
+import type { DetailProps } from '../../lib/detail';
+import Hero from './stokpa/Hero.astro';
+import Chapter from './stokpa/Chapter.astro';
+import Interlude from './stokpa/Interlude.astro';
+import Epilogue from './stokpa/Epilogue.astro';
+import NextProject from './stokpa/NextProject.astro';
+import { stokpaStory } from './stokpa/schema';
+import './stokpa/stokpa.css';
+
+type Props = DetailProps<'projects'>;
+const { entry, next, position, total, nextHref } = Astro.props;
+
+const story = stokpaStory.parse(entry.data);
+const pos = story.chapters.filter((c) => c.part === 'pos');
+const erp = story.chapters.filter((c) => c.part === 'erp');
+// bold marks in the prologue: "The **POS** serves the line."
+const marked = (text: string) => text.split('**');
+---
+
+<div class="sk">
+  <Hero
+    name={entry.data.title}
+    eyebrow={story.eyebrow}
+    title={story.heroTitle}
+    accent={story.headlineAccent}
+    photoAlt={story.heroPhotoAlt}
+    author={story.author}
+    {position}
+    {total}
+  />
+
+  <section class="sk-facts-wrap" data-doop-id="p4-specs" data-doop-name="Project facts">
+    <dl class="sk-facts">
+      {story.facts.map((fact) => (
+        <div>
+          <dt class="sk-mono sk-lbl">{fact.label}</dt>
+          <dd>{fact.value}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section class="sk-prologue" data-doop-name="Prologue">
+    <div class="sk-prologue-inner">
+      <p class="sk-mono sk-lbl">{story.prologue.eyebrow}</p>
+      <p class="sk-lead" data-doop-name="Prologue · opening line">
+        {story.lead}
+      </p>
+      {story.prologue.paragraphs.map((text) => (
+        <p class="sk-body">{marked(text).map((part, i) => (i % 2 ? <b>{part}</b> : part))}</p>
+      ))}
+    </div>
+  </section>
+
+  {pos.map((chapter, i) => (
+    <Chapter {chapter} doopId={i === 0 ? 'p4-anatomy' : undefined} />
+  ))}
+  <Interlude interlude={story.interlude} />
+  {erp.map((chapter) => (
+    <Chapter {chapter} />
+  ))}
+  <Epilogue epilogue={story.epilogue} stats={story.outcomeStats} tags={story.outcomeTags} />
+
+  <NextProject
+    href={nextHref}
+    label={story.nextLabel}
+    title={next.data.title}
+    teaser={story.nextTeaser}
+    image={next.data.cover}
+  />
+</div>

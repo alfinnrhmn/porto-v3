@@ -1,0 +1,781 @@
+---
+import { Image } from 'astro:assets';
+import { site } from '../../lib/site';
+import pixelArt from '../../assets/home/pixel-art.png';
+import alfin from '../../assets/home/alfin.webp';
+
+/**
+ * Home: "A bit about me" cards + FAQ + "Let's Talk" (Doop frames rfX5pCtYvX / 5dLGCLW_Pl / IK9Yctz83V).
+ * Cards: a ring of three that steps left every 4 s (`about-slider.ts`). Without JavaScript: a static
+ * overlapping fan on desktop and a scroll-snap row below 1200px.
+ */
+const cards = [
+  {
+    id: 'internship',
+    label: 'Internship',
+    quote:
+      'I interned as a UI/UX & Web Developer at Vinix 7, where I designed two civic-tech apps, Lapor Sampah and Lapor Pungli, using a design-thinking process.',
+    role: 'Intern, Vinix 7 · Feb–Jun 2026',
+  },
+  {
+    id: 'about',
+    label: 'About me',
+    quote:
+      'I’m a 6th-semester Informatics student who loves crafting user-centered digital experiences. With experience in both UI/UX design and front-end development, I turn ideas into intuitive interfaces.',
+    role: 'Informatics student, UTDI',
+  },
+  {
+    id: 'mentoring',
+    label: 'Mentoring',
+    quote:
+      'I mentored UI/UX at the UKM IK study club in 2025–2026, sharing Figma workflows and interactive prototyping, and learned to design with and for other people.',
+    role: 'UI/UX Mentor · Study Club UKM IK',
+  },
+];
+
+// The designs write out only the first answer; the rest are drawn from what the site already says.
+const faqs: { q: string; a: string; links?: { label: string; href: string }[] }[] = [
+  {
+    q: 'Do you do design only, or code as well?',
+    a: 'Both. I design in Figma and build front-ends with Next.js, React, Tailwind CSS and TypeScript, so an idea can go from research all the way to a working interface.',
+  },
+  {
+    q: 'What do you need from me to get started?',
+    a: 'A short note on what you’re working on and who it’s for is enough to begin. Send it through the contact form or by email, and I’ll take it from there.',
+    links: [{ label: 'Contact form', href: '/contact' }],
+  },
+  {
+    q: 'How do we work together during a project?',
+    a: 'It starts with listening: who the users are, what gets in their way and what the context demands. From there I design in Figma and share prototypes you can click through, so your feedback lands before anything is built.',
+  },
+  {
+    q: 'What does your design process look like?',
+    a: 'I follow a design-thinking approach. It opens with discovery (user interviews, personas, problem framing and a competitor review), and what I learn there shapes the wireframes, the high-fidelity prototype and the testing.',
+  },
+  {
+    q: 'Are you open to collaborations and mentoring?',
+    a: 'Yes. I’m open to collaborations, and I mentored UI/UX at the UKM IK study club. Choose “Collaboration” on the contact form and tell me what you have in mind.',
+    links: [{ label: 'Start a collaboration', href: '/contact' }],
+  },
+  {
+    q: 'Where can I see more of your work?',
+    a: 'The Works page holds four case studies and five projects, from the first screen to the finished product. You can also find me on LinkedIn and GitHub.',
+    links: [
+      { label: 'All works', href: '/works' },
+      { label: 'LinkedIn', href: site.linkedin },
+      { label: 'GitHub', href: site.github },
+    ],
+  },
+];
+---
+
+<section class="about" data-doop-id="about-faq" aria-labelledby="about-title">
+  <div class="bg" aria-hidden="true">
+    <Image
+      class="art"
+      src={pixelArt}
+      alt=""
+      widths={[350, 640, 785]}
+      sizes="(min-width: 1200px) 980px, (min-width: 768px) 640px, 350px"
+      format="webp"
+      quality={70}
+      loading="lazy"
+      decoding="async"
+    />
+    <div class="fade"></div>
+    <div class="dot-grid"></div>
+  </div>
+
+  <h2 id="about-title" class="title">
+    A bit <span class="second">about me</span>
+  </h2>
+
+  <div
+    class="carousel"
+    data-carousel
+    data-no-motion
+    role="region"
+    aria-roledescription="carousel"
+    aria-label="About me"
+  >
+    <ul class="track" data-track tabindex="0" aria-label="About me cards">
+      {cards.map((c, i) => (
+        <li class:list={['slide', i === 1 ? 'is-main' : 'is-side']} data-slide>
+          <article class="card" aria-label={`${c.label}, ${i + 1} of ${cards.length}`}>
+            <blockquote>
+              <p>{c.quote}</p>
+            </blockquote>
+            <div class="by">
+              <Image src={alfin} alt="" width={80} height={92} loading="lazy" decoding="async" />
+              <div>
+                <b>Alfin</b>
+                <span>{c.role}</span>
+              </div>
+            </div>
+          </article>
+        </li>
+      ))}
+    </ul>
+    <div class="controls" data-controls>
+      <div class="dots" data-dots></div>
+    </div>
+  </div>
+
+  <div class="faq">
+    <h2 class="faq-title">Before we dive in, a few things worth knowing</h2>
+    <div class="faq-main">
+      <ul class="faq-list">
+        {faqs.map((f, i) => (
+          <li class="fq">
+            <details open={i === 0}>
+              <summary>
+                <h3>{f.q}</h3>
+              </summary>
+              <div class="answer">
+                <p>{f.a}</p>
+                {f.links && (
+                  <p class="links">
+                    {f.links.map((l) => (
+                      <a
+                        href={l.href}
+                        rel={l.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                      >
+                        {l.label}
+                      </a>
+                    ))}
+                  </p>
+                )}
+              </div>
+            </details>
+          </li>
+        ))}
+      </ul>
+      <div class="more">
+        <p>Still have questions?</p>
+        <a class="btn" href="/contact">
+          Let’s Talk
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initAboutSlider } from '../../scripts/home/about-slider';
+
+  document.querySelectorAll<HTMLElement>('[data-carousel]').forEach(initAboutSlider);
+</script>
+
+<style>
+  /* ---------- Mobile first (< 768) ---------- */
+  .about {
+    --card-w: min(310px, calc(100vw - 80px));
+    --pad-x: 20px;
+    position: relative;
+    overflow: hidden;
+    padding: 56px 0 56px;
+    letter-spacing: -0.04em;
+  }
+  .bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .art {
+    position: absolute;
+    left: 50%;
+    top: 150px;
+    translate: -50% 0;
+    width: clamp(350px, 83vw, 980px);
+    height: auto;
+    image-rendering: pixelated;
+    filter: blur(4px);
+    opacity: 0.55;
+  }
+  .fade {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 400px;
+    height: 300px;
+    background: linear-gradient(180deg, rgb(255 255 255 / 0%), #fff 70%);
+  }
+
+  .title,
+  .carousel,
+  .faq {
+    position: relative;
+    z-index: 1;
+  }
+  .title {
+    text-align: center;
+    font-size: clamp(60px, 21.5vw, 104px);
+    font-weight: 500;
+    letter-spacing: -0.05em;
+    line-height: 0.9;
+    color: var(--color-rv-text);
+  }
+  .title .second {
+    display: block;
+  }
+
+  .carousel {
+    margin-top: 36px;
+  }
+  .track {
+    display: flex;
+    gap: 16px;
+    padding: 4px calc(50% - var(--card-w) / 2) 56px;
+    margin-bottom: -56px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .track::-webkit-scrollbar {
+    display: none;
+  }
+  .track:focus-visible {
+    outline-offset: -4px;
+  }
+  .slide {
+    flex: 0 0 var(--card-w);
+    display: flex;
+    scroll-snap-align: center;
+  }
+  .card {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 330px;
+    padding: 24px;
+    border: 1px solid rgb(20 67 114 / 10%);
+    border-radius: 26px;
+    background: linear-gradient(180deg, #fff, var(--color-rv-wash));
+    transition:
+      opacity 0.4s,
+      scale 0.4s,
+      filter 0.4s,
+      box-shadow 0.4s;
+  }
+  .card p {
+    font-size: 19px;
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 1.3;
+  }
+  .by {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .by :global(img) {
+    width: 40px;
+    height: 40px;
+    flex: none;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: 50% 20%;
+  }
+  .by b {
+    display: block;
+    font-size: 17px;
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+  }
+  .by span {
+    display: block;
+    margin-top: 2px;
+    font-size: 14px;
+    font-weight: 300;
+    letter-spacing: -0.03em;
+    opacity: 0.85;
+  }
+  /* ---- Sliding ring (only once the script runs) ---- */
+  [data-enhanced] .track {
+    --step: calc(var(--card-w) + 16px);
+    display: grid;
+    justify-items: center;
+    padding: 4px 0 56px;
+    overflow: visible;
+    scroll-snap-type: none;
+    touch-action: pan-y;
+  }
+  [data-enhanced] .slide {
+    --slot: 0;
+    --drop: 0px;
+    position: relative;
+    z-index: 1;
+    grid-area: 1 / 1;
+    width: var(--card-w);
+    margin: 0;
+    translate: calc(var(--slot) * var(--step)) var(--drop);
+    transition: translate 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  [data-enhanced] .slide[data-pos='left'] {
+    --slot: -1;
+    --drop: 4px;
+  }
+  [data-enhanced] .slide[data-pos='right'] {
+    --slot: 1;
+    --drop: 4px;
+  }
+  [data-enhanced] .slide[data-leaving] {
+    z-index: 2;
+  }
+  [data-enhanced] .slide[data-pos='center'] {
+    z-index: 3;
+  }
+  [data-enhanced] .card {
+    user-select: none;
+    transition:
+      opacity 0.8s cubic-bezier(0.65, 0, 0.35, 1),
+      scale 0.8s cubic-bezier(0.65, 0, 0.35, 1),
+      filter 0.8s cubic-bezier(0.65, 0, 0.35, 1),
+      box-shadow 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  /* side cards stay at 0.8 opacity (design: 0.6) so their text keeps AA contrast */
+  [data-enhanced] .slide:not([data-active]) .card {
+    opacity: 0.8;
+    cursor: pointer;
+  }
+  [data-enhanced] .slide:not([data-active]) .by span {
+    opacity: 1;
+  }
+  [data-enhanced] .slide[data-active] .card {
+    box-shadow: 0 20px 50px rgb(20 67 114 / 14%);
+  }
+  /* the card changing sides ducks behind the middle one */
+  [data-enhanced] .slide[data-wrap] {
+    z-index: 0;
+    animation: about-wrap 0.8s both;
+  }
+  [data-enhanced] .slide[data-wrap='back'] {
+    animation-direction: reverse;
+  }
+  @keyframes about-wrap {
+    0% {
+      translate: calc(-1 * var(--step)) var(--drop);
+      opacity: 1;
+      scale: 1;
+      animation-timing-function: ease-in;
+    }
+    50% {
+      translate: 0 var(--drop);
+      opacity: 0;
+      scale: 0.9;
+      animation-timing-function: ease-out;
+    }
+    100% {
+      translate: var(--step) var(--drop);
+      opacity: 1;
+      scale: 1;
+    }
+  }
+
+  .controls {
+    display: none;
+    position: relative;
+    z-index: 4;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    margin-top: 16px;
+  }
+  [data-enhanced] .controls {
+    display: flex;
+  }
+  .dots {
+    display: flex;
+    justify-content: center;
+  }
+  .dots :global(.dot) {
+    display: grid;
+    place-items: center;
+    height: 44px;
+    margin: -19px 0;
+    padding: 0 9px;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  .dots :global(.dot)::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 3px;
+    background: rgb(20 67 114 / 60%);
+    transition:
+      width 0.8s,
+      background 0.8s;
+  }
+  .dots :global(.dot[aria-current='true'])::before {
+    width: 22px;
+    background: var(--color-rv-text);
+  }
+  .faq {
+    margin-top: 56px;
+    padding-inline: var(--pad-x);
+  }
+  .faq-title {
+    font-size: 34px;
+    font-weight: 500;
+    letter-spacing: -0.05em;
+    line-height: 1;
+  }
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 24px;
+  }
+  .fq {
+    border: 1px solid rgb(20 67 114 / 10%);
+    border-radius: 18px;
+    background: linear-gradient(180deg, rgb(255 255 255 / 85%), rgb(236 246 255 / 55%));
+  }
+  .fq h3 {
+    font-size: 18px;
+    font-weight: 400;
+    letter-spacing: -0.04em;
+    line-height: 1.2;
+  }
+  /* the whole card face is the control; the right padding is the arrow's own column */
+  .fq summary {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 58px;
+    padding: 18px 56px 18px 20px;
+    border-radius: inherit;
+    cursor: pointer;
+    list-style: none;
+  }
+  .fq summary:focus-visible {
+    outline-offset: -4px;
+  }
+  .fq summary::-webkit-details-marker {
+    display: none;
+  }
+  .fq summary::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: 24px;
+    width: 8px;
+    height: 8px;
+    border-right: 1.5px solid currentcolor;
+    border-bottom: 1.5px solid currentcolor;
+    rotate: 45deg;
+    translate: 0 -75%;
+    transition: rotate 0.3s;
+  }
+  .fq details[open] summary::after {
+    rotate: 225deg;
+    translate: 0 -25%;
+  }
+  .answer {
+    margin-top: -6px;
+    padding: 0 20px 18px;
+  }
+  .answer p {
+    font-size: 15px;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    line-height: 1.4;
+    opacity: 0.9;
+  }
+  .answer .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    margin-top: 8px;
+  }
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .more {
+    margin-top: 36px;
+  }
+  .more p {
+    font-size: 15px;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+  }
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 52px;
+    margin-top: 14px;
+    border-radius: 8px;
+    background: var(--color-rv-text);
+    color: var(--color-rv-white);
+    font-size: 17px;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  /* ---------- Tablet (768 - 1199) ---------- */
+  @media (width >= 768px) {
+    .about {
+      --card-w: 400px;
+      --pad-x: 32px;
+      padding: 76px 0 64px;
+    }
+    .art {
+      top: 230px;
+      width: clamp(640px, 83vw, 980px);
+      opacity: 0.55;
+    }
+    .fade {
+      top: 760px;
+      height: 720px;
+      background: linear-gradient(180deg, rgb(255 255 255 / 0%), #fff 45%);
+    }
+    .title {
+      font-size: clamp(104px, 13.5vw, 150px);
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .title .second {
+      display: inline;
+    }
+    .carousel {
+      margin-top: 120px;
+    }
+    .track {
+      gap: 34px;
+      padding-top: 0;
+    }
+    .card {
+      min-height: 400px;
+      padding: 28px;
+      border-radius: 28px;
+    }
+    .card p {
+      font-size: 21px;
+      letter-spacing: -0.04em;
+    }
+    .by :global(img) {
+      width: 36px;
+      height: 36px;
+    }
+    .by b {
+      font-size: 19px;
+    }
+    .by span {
+      margin-top: 0;
+      font-weight: 200;
+      letter-spacing: -0.04em;
+    }
+    [data-enhanced] .track {
+      --step: calc(var(--card-w) + 34px);
+      padding-top: 0;
+    }
+    [data-enhanced] .slide {
+      --drop: 0px !important;
+    }
+    [data-enhanced] .slide:not([data-active]) .card {
+      scale: 0.97;
+      filter: blur(0.4px);
+    }
+    /* the frames have no control row here: the dots are for phones only */
+    [data-enhanced] .controls {
+      display: none;
+    }
+    .faq {
+      margin-top: 76px;
+    }
+    .faq-title {
+      max-width: 560px;
+      font-size: 44px;
+    }
+    .faq-list {
+      gap: 12px;
+      margin-top: 36px;
+    }
+    .fq h3 {
+      font-size: 19px;
+    }
+    .fq summary {
+      min-height: 0;
+      padding-left: 22px;
+    }
+    .answer {
+      padding-inline: 22px;
+    }
+    .answer p {
+      letter-spacing: -0.03em;
+    }
+    .more {
+      margin-top: 64px;
+    }
+    .more p {
+      letter-spacing: -0.03em;
+    }
+    .btn {
+      display: inline-flex;
+      width: auto;
+      height: auto;
+      min-height: 44px;
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: 5px;
+      font-size: 18px;
+      letter-spacing: -0.05em;
+    }
+  }
+
+  /* ---------- Desktop (>= 1200) ---------- */
+  @media (width >= 1200px) {
+    .about {
+      --card-w: 500px;
+      max-width: none;
+      padding: 104px 0 108px;
+    }
+    .art {
+      top: 620px;
+      width: 980px;
+      opacity: 0.6;
+    }
+    .fade {
+      top: 1100px;
+      height: 780px;
+      background: linear-gradient(180deg, rgb(255 255 255 / 0%), #fff 55%);
+    }
+    .title {
+      font-size: 150px;
+    }
+    .carousel {
+      margin-top: 86px;
+    }
+    .track {
+      justify-content: center;
+      gap: 0;
+      padding: 0 0 56px;
+      overflow: visible;
+      scroll-snap-type: none;
+    }
+    .slide {
+      position: relative;
+      z-index: 1;
+    }
+    .slide + .slide {
+      margin-left: -160px;
+    }
+    .slide.is-main {
+      z-index: 3;
+    }
+    .card {
+      min-height: 463px;
+      padding: 31px;
+      border-radius: 31px;
+    }
+    .card p {
+      font-size: 24px;
+    }
+    .by b {
+      font-size: 20px;
+    }
+    .by span {
+      font-weight: 200;
+    }
+    .slide.is-side .card {
+      opacity: 0.8;
+      scale: 0.97;
+      filter: blur(0.4px);
+    }
+    .slide.is-side .by span {
+      opacity: 1;
+    }
+    .slide.is-main .card {
+      box-shadow: 0 20px 60px rgb(20 67 114 / 12%);
+    }
+    [data-enhanced] .track {
+      --step: 340px;
+    }
+    /* the fan's negative margins and classes only describe the no-JS layout */
+    [data-enhanced] .slide + .slide {
+      margin-left: 0;
+    }
+    [data-enhanced] .slide.is-side:not([data-active]) .card {
+      box-shadow: none;
+    }
+    [data-enhanced] .slide.is-side[data-active] .card {
+      opacity: 1;
+      scale: 1;
+      filter: none;
+      box-shadow: 0 20px 60px rgb(20 67 114 / 12%);
+    }
+    [data-enhanced] .slide.is-main:not([data-active]) .card {
+      box-shadow: none;
+    }
+    [data-enhanced] .slide[data-active] .card {
+      box-shadow: 0 20px 60px rgb(20 67 114 / 12%);
+    }
+
+    .faq {
+      display: grid;
+      grid-template-columns: minmax(280px, 380px) minmax(0, 1fr);
+      column-gap: clamp(40px, 6.5vw, 94px);
+      max-width: var(--page-max);
+      margin: 255px auto 0;
+      padding-left: clamp(80px, 10vw, 144px);
+      padding-right: 48px;
+    }
+    .faq-title {
+      max-width: none;
+      margin-top: 18px;
+      font-size: 48px;
+    }
+    .faq-list {
+      gap: 14px;
+      margin-top: 0;
+    }
+    .fq {
+      border-radius: 20px;
+    }
+    .answer {
+      margin-top: -2px;
+    }
+    .answer p {
+      max-width: 700px;
+      line-height: 1.35;
+    }
+    .more {
+      margin-top: 40px;
+    }
+    .btn {
+      min-height: 38px;
+      margin-top: 16px;
+    }
+  }
+
+  @media (hover: hover) {
+    .btn:hover {
+      background: var(--color-rv-accent);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-enhanced] .slide,
+    [data-enhanced] .card,
+    .card,
+    .dots :global(.dot)::before,
+    .fq summary::after {
+      transition: none;
+    }
+  }
+</style>
