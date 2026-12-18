@@ -44,6 +44,7 @@ const { variant = 'default' } = Astro.props;
       <li>
         <a href={gmailCompose(site.email)} target="_blank" rel="noopener noreferrer">
           {site.email}
+          <span class="sr-only"> (opens in a new tab)</span>
         </a>
       </li>
       <li>

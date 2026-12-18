@@ -1,14 +1,23 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
-import node from '@astrojs/node';
 
-// Hybrid: content pages are prerendered at build time; routes that export
-// `prerender = false` (health checks, contact action) run on the Node server.
+/**
+ * A fully static site (hosted on Vercel): every page is built to HTML at build time.
+ * The public address is needed for canonical links, og tags, robots.txt and sitemap.xml:
+ *   1. SITE_URL (e.g. https://yourname.my.id) when set,
+ *   2. otherwise the production domain Vercel exposes at build time (custom domain, else *.vercel.app),
+ *   3. otherwise localhost, so local builds never point at a made-up domain.
+ */
+const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const site = (
+  process.env.SITE_URL ?? (vercelHost ? `https://${vercelHost}` : 'http://localhost:4321')
+).replace(/\/+$/, '');
+
 export default defineConfig({
-  // One CSS file per page would block rendering; the pages are few and the CSS is small once gzipped.
-  build: { inlineStylesheets: 'always' },
-  site: 'https://example.com', // TODO(OQ-04): replace with the real domain
-  adapter: node({ mode: 'standalone', staticHeaders: true }),
+  site,
+  // /about is served from about.html: pairs with "cleanUrls" in vercel.json, one address per page.
+  build: { format: 'file', inlineStylesheets: 'always' },
+  trailingSlash: 'never',
   security: {
     // Hashes for the scripts and styles Astro emits; no 'unsafe-inline' for scripts (PRD BE-07).
     // Inline style="" attributes (set by the components and the motion script) need the attribute rule.
@@ -19,7 +28,6 @@ export default defineConfig({
         "font-src 'self'",
         "connect-src 'self'",
       ],
-      // style="" attributes are set by the components and the motion script
       styleDirective: { resources: ["'self'", { resource: "'unsafe-inline'", kind: 'attribute' }] },
     },
   },

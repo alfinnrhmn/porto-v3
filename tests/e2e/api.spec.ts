@@ -1,19 +1,10 @@
-import { request as httpRequest } from 'node:http';
 import { expect, test } from '@playwright/test';
 
-// Server-side checks through the real built server: PRD API-14, BE-05/07/10 and the method allowlist.
-// They do not depend on the viewport, so they run once.
+// Checks on the built site through the local preview (scripts/serve.mjs applies vercel.json like Vercel):
+// security headers, caching, canonical/robots/sitemap, clean URLs. They do not depend on the viewport.
 test.beforeEach(({ baseURL: _baseURL }, info) =>
   test.skip(info.project.name !== 'desktop', 'API checks run once'),
 );
-
-test.describe('health', () => {
-  test('/healthz answers', async ({ request }) => {
-    const health = await request.get('/healthz');
-    expect(health.status()).toBe(200);
-    expect(await health.json()).toEqual({ status: 'ok' });
-  });
-});
 
 test.describe('CV download (FE-14)', () => {
   test('/cv.pdf is the real PDF, served with the right type', async ({ request }) => {
@@ -27,7 +18,7 @@ test.describe('CV download (FE-14)', () => {
 });
 
 test.describe('API-14 response headers', () => {
-  for (const path of ['/', '/no-such-page', '/healthz']) {
+  for (const path of ['/', '/about', '/no-such-page']) {
     test(`${path} has the security headers and does not leak the stack`, async ({ request }) => {
       const res = await request.get(path);
       const h = res.headers();
@@ -65,34 +56,84 @@ test.describe('API-14 response headers', () => {
   });
 });
 
-test.describe('request methods', () => {
-  test('the contact endpoint is gone: nothing accepts messages on the server', async ({
+test.describe('canonical, robots and sitemap', () => {
+  test('every page has one canonical on the configured site, with no trailing slash', async ({
     request,
   }) => {
-    expect((await request.post('/api/contact', { data: {} })).status()).toBe(405);
-    expect((await request.get('/api/contact')).status()).toBe(404);
+    for (const path of ['/', '/about', '/works', '/contact', '/projects/arunika']) {
+      const html = await (await request.get(path)).text();
+      const href = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+      expect(href, path).toBeTruthy();
+      const url = new URL(href!);
+      expect(url.pathname, path).toBe(path);
+      expect(url.search + url.hash).toBe('');
+      expect(url.protocol).toMatch(/^https?:$/);
+    }
   });
 
-  test('methods other than GET/HEAD/OPTIONS get 405 and the server survives TRACE', async ({
+  test('pages carry social-preview tags with an absolute image that exists', async ({
     request,
-    baseURL,
   }) => {
-    const url = new URL(baseURL!);
-    // TRACE cannot be sent with fetch(): use a raw HTTP request (it used to crash the process)
-    const status = await new Promise<number>((resolve, reject) => {
-      const req = httpRequest(
-        { host: url.hostname, port: url.port, method: 'TRACE', path: '/' },
-        (res) => {
-          res.resume();
-          resolve(res.statusCode ?? 0);
-        },
-      );
-      req.on('error', reject);
-      req.end();
-    });
-    expect(status).toBe(405);
-    expect((await request.delete('/')).status()).toBe(405);
-    expect((await request.put('/')).status()).toBe(405);
-    expect((await request.get('/healthz')).status()).toBe(200); // still alive
+    for (const path of ['/', '/about', '/projects/arunika']) {
+      const html = await (await request.get(path)).text();
+      const meta = (name: string) =>
+        html.match(new RegExp(`<meta (?:property|name)="${name}" content="([^"]*)"`))?.[1];
+      expect(meta('og:title'), path).toBeTruthy();
+      expect(meta('twitter:card')).toBe('summary_large_image');
+      expect(meta('theme-color')).toBeTruthy();
+      expect(new URL(meta('og:url')!).pathname).toBe(path);
+      const image = new URL(meta('og:image')!);
+      expect(image.pathname).toBe('/og.png');
+      const res = await request.get(image.pathname);
+      expect(res.status()).toBe(200);
+      expect(res.headers()['content-type']).toContain('image/png');
+    }
+  });
+
+  test('links that open a new tab say so for screen readers', async ({ request }) => {
+    const html = await (await request.get('/contact')).text();
+    const anchors = [...html.matchAll(/<a [^>]*target="_blank"[^>]*>[\s\S]*?<\/a>/g)].map(
+      (m) => m[0],
+    );
+    expect(anchors.length).toBeGreaterThan(0);
+    for (const a of anchors) expect(a).toContain('opens in a new tab');
+  });
+
+  test('the 404 page is noindex and answers 404', async ({ request }) => {
+    const res = await request.get('/no-such-page');
+    expect(res.status()).toBe(404);
+    expect(await res.text()).toContain('<meta name="robots" content="noindex"');
+  });
+
+  test('robots.txt points at the sitemap and the sitemap lists all 13 pages on the same site', async ({
+    request,
+  }) => {
+    const robots = await (await request.get('/robots.txt')).text();
+    const sitemapUrl = robots.match(/^Sitemap: (.+)$/m)?.[1];
+    expect(sitemapUrl).toMatch(/\/sitemap\.xml$/);
+    const xml = await (await request.get('/sitemap.xml')).text();
+    const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]!);
+    expect(locs).toHaveLength(13);
+    const origin = new URL(sitemapUrl!).origin;
+    for (const loc of locs) expect(new URL(loc).origin).toBe(origin);
+    expect(locs.some((l) => l.includes('404'))).toBe(false);
+  });
+
+  test('clean URLs: a trailing slash or .html redirects to the one address', async ({
+    request,
+  }) => {
+    for (const path of ['/about/', '/about.html']) {
+      const res = await request.get(path, { maxRedirects: 0 });
+      expect(res.status(), path).toBe(308);
+      expect(res.headers()['location']).toBe('/about');
+    }
+  });
+
+  test('path traversal never leaves dist/', async ({ request }) => {
+    for (const path of ['/..%2f..%2fpackage.json', '/%2e%2e/package.json', '/.env']) {
+      const res = await request.get(path);
+      expect([403, 404], path).toContain(res.status());
+      expect(await res.text()).not.toContain('"name": "portfolio');
+    }
   });
 });

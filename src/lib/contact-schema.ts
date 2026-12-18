@@ -52,26 +52,6 @@ export type ContactData = z.output<typeof contactSchema>;
 
 export type FieldError = { field: string; code: string; message: string };
 
-/** Body of every non-2xx answer of `POST /api/contact` (PRD section 9). */
-export type ApiError = {
-  error: {
-    code:
-      | 'bad_request'
-      | 'payload_too_large'
-      | 'unsupported_media_type'
-      | 'validation_failed'
-      | 'rate_limited'
-      | 'internal';
-    message: string;
-    errors?: FieldError[];
-    /** Seconds until the next attempt is accepted (`rate_limited` only; also in the Retry-After header). */
-    retry_after?: number;
-  };
-};
-
-/** Body of a successful answer (HTTP 201). */
-export type ApiSuccess = { id: string };
-
 export function toFieldErrors(error: z.ZodError): FieldError[] {
   return error.issues.map((issue) => ({
     field: String(issue.path[0] ?? ''),

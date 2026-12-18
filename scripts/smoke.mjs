@@ -4,14 +4,12 @@ import { setTimeout as sleep } from 'node:timers/promises';
 
 const PORT = process.env.SMOKE_PORT ?? '4399';
 const base = `http://127.0.0.1:${PORT}`;
-// the production wrapper: validates the environment, adds the security headers, filters methods
+// the local preview of dist/: clean URLs and the headers of vercel.json
 const server = spawn(process.execPath, ['scripts/serve.mjs'], {
   env: {
     ...process.env,
     HOST: '127.0.0.1',
     PORT,
-    APP_ENV: 'test',
-    LOG_LEVEL: 'warn',
   },
   stdio: ['ignore', 'inherit', 'inherit'],
 });
@@ -30,7 +28,8 @@ const h1Has = (text) => (html) => h1Text(html).includes(text);
 
 const checks = [
   ['/', 200, (t) => t.includes('Finn') && t.includes('<title>')],
-  ['/healthz', 200, (t) => JSON.parse(t).status === 'ok'],
+  ['/robots.txt', 200, (t) => t.includes('Sitemap: ') && t.includes('/sitemap.xml')],
+  ['/sitemap.xml', 200, (t) => t.includes('<loc>') && !t.includes('/404')],
   ['/works', 200, (t) => t.includes('<h1')],
   ['/about', 200, (t) => t.includes('FOLKASTUDIO')],
   ['/contact', 200, (t) => t.includes('id="contact-form"')],
@@ -50,7 +49,7 @@ let failed = 0;
 try {
   for (let i = 0; i < 40; i++) {
     try {
-      await fetch(base + '/healthz');
+      await fetch(base + '/');
       break;
     } catch {
       await sleep(250);

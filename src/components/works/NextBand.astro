@@ -24,6 +24,7 @@ import { gmailCompose, site } from '../../lib/site';
       </a>
       <a class="mail" href={gmailCompose(site.email)} target="_blank" rel="noopener noreferrer">
         {site.email}
+        <span class="sr-only"> (opens in a new tab)</span>
       </a>
     </div>
   </div>

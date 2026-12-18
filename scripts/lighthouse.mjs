@@ -28,7 +28,7 @@ const server = spawn(process.execPath, ['scripts/serve.mjs'], {
 const url = `http://127.0.0.1:${PORT}${path}`;
 for (let i = 0; i < 40; i++) {
   try {
-    await fetch(`http://127.0.0.1:${PORT}/healthz`);
+    await fetch(`http://127.0.0.1:${PORT}/`);
     break;
   } catch {
     await sleep(250);

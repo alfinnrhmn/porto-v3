@@ -22,3 +22,6 @@ tests/visual/report/
 /export/
 /New folder/
 /stitch_*/
+
+# Vercel CLI
+.vercel

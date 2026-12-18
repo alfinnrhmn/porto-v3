@@ -5,6 +5,11 @@ import { expect, test } from '@playwright/test';
 const journey = [
   { title: 'UI/UX & Web Dev Intern', org: 'FOLKASTUDIO', dates: 'Aug 2026 — Feb 2027' },
   { title: 'UI/UX & Web Dev Intern', org: 'Vinix 7 Internship', dates: 'Feb — Jun 2026' },
+  {
+    title: 'UI/UX Designer (Freelance)',
+    org: 'Produktif.dev',
+    dates: 'Dec 2025 — Present',
+  },
   { title: 'PESONA UTDI Committee', org: 'Publication division', dates: 'Sep 2025' },
   { title: 'UI/UX Mentor', org: 'Study Club, UKM IK', dates: '2025 — 2026' },
   { title: 'Informatics Student', org: 'UTDI University', dates: '2023 — Present' },
@@ -23,12 +28,12 @@ test.describe('About', () => {
     await expect(page.locator('header.top a[aria-current="page"]')).toHaveText(['About', 'About']);
   });
 
-  test('Journey lists the 5 entries newest first, FOLKASTUDIO first and current', async ({
+  test('Journey lists the 6 entries newest first, FOLKASTUDIO first and current', async ({
     page,
   }) => {
     await page.goto('/about');
     const rows = page.locator('[data-doop-id="journey"] ol > li');
-    await expect(rows).toHaveCount(5);
+    await expect(rows).toHaveCount(6);
     for (const [i, entry] of journey.entries()) {
       const row = rows.nth(i);
       await expect(row.locator('h3')).toHaveText(entry.title);

@@ -28,10 +28,8 @@ export default defineConfig({
       env: {
         HOST: '127.0.0.1',
         PORT,
-        APP_ENV: 'test',
-        LOG_LEVEL: 'warn',
       },
-      url: `http://127.0.0.1:${PORT}/healthz`,
+      url: `http://127.0.0.1:${PORT}/`,
       reuseExistingServer: false,
       timeout: 30_000,
     },

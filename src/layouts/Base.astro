@@ -13,10 +13,20 @@ interface Props {
   title?: string;
   description?: string;
   footer?: 'default' | 'home' | 'detail';
+  /** Keeps the page out of search results (the 404 page). */
+  noindex?: boolean;
 }
 
-const { title = site.title, description = site.description, footer = 'default' } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+const {
+  title = site.title,
+  description = site.description,
+  footer = 'default',
+  noindex = false,
+} = Astro.props;
+// Pages are built as about.html / index.html (build.format "file"); the public address has neither.
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '') || '/';
+const canonical = new URL(path, Astro.site);
+const ogImage = new URL('/og.png', Astro.site);
 ---
 
 <!doctype html>
@@ -32,15 +42,24 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <link rel="preload" href={bricolageLatin} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={interTightLatin} as="font" type="font/woff2" crossorigin />
     <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#ffffff" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Alfin Rahman, UI/UX Designer and Front-end Developer" />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
     <a class="skip-link" href="#main">
       Skip to content
     </a>
-    <Nav current={Astro.url.pathname} />
+    <Nav current={path} />
     <main id="main">
       <slot />
     </main>

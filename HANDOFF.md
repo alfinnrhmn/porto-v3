@@ -418,5 +418,13 @@ Lighthouse Home: mobile Performance 92–96 (LCP 1,3 s, CLS ≈ 0, TBT 220–350
 
 - Satu request `TRACE /` mematikan proses Node (bug adapter Astro Node: `new Request` menolak TRACE/TRACK). `scripts/serve.mjs` kini menjawab 405 untuk metode selain GET/HEAD/OPTIONS sebelum sampai ke adapter; ada tes e2e di `tests/e2e/api.spec.ts`.
 - Backend formulir dihapus karena formulir sekarang membuka Gmail/`mailto:` di browser: tidak ada lagi `/api/contact`, `/readyz`, database SQLite, outbox, SMTP, rate limit, penangkap email, `drizzle/`. Produksi tidak butuh rahasia apa pun (hanya `APP_ENV`, `LOG_LEVEL`). `/contact` kini halaman statis.
-- CI: `permissions: contents: read`. Audit npm: sisa 5 moderate (rantai astro → svgo → css-what, hanya saat build).
+- CI GitHub Actions dihapus (tidak dipakai; Vercel membangun sendiri, tes dijalankan manual lewat `npm run qa`). Audit npm: sisa 5 moderate (rantai astro → svgo → css-what, hanya saat build).
 - Bagian lama di atas yang menyebut SQLite, outbox, SMTP, atau `/api/contact` sudah tidak berlaku.
+
+## Hosting di Vercel (2026-12-18)
+
+- Situs sekarang **sepenuhnya statis** (tanpa adapter dan tanpa server Node): `@astrojs/node`, `pino`, `src/server/`, `src/middleware.ts`, `/healthz`, Dockerfile, dan `.dockerignore` dihapus. Format build `file` (`about.html`) + `trailingSlash: 'never'`; `vercel.json` memakai `cleanUrls` dan `trailingSlash: false`, jadi tiap halaman punya satu alamat (`/about`). HSTS tidak diset sendiri: Vercel sudah menambahkannya otomatis.
+- **Header keamanan** (CSP tambahan, nosniff, Referrer-Policy, Permissions-Policy, X-Frame-Options, COOP) dan cache aset `/_astro/` ada di `vercel.json`. `scripts/serve.mjs` hanya pratinjau lokal `dist/` yang meniru Vercel (dipakai `npm start`, smoke, Playwright, Lighthouse); bukan untuk produksi.
+- **Alamat publik** (canonical, og, `robots.txt`, `sitemap.xml`) diambil dari env `SITE_URL` (mis. `https://namakamu.my.id`); jika kosong, dari domain produksi Vercel (`VERCEL_PROJECT_PRODUCTION_URL`, otomatis); jika tidak ada, `http://localhost:4321`. Setelah domain .my.id dihubungkan di Vercel, isi `SITE_URL` di Project Settings → Environment Variables lalu deploy ulang.
+- Halaman 404 memakai `noindex`. Bagian di atas yang menyebut Docker, serve.mjs sebagai produksi, atau header dari middleware sudah tidak berlaku.
+- `public/cv.pdf`: metadata dokumen (Author "IP GAMING", Creator/Producer Word, paket XMP) dihapus; isi dan tampilan halaman tidak berubah (teks, posisi, ukuran halaman identik).

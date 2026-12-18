@@ -4,7 +4,7 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, extname } from 'node:path';
 
-const roots = ['dist/client', 'dist'].filter((p) => {
+const roots = ['dist'].filter((p) => {
   try {
     return statSync(p).isDirectory();
   } catch {

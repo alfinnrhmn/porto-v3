@@ -33,6 +33,7 @@ const rows = [
         >
           <span class="row__label">{row.label}</span>
           <span class="row__text">{row.text}</span>
+          {row.external && <span class="sr-only"> (opens in a new tab)</span>}
           <span class="row__arrow" aria-hidden="true">
             ↗
           </span>

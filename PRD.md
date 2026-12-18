@@ -1,3 +1,5 @@
+> **Catatan (2026-12-18):** dokumen ini ditulis saat situs masih direncanakan memiliki backend. Bagian yang menyebut SQLite, outbox, SMTP, `/api/contact`, rate limit, Docker, dan Caddy **tidak berlaku lagi**: situs sekarang statis di Vercel dan formulir membuka Gmail/`mailto:`. Lihat bagian terakhir `HANDOFF.md`.
+
 # Portfolio Alfin Rahman — Product Requirement Document (PRD)
 
 ## Portfolio Web: Astro + TypeScript (hybrid, dengan server)

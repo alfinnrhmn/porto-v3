@@ -25,14 +25,14 @@ const sizes = [
 ];
 const TOL = 24; // per-channel difference ignored as anti-aliasing noise
 
-const server = spawn(process.execPath, ['dist/server/entry.mjs'], {
+const server = spawn(process.execPath, ['scripts/serve.mjs'], {
   env: { ...process.env, HOST: '127.0.0.1', PORT },
   stdio: 'ignore',
 });
 const base = `http://127.0.0.1:${PORT}`;
 for (let i = 0; i < 40; i++) {
   try {
-    await fetch(`${base}/healthz`);
+    await fetch(`${base}/`);
     break;
   } catch {
     await sleep(250);
