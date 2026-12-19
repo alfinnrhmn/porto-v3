@@ -31,7 +31,7 @@ test.describe('Home', () => {
     );
     await expect(page.getByRole('link', { name: 'SEE MY PROCESS' })).toHaveAttribute(
       'href',
-      '/#process',
+      '/about',
     );
   });
 
